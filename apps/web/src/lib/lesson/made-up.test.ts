@@ -4,7 +4,7 @@ import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCate
 import { speechLines, tileSpeech, type Voice, voiceOfCaller, voiceOfSpeaker, wordLines, wordSpeechText } from "@/lib/speech";
 import { optionSays, pairSays } from "./ahead";
 import type { Exercise } from "./build";
-import { madeUpLines, sayMadeUp } from "./made-up";
+import { madeUpLines } from "./made-up";
 import { buildPlaceLesson, type PlaceData } from "./place";
 import { buildPracticeLesson } from "./practice";
 
@@ -75,26 +75,23 @@ describe("what a lesson reads aloud", () => {
     expect([...without]).toEqual([]);
   }, 60000);
 
-  it("makes the answers of どれですか。これですか。 with other words", () => {
+  // The user, 2026-12-27: whatever a student is shown must be natural. ここはお茶の駅です was made up as a wrong answer.
+  it("offers only sentences the content has as wrong answers", () => {
     const own = new Set(speechLines(places.map((p) => p.content)).map((l) => l.text));
-    const made = madeUpLines(places.map((p) => p.content)).filter((l) => !own.has(l.text));
-    expect(made.some((l) => /どれですか。これですか。$/.test(l.text))).toBe(true);
-    expect(made.every((l) => l.voice === "nanami")).toBe(true);
-  });
-});
-
-describe("sayMadeUp", () => {
-  it("reads what the voice misreads as the content's own sentences are read", () => {
-    expect(sayMadeUp("喫茶店から町まで何分かかりますか。")).toBe("喫茶店からまちまでなんぷんかかりますか。");
-    expect(sayMadeUp("何語の本ですか。")).toBe("なにごの本ですか。");
-    expect(sayMadeUp("この魚は辛いです。")).toBe("この魚はからいです。");
-    expect(sayMadeUp("交番は九時から十九時までです。")).toBe("交番はくじからじゅうくじまでです。");
-    expect(sayMadeUp("駅に三十分ぐらいいました。")).toBe("駅にさんじゅっぷんぐらいいました。");
-    expect(sayMadeUp("支度の時間は十分ありますか。")).toBe("支度の時間は十分ありますか。");
-    expect(sayMadeUp("戸が開きました。")).toBe("戸があきました。");
-    expect(sayMadeUp("来週、パーティーを開きます。")).toBe("来週、パーティーをひらきます。");
-    expect(sayMadeUp("警官の番号は七、ゼロ、八ですか。")).toBe("警官の番号はなな、ゼロ、はちですか。");
-    expect(sayMadeUp("明日の夕方、返します。")).toBe("明日の夕方、返します。");
-    expect(sayMadeUp("四角い窓です。")).toBe("四角い窓です。");
-  });
+    const strange = new Set<string>();
+    let asked = 0;
+    places.forEach((place, i) => {
+      const earlier = places.slice(Math.max(0, i - 8), i);
+      const before = new Set(places.slice(0, i).flatMap((p) => [...p.content.words, ...p.content.grammar].map((x) => x.code)));
+      for (const seed of [1, 2, 3])
+        for (const lesson of [1, 2, 3] as const)
+          for (const x of buildPlaceLesson({ place, earlier, before, seen: new Map(), lesson, firstTime: seed === 1, seed }).exercises)
+            if (x.kind === "listen" || (x.kind === "choice" && x.label === "How do you say this?")) {
+              asked++;
+              for (const o of x.options) if (!own.has(o)) strange.add(o);
+            }
+    });
+    expect(asked).toBeGreaterThan(20);
+    expect([...strange]).toEqual([]);
+  }, 60000);
 });

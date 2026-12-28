@@ -29,8 +29,8 @@
  * Besides the lesson lines, every word (the lesson words and the N5–N1 word list, data/levels/vocab.csv) gets a
  * recording of its own for word cards and the dictionary (lib/speech.ts wordLines). --lessons-only leaves them out.
  *
- * The answers a lesson makes up (りんごはどれですか。これですか。) are read when tapped, so they are made too
- * (lib/lesson/made-up.ts); what the voice misreads in them is fixed there, for all of them at once.
+ * The readings offered as answers ("How do you read this word?") are read when tapped, so they are made too
+ * (lib/lesson/made-up.ts).
  *
  * A line that sounds wrong (a misreading, an odd accent or pause) is fixed in content/syllabus/<rank>/speech-fixes.json:
  *   { "<the text as shown>": { "say": "<what to read instead, e.g. in kana, with 、 for a pause>" } }

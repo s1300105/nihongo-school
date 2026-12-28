@@ -31,7 +31,7 @@
     ["田中さんは明日町に行きます。", "Tanaka is going to the town tomorrow."]
   ],
   "昨日": [
-    ["友達は昨日は来ませんでした。今日来ました。", "My friend didn't come yesterday. They came today."],
+    ["友達は昨日、来ませんでした。今日来ました。", "My friend didn't come yesterday. They came today."],
     ["昨日も今日も駅に行きました。", "I went to the station both yesterday and today."],
     ["昨日、紅茶を飲みました。", "I drank black tea yesterday."],
     ["昨日は日曜日でしたね。", "Yesterday was Sunday, wasn't it?"],
@@ -113,7 +113,7 @@
     ["先週は毎日カレーを食べました。", "I ate curry every day last week."],
     ["毎日七時に帰ります。", "I go home at 7:00 every day."],
     ["毎日何を食べますか。", "What do you eat every day?"],
-    ["カレーは毎日は食べません。", "I don't eat curry every day."],
+    ["毎日はカレーを食べません。", "I don't eat curry every day."],
     ["毎日、五時ごろ帰ります。", "I go home at about 5:00 every day."],
     ["毎日、水を飲みます。", "I drink water every day."],
     ["毎日、野菜を買いますか。", "Do you buy vegetables every day?"],

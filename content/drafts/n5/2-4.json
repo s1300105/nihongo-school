@@ -1,0 +1,77 @@
+{
+  "この": [
+    ["このパンはいくらですか。", "How much is this bread?"],
+    ["このりんごをください。", "This apple, please."],
+    ["この店の名前は何ですか。", "What is the name of this shop?"],
+    ["この人は誰ですか。", "Who is this person?"],
+    ["この人は私の友達です。", "This person is my friend."],
+    ["この水は百円です。", "This water is 100 yen."],
+    ["すみません、このみかんを五つください。", "Excuse me, five of these mandarin oranges, please."]
+  ],
+  "その": [
+    ["そのりんごはいくらですか。", "How much is that apple?"],
+    ["そのパンを二つおねがいします。", "Two of those bread rolls, please."],
+    ["その人は先生ですか。", "Is that person a teacher?"],
+    ["そのみかんは一つ五十円です。", "Those mandarin oranges are 50 yen each."],
+    ["その野菜は何ですか。", "What is that vegetable?"]
+  ],
+  "あの": [
+    ["あの人は誰ですか。", "Who is that person over there?"],
+    ["あの人は日本語の先生です。", "That person over there is a Japanese language teacher."],
+    ["あの店はたぬきさんの店です。", "That shop over there is Tanuki's."],
+    ["すみません、あのりんごをください。", "Excuse me, that apple over there, please."],
+    ["あの果物はいくらですか。", "How much is that fruit over there?"]
+  ],
+  "どの": [
+    ["どの店ですか。", "Which shop is it?"],
+    ["田中さんはどの人ですか。", "Which person is Tanaka?"],
+    ["どの店のパンですか。", "Which shop is the bread from?"],
+    ["山田さんの店はどの店ですか。", "Which shop is Yamada's?"],
+    ["どのりんごですか。このりんごですか。", "Which apple? This apple?"]
+  ],
+  "高い": [
+    ["このりんごは高いです。", "This apple is expensive."],
+    ["その水は高いですか。", "Is that water expensive?"],
+    ["あの店は高いです。", "That shop over there is expensive."],
+    ["日本の果物は高いです。", "Japanese fruit is expensive."],
+    ["この果物は一つ三千円です。高いです。", "This fruit is 3,000 yen each. It's expensive."]
+  ],
+  "安い": [
+    ["この店の野菜は安いです。", "This shop's vegetables are cheap."],
+    ["安いパンはどれですか。", "Which one is the cheap bread?"],
+    ["このみかんは十個五百円です。安いです。", "These mandarin oranges are 500 yen for 10. They're cheap."],
+    ["あの店は高いですか、安いですか。", "Is that shop over there expensive or cheap?"]
+  ],
+  "大きい": [
+    ["大きいりんごを一つください。", "One big apple, please."],
+    ["このりんごは大きいです。", "This apple is big."],
+    ["すみません、その大きいパンはいくらですか。", "Excuse me, how much is that big bread roll?"],
+    ["大きいみかんは一つ百円です。", "The big mandarin oranges are 100 yen each."],
+    ["大きいりんごは高いです。", "Big apples are expensive."]
+  ],
+  "小さい": [
+    ["この店は小さいです。", "This shop is small."],
+    ["小さいみかんを五つください。", "Five small mandarin oranges, please."],
+    ["あの小さい店は誰の店ですか。", "Whose is that small shop over there?"],
+    ["大きいパンは二百円です。小さいパンは百円です。", "The big bread rolls are 200 yen. The small bread rolls are 100 yen."],
+    ["小さいりんごは安いです。", "Small apples are cheap."]
+  ],
+  "大きな": [
+    ["大きなパンを一つください。", "One big bread roll, please."],
+    ["あの大きな店は何の店ですか。", "What kind of shop is that big shop over there?"]
+  ],
+  "小さな": [
+    ["この小さなりんごは安いです。", "These small apples are cheap."],
+    ["小さなパンを三つおねがいします。", "Three small bread rolls, please."]
+  ],
+  "牛肉": [
+    ["この牛肉はいくらですか。", "How much is this beef?"],
+    ["日本の牛肉は高いです。", "Japanese beef is expensive."],
+    ["すみません、その牛肉をください。", "Excuse me, that beef, please."]
+  ],
+  "豚肉": [
+    ["この豚肉は安いです。", "This pork is cheap."],
+    ["これは牛肉ですか、豚肉ですか。", "Is this beef or pork?"],
+    ["この豚肉をおねがいします。", "This pork, please."]
+  ]
+}

@@ -13,7 +13,6 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-26 | app | [宣伝の動画の名前を「Kappily」に変えてほしい](2026-12-26_appからreview_動画の名前をKappilyに.md) | 受けた | 2026-12-27 |
-| 2026-12-28 | content | [n5-2-9 の電話と作文（#1352）の再点検](2026-12-28_contentからreview_n5-2-9の電話の再点検.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -22,6 +21,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 2026-12-28 | content | [市場町の、例文以外の文の直し（#1352）の点検](2026-12-28_contentからreview_市場町の例文以外の文の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1352](https://github.com/s1300105/nihongo-school/pull/1352) |
 | 2026-12-28 | content | [市場町（Town 2）の例文の下書き（#1338・#1339・#1340）と、n5-2-7 の別解 2 つ（#1336）の点検](2026-12-28_contentからreview_市場町の例文の下書きと2-7の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1336](https://github.com/s1300105/nihongo-school/pull/1336)、[#1338](https://github.com/s1300105/nihongo-school/pull/1338)、[#1339](https://github.com/s1300105/nihongo-school/pull/1339)、[#1340](https://github.com/s1300105/nihongo-school/pull/1340) |
 | 2026-12-28 | content | [n5-5〜n5-8 の例文の名前の替え（#1320）の点検](2026-12-28_contentからreview_n5-5からn5-8の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1320](https://github.com/s1300105/nihongo-school/pull/1320) |
+| 2026-12-28 | content | [n5-2-9 の電話と作文（#1352）の再点検](2026-12-28_contentからreview_n5-2-9の電話の再点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1352](https://github.com/s1300105/nihongo-school/pull/1352) |
 | 2026-12-28 | content | [【先に】n5-2-7 の宿題の直し（#1350。1 文だけ）の点検](2026-12-28_contentからreview_n5-2-7の宿題の直しの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1350](https://github.com/s1300105/nihongo-school/pull/1350) |
 | 2026-12-28 | content | [N4 の例文の名前（#1343・#1344）の点検](2026-12-28_contentからreview_n4の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1343](https://github.com/s1300105/nihongo-school/pull/1343)、[#1344](https://github.com/s1300105/nihongo-school/pull/1344) |
 | 2026-12-28 | content | [Town 3 の例文の下書き（#1315）の自然さの点検](2026-12-28_contentからreview_Town3の例文の下書きの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |

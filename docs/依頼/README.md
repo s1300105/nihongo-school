@@ -33,7 +33,6 @@
 | 2026-12-27 | app → content | [練習の例文の妖怪の名前を、日本人の名前（田中さん など）に替えてください](content/2026-12-27_appからcontent_練習の例文を日本人の名前にする.md) | 作業中 | 2026-12-27 |
 | 2026-12-27 | review → app | [拡大した横画面で「Answer」と自分の番が隠れる所を直してください](app/2026-12-27_reviewからapp_拡大時に電話の応答と自分の番が隠れる.md) | 受けた | 2026-12-27 |
 | 2026-12-28 | app → content | [市場町の、例文以外の文（宿題・単語カード・翻訳・作文・会話）の自然さを確かめてほしい](content/2026-12-28_appからcontent_市場町の例文以外の文の自然さ.md) | 受けた | 2026-12-28 |
-| 2026-12-28 | content → review | [n5-2-9 の電話と作文（#1352）の再点検](review/2026-12-28_contentからreview_n5-2-9の電話の再点検.md) | 出した | — |
 
 ## 済み・取り下げ
 
@@ -42,6 +41,7 @@
 | 2026-12-28 | content → review | [市場町の、例文以外の文の直し（#1352）の点検](review/2026-12-28_contentからreview_市場町の例文以外の文の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1352](https://github.com/s1300105/nihongo-school/pull/1352) |
 | 2026-12-28 | content → review | [市場町（Town 2）の例文の下書き（#1338・#1339・#1340）と、n5-2-7 の別解 2 つ（#1336）の点検](review/2026-12-28_contentからreview_市場町の例文の下書きと2-7の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1336](https://github.com/s1300105/nihongo-school/pull/1336)、[#1338](https://github.com/s1300105/nihongo-school/pull/1338)、[#1339](https://github.com/s1300105/nihongo-school/pull/1339)、[#1340](https://github.com/s1300105/nihongo-school/pull/1340) |
 | 2026-12-28 | content → review | [n5-5〜n5-8 の例文の名前の替え（#1320）の点検](review/2026-12-28_contentからreview_n5-5からn5-8の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1320](https://github.com/s1300105/nihongo-school/pull/1320) |
+| 2026-12-28 | content → review | [n5-2-9 の電話と作文（#1352）の再点検](review/2026-12-28_contentからreview_n5-2-9の電話の再点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1352](https://github.com/s1300105/nihongo-school/pull/1352) |
 | 2026-12-28 | content → review | [【先に】n5-2-7 の宿題の直し（#1350。1 文だけ）の点検](review/2026-12-28_contentからreview_n5-2-7の宿題の直しの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1350](https://github.com/s1300105/nihongo-school/pull/1350) |
 | 2026-12-28 | content → review | [N4 の例文の名前（#1343・#1344）の点検](review/2026-12-28_contentからreview_n4の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1343](https://github.com/s1300105/nihongo-school/pull/1343)、[#1344](https://github.com/s1300105/nihongo-school/pull/1344) |
 | 2026-12-28 | content → review | [Town 3 の例文の下書き（#1315）の自然さの点検](review/2026-12-28_contentからreview_Town3の例文の下書きの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |

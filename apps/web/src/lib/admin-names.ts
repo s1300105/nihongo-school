@@ -229,7 +229,7 @@ export const NAME_GROUPS: NameGroup[] = [
       { name: "例文の最終点検", what: "例文を単語ごとに並べ、おかしい文にチェックを入れる。新しい例文は、問題なしにした文だけが教材に入る", code: "/admin/sentences" },
       { name: "録音の聞き取り点検", what: `録音を続けて聞き、変な物に「直す」を付ける。おかしい所：${AUDIO_ISSUES.map(([, l]) => l).join("、")}`, code: "audio_checks" },
       { name: "怪しい録音", what: "機械の点検で、読みや高低がおかしいかもしれないと出た録音", code: "doubt" },
-      { name: "Lesson が組み立てる文", what: "語を入れ替えて、アプリが自動で作る文の録音", code: "made-up" },
+      { name: "読みの問題の選択肢", what: "「この漢字の読みはどれ？」で選ぶ読みの録音。教材の文にはそのまま出ない", was: "Lesson が組み立てる文（語を入れ替えて作る文は、2026-12-28 にやめた）", code: "made-up" },
       { name: "録音の声", what: Object.entries(VOICE_LABEL).map(([id, l]) => `${l} = ${id}`).join("、"), code: "voice" },
       { name: "高低", what: "語のアクセント。どの音が高く、どこで下がるか", code: "pitch" },
       { name: "跳ね", what: "語の前で声が大きく落ち、語の中で急に上がる読み方", code: "jump.py" },

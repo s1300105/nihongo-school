@@ -71,8 +71,7 @@
     ["すみません、それはいくらですか。", "Excuse me, how much is that?"],
     ["日本のりんごはいくらですか。", "How much are the Japanese apples?"],
     ["外国の果物はいくらですか。", "How much is the foreign fruit?"],
-    ["かっぱさん、これはいくらですか。", "Kappa, how much is this?"],
-    ["これはいくらですか。それはいくらですか。", "How much is this? How much is that?"]
+    ["かっぱさん、これはいくらですか。", "Kappa, how much is this?"]
   ],
   "円": [
     ["みかんは五十円です。", "The mandarin oranges are 50 yen."],

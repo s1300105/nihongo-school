@@ -9,7 +9,6 @@
     ["ここの豚肉は安いです。", "The pork here is cheap."],
     ["ここは友達の店です。", "This is my friend's shop."],
     ["ここのパンは一つ百円です。", "The bread rolls here are 100 yen each."],
-    ["ここはどこですか。", "Where am I?"],
     ["パンはここです。", "The bread is here."],
     ["ここはたぬきさんの店ですか。", "Is this Tanuki's shop?"],
     ["ここも安い店です。", "This is a cheap shop too."],
@@ -69,13 +68,14 @@
     ["どこの店のコーヒーが好きですか。", "Which shop's coffee do you like?"],
     ["卵と牛乳はどこですか。", "Where are the eggs and milk?"],
     ["しょうゆはどこですか。", "Where is the soy sauce?"],
-    ["どこのお茶が好きですか。", "Where is the tea you like from?"],
-    ["店の人はどこですか。", "Where is the shop person?"],
+    ["どこのお茶が好きですか。", "Where is your favorite tea from?"],
+    ["店の人はどこですか。", "Where is the shop clerk?"],
     ["安い店はどこですか。", "Where is a cheap shop?"],
     ["おいしいコーヒーの店はどこですか。", "Where is a good coffee shop?"],
     ["あなたのカップはどこですか。", "Where is your cup?"],
     ["塩とバターはどこですか。", "Where are the salt and the butter?"],
-    ["すみません、カレーの店はどこですか。", "Excuse me, where is the curry shop?"]
+    ["すみません、カレーの店はどこですか。", "Excuse me, where is the curry shop?"],
+    ["ここはどこですか。", "Where am I?"]
   ],
   "トイレ": [
     ["すみません、トイレはどこですか。", "Excuse me, where is the toilet?"],

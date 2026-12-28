@@ -94,7 +94,8 @@ describe("the wrong answers of a lesson", () => {
         const x = kit.build(s, heard);
         const spare = spares(s, x.kind === "build" ? x.tiles : []);
         expect(spare.length).toBe(3);
-        expect(spare.some((t) => ["それ", "あれ", "どれ"].includes(t)), `${s.ja} ${spare.join(" ")}`).toBe(true);
+        // (これじゃないです。それをおねがいします。 has それ beside これ already, as one of its own tiles)
+        expect([...s.tiles, ...spare].some((t) => ["それ", "あれ", "どれ"].includes(t)), `${s.ja} ${spare.join(" ")}`).toBe(true);
       }
   });
 

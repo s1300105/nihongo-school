@@ -36,6 +36,14 @@ describe("furigana", () => {
     expect(read("窓が開きました。")).toBe("窓(まど)が開(あ)きました。");
     expect(read("駅に行いてください。")).toBe("駅(えき)に行(い)いてください。");
     expect(read("verb stem + そう (降る → 降りそう)")).toBe("verb stem + そう (降(ふ)る → 降(ふ)りそう)");
+    // a unit in katakana sharpens the number before it as a counter does
+    expect(read("村から上まで十キロメートルです。")).toContain("十(じゅっ)キロメートル");
+    expect(read("今日は二十ページから読みます。")).toContain("二十(にじゅっ)ページ");
+    expect(read("六キロ")).toBe("六(ろっ)キロ");
+    expect(read("一キロ、八キロ、二十メートル、百ページ")).toBe("一(いち)キロ、八(はち)キロ、二十(にじゅう)メートル、百(ひゃく)ページ");
+    // a tile shown on its own
+    expect(read("分かりました")).toBe("分(わ)かりました");
+    expect(read("出した")).toBe("出(だ)した");
     expect(read("あの人は日本人です。")).toBe("あの人(ひと)は日本人(にほんじん)です。");
   });
 

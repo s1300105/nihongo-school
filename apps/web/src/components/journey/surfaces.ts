@@ -105,9 +105,37 @@ function order(surfaces: Iterable<Surface>): Promise<void> {
     }
     waits.push(a.done);
   }
-  if (!waits.length) return Promise.resolve();
+  if (!waits.length || performance.now() >= by) return Promise.resolve();
   const late = setTimeout(giveUp, PATIENCE);
-  return Promise.all(waits).then(() => clearTimeout(late));
+  return new Promise((go) => {
+    waiting.add(go);
+    void Promise.all(waits).then(() => {
+      clearTimeout(late);
+      waiting.delete(go);
+      go();
+    });
+  });
+}
+
+/** Until when a wait for the worker may last (a time of `performance.now`), and who waits. */
+let by = Infinity;
+const waiting = new Set<() => void>();
+
+/**
+ * Something cannot wait for the worker longer than this (ms): from then on, what comes in is let go at once and the
+ * page paints what is missing. Returns what ends it.
+ */
+export function paintBy(ms: number) {
+  const at = performance.now() + ms;
+  by = at;
+  const timer = setTimeout(() => {
+    for (const go of waiting) go();
+    waiting.clear();
+  }, ms);
+  return () => {
+    clearTimeout(timer);
+    if (by === at) by = Infinity;
+  };
 }
 
 /** The same, for the materials (by name) of a piece of the town that has just come in. */

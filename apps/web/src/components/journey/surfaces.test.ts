@@ -5,6 +5,7 @@ import { painting, SURFACES, type SurfaceName } from "./paint";
 class FakeWorker {
   static made: FakeWorker[] = [];
   static breaks = false;
+  static silent = new Set<SurfaceName>();
   onmessage?: (e: unknown) => void;
   onerror?: () => void;
   asked: SurfaceName[] = [];
@@ -14,6 +15,7 @@ class FakeWorker {
   }
   postMessage(name: SurfaceName) {
     this.asked.push(name);
+    if (FakeWorker.silent.has(name)) return;
     const steps = painting(SURFACES[name]);
     let step = steps.next();
     while (!step.done) step = steps.next();
@@ -32,6 +34,7 @@ describe("the surfaces painted by the worker", () => {
     vi.resetModules(); // (each time as on a page just opened)
     FakeWorker.made = [];
     FakeWorker.breaks = false;
+    FakeWorker.silent.clear();
     vi.stubGlobal("Worker", FakeWorker);
   });
   afterEach(() => vi.unstubAllGlobals());
@@ -60,5 +63,24 @@ describe("the surfaces painted by the worker", () => {
     const second = await import("./surfaces");
     await second.paintFor(["shoji"]);
     expect(steps(second.bakeFor("shoji"))).toBeGreaterThan(0);
+  });
+
+  it("do not hold up a journey: what the worker has not painted by then is left to the page", async () => {
+    FakeWorker.silent.add("sheet");
+    const { bakeFor, paintBy, paintFor } = await import("./surfaces");
+    const state = { early: false, late: false };
+    const early = paintFor(["cascade", "wood"]).then(() => (state.early = true));
+    const end = paintBy(60);
+    await new Promise((r) => setTimeout(r, 30));
+    expect(state.early).toBe(false); // (it still has time)
+    await early;
+    await paintFor(["cascade"]); // a file that comes in after that does not wait at all
+    expect(steps(bakeFor("wood"))).toBe(0);
+    expect(steps(bakeFor("cascade"))).toBeGreaterThan(0);
+    end();
+    FakeWorker.silent.add("foam");
+    void paintFor(["shore_foam"]).then(() => (state.late = true));
+    await new Promise((r) => setTimeout(r, 30));
+    expect(state.late).toBe(false); // the next one waits for the worker again
   });
 });

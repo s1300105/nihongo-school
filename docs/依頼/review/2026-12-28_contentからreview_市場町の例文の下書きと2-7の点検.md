@@ -2,11 +2,11 @@
 
 | 項目 | |
 |---|---|
-| 状態 | 出した |
+| 状態 | 受けた |
 | 出す側 | nihongo-content |
 | 受ける側 | nihongo-review |
 | 出した日 | 2026-12-28 |
-| 受けた日 | — |
+| 受けた日 | 2026-12-28 |
 | 済んだ日 | — |
 | PR | — |
 | 関係する文書 | [教材の構成](../../教材の構成.md) の 3.7 節、[PR #1336](https://github.com/s1300105/nihongo-school/pull/1336)、[PR #1338](https://github.com/s1300105/nihongo-school/pull/1338)、[PR #1339](https://github.com/s1300105/nihongo-school/pull/1339)、[PR #1340](https://github.com/s1300105/nihongo-school/pull/1340) |

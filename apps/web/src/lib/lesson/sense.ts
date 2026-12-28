@@ -71,8 +71,6 @@ const SORT = sorts({
   sand: "砂",
 });
 const sortOf = (label: string) => SORT.get(label) ?? "";
-/** Whether two words are the same sort of thing (a person for a person, a place for a place). */
-export const sameSort = (a: string, b: string) => sortOf(a) === sortOf(b);
 const lives = (label: string) => ["person", "baby", "thief", "animal"].includes(sortOf(label));
 
 const PAST = new Set(list("昨日 おととい 先週 先月 去年 おととし 昨夜 今朝 さっき このあいだ 昔"));
@@ -111,47 +109,4 @@ export function couldSay(w: { label: string; pos?: string }, k: { label: string;
   if (THERE.test(after) && lives(w.label) !== lives(k.label)) return false;
   if (w.pos === "verb" && OBJECT.test(before)) return !NO_OBJECT.has(k.label) && (!MOTION.has(k.label) || MOTION.has(w.label));
   return true;
-}
-
-/** Kinds of things, as a sentence names them: りんごは果物です. */
-const KIND = "(?:果物|野菜|飲み物|食べ物|動物|乗り物|スポーツ|季節)";
-const IS = "(?:です|だ|じゃ|では|でし)";
-const OF_KIND = new RegExp(`^[はも]${KIND}${IS}`);
-const KIND_IS = new RegExp(`^${KIND}${IS}`);
-/** What the sentence is about, when it could be anything: これは果物です, この飲み物は…, 私のは…. */
-const POINTED = /^(?:[^、。]*、)?(?:[こそあ](?:れ|の)|私|ここ|そこ|あそこ)/;
-const PART_OF_DAY = /朝|昼|夕方|夜|晩/;
-const HOUR = /[一二三四五六七八九十]+時(?!間)/;
-
-/**
- * Whether everyone knows if the sentence holds, whatever is heard: what kind of thing something is (パンは果物です), or
- * the hour of a part of the day (朝の電車は一時に出ます). Another word there is ruled out before the sentence is played.
- */
-export function commonKnowledge(label: string, before: string, after: string): boolean {
-  if (OF_KIND.test(after)) return true;
-  if (KIND_IS.test(label + after) && /[はも。]$/.test(before) && !POINTED.test(before)) return true;
-  const rest = before + "＿" + after;
-  return (PART_OF_DAY.test(label) && HOUR.test(rest)) || (HOUR.test(label) && PART_OF_DAY.test(rest));
-}
-
-/** Verbs that take almost any thing (買う, 見る, ください…), as they begin. */
-const ANY_THING = /^(?:買|見|持|忘|探|置|送|売|選|もら|くだ|あげ|くれ)/;
-/** A noun's object marker and what is done to it: を, then the verb with at most a few letters between (を全部食べ). */
-const DONE_TO = /^を([ぁ-ん]{0,3}[一-龯]+|[ァ-ヶー]+|[ぁ-ん]{2})/;
-const JOINED = "[一-龯々ァ-ヶー]";
-const NEXT = new RegExp(`^${JOINED}+`);
-const BEFORE = new RegExp(`${JOINED}+$`);
-
-/**
- * Whether `form` goes with the words right beside it, for a noun put in a sentence that is only heard: part of a
- * longer word (校長先生) or the object of a verb that takes few things (血を取る) must be somewhere in the content
- * (`written`) as it would stand here; 大学生先生 and 具合を取る are not.
- */
-export function goesWith(form: string, before: string, after: string, written: (piece: string) => boolean): boolean {
-  const next = NEXT.exec(after)?.[0];
-  if (next && !written(form + next)) return false;
-  const joined = BEFORE.exec(before)?.[0];
-  if (joined && !written(joined + form)) return false;
-  const verb = DONE_TO.exec(after)?.[1];
-  return !verb || ANY_THING.test(verb) || written(`${form}を${verb}`);
 }

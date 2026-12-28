@@ -65,7 +65,7 @@ export function townRecordings(rank: "n5" | "n4", places: readonly TownPlace[], 
 }
 const LAST_TOWN = 8;
 
-/** The answers the lessons of a town can make up out of what is known by then (りんごはどれですか。), without the ones
+/** The answers the lessons of a town offer that are not in the content as written (readings of a kanji word), without the ones
  * an earlier town could make already and the ones written in the lessons. */
 export function townMadeUp(places: readonly TownPlace[], town: number): Recording[] {
   const upTo = (n: number) => places.filter((p) => p.town <= n).map((p) => p.content);
@@ -73,7 +73,7 @@ export function townMadeUp(places: readonly TownPlace[], town: number): Recordin
   const skip = new Set([...madeUpLines(upTo(town - 1)), ...speechLines(places.map((p) => p.content))].map(path));
   return madeUpLines(upTo(town))
     .filter((l) => !skip.has(path(l)))
-    .map((l) => ({ path: path(l), text: l.text, voice: l.voice, ...(l.say === l.text ? {} : { say: l.say }), where: "Lesson が組み立てる文" }));
+    .map((l) => ({ path: path(l), text: l.text, voice: l.voice, ...(l.say === l.text ? {} : { say: l.say }), where: "読みの問題の選択肢" }));
 }
 
 /** The next one not answered yet after `from`, round to the start; -1 when all are. */

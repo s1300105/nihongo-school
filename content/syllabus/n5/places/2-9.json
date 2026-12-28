@@ -236,7 +236,7 @@
       ["tanuki", "もしもし、たぬきの八百屋です。", "Hello, this is Tanuki's fruit and vegetable shop."],
       ["you", "こんにちは、たぬきさん。", "Say hello to Tanuki.", ["もしもし、こんにちは。", "こんにちは。"], ["いらっしゃいませ。", "おやすみなさい。"]],
       ["tanuki", "こんにちは。りんごもみかんもおいしいですよ。", "Hello. The apples and the mandarin oranges are both delicious."],
-      ["you", "りんごとみかんをおねがいします。", "Ask for apples and mandarin oranges.", ["りんごとみかんをください。", "りんごとみかんを買います。"], ["りんごとみかんを売ります。", "りんごとみかんを食べます。"]],
+      ["you", "りんごとみかんをおねがいします。", "Ask for apples and mandarin oranges.", ["りんごとみかんをください。", "みかんとりんごをおねがいします。", "みかんとりんごをください。"], ["りんごとみかんを売ります。", "りんごとみかんを食べます。"]],
       ["tanuki", "ありがとうございます。いくつですか。", "Thank you. How many?"],
       ["you", "りんごを六つ、みかんを八つおねがいします。", "Ask for six apples and eight mandarin oranges.", ["りんごを六つ、みかんを八つください。"], ["りんごを八つ、みかんを六つおねがいします。", "りんごを六本、みかんを八本おねがいします。"]],
       ["tanuki", "はい、千円です。", "OK, that's 1,000 yen."],

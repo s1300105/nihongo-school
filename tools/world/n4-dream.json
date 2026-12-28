@@ -249,6 +249,12 @@
   "zones": [
     {
       "id": "meadow",
+      "effect": "dragonflies",
+      "effectAt": [
+        -35,
+        0
+      ],
+      "effectR": 13,
       "at": [
         -34,
         0
@@ -413,7 +419,10 @@
     "contrast": 1.02,
     "vignette": 0.19,
     "haze": 0.1,
-    "air": []
+    "air": [
+      "motes"
+    ],
+    "airColor": "#ffdaac"
   },
   "palette": {
     "grass": "#74ae58",

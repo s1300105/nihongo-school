@@ -37,7 +37,10 @@ describe("the surfaces painted by the worker", () => {
     FakeWorker.silent.clear();
     vi.stubGlobal("Worker", FakeWorker);
   });
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
 
   it("are ready when a file that needs them is put on the map, each asked for once", async () => {
     const { bakeFor, paintFor } = await import("./surfaces");
@@ -66,13 +69,16 @@ describe("the surfaces painted by the worker", () => {
   });
 
   it("do not hold up a journey: what the worker has not painted by then is left to the page", async () => {
+    // The clock is the test's own: painting takes as long as it takes on a busy machine, and must not eat the 60 ms.
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
     FakeWorker.silent.add("sheet");
     const { bakeFor, paintBy, paintFor } = await import("./surfaces");
     const state = { early: false, late: false };
     const early = paintFor(["cascade", "wood"]).then(() => (state.early = true));
     const end = paintBy(60);
-    await new Promise((r) => setTimeout(r, 30));
+    await vi.advanceTimersByTimeAsync(30);
     expect(state.early).toBe(false); // (it still has time)
+    await vi.advanceTimersByTimeAsync(30);
     await early;
     await paintFor(["cascade"]); // a file that comes in after that does not wait at all
     expect(steps(bakeFor("wood"))).toBe(0);
@@ -80,7 +86,7 @@ describe("the surfaces painted by the worker", () => {
     end();
     FakeWorker.silent.add("foam");
     void paintFor(["shore_foam"]).then(() => (state.late = true));
-    await new Promise((r) => setTimeout(r, 30));
+    await vi.advanceTimersByTimeAsync(30);
     expect(state.late).toBe(false); // the next one waits for the worker again
   });
 });

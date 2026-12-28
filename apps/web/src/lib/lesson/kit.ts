@@ -9,7 +9,7 @@ import { wordForms } from "@/lib/glossary";
 import { wordSpeechText } from "@/lib/speech";
 import { readingsOf, shuffle, type Exercise } from "./build";
 import { bareOf, contrasts, once, otherForm, particleNear, piecesContrast, points, readingNear, sameEnglish, saysOtherwise, sharesKanji, toldApart, wordNear } from "./near";
-import { commonKnowledge, couldSay, goesWith, sameSort } from "./sense";
+import { couldSay } from "./sense";
 import { soundOf } from "./sound";
 import { plain } from "./tiles";
 
@@ -191,7 +191,7 @@ export const stillRight = (s: Pick<BuiltSentence, "ja" | "accepted">, before: st
   [s.ja, ...s.accepted].some((a) => plain(a) === plain(before + x + after));
 
 /** A word in a sentence: the sentence, the word as it stands there, and where. */
-/** Parts of speech a word can be swapped within, to make a wrong sentence that is still a sentence. */
+/** Parts of speech a word can be swapped within, in the gap of a sentence. */
 const SWAPPABLE = new Set(["noun", "pronoun", "verb", "i-adjective", "na-adjective", "numeric", "pre-noun adjectival", "adverb"]);
 
 export type InSentence = { s: BuiltSentence; mark: string; at: number };
@@ -317,8 +317,6 @@ export function makeKit(ctx: KitContext) {
   // is a tap away). The sentence is one the student can read that has the word — used as few times as can be —
   // or else the word's own example.
   const used = new Map<string, number>();
-  const sentenceSet = new Set(ctx.sentences.map((x) => x.ja));
-  const written = (piece: string) => ctx.sentences.some((x) => x.ja.includes(piece));
   // The last few sentences on the screen (noted with `shown`): a sentence just read is not asked by ear, as its
   // letters alone would give it away.
   let recent: string[] = [];
@@ -394,10 +392,9 @@ export function makeKit(ctx: KitContext) {
     return m ? { s: own, ...m } : null;
   };
   /** Other known words that could stand where the word stands (in the same form), never one that keeps it right. */
-  const standIns = (w: BuiltWord, c: InSentence, n = 3, pool: BuiltWord[] = knownNow(), sameKindOnly = false) => {
-    // (words that contrast are wrong for each other though their English shares a word: this week, next week. Where
-    // the sentence is only made up to be heard, those stay out: it would need a recording.)
-    const clash = (k: BuiltWord) => (!sameKindOnly && contrasts(w.label, k.label) ? !toldApart(w.label, k.label, c.s.en) : sameMeaning(k, w));
+  const standIns = (w: BuiltWord, c: InSentence, n = 3) => {
+    // (words that contrast are wrong for each other though their English shares a word: this week, next week)
+    const clash = (k: BuiltWord) => (contrasts(w.label, k.label) ? !toldApart(w.label, k.label, c.s.en) : sameMeaning(k, w));
     const before = c.s.ja.slice(0, c.at);
     const after = c.s.ja.slice(c.at + c.mark.length);
     const kind = formKind(w, c.mark);
@@ -410,17 +407,11 @@ export function makeKit(ctx: KitContext) {
     if (kind === "Stem" && !/^(ま[すせしょ]|た[いくか]|なが)/.test(after)) return [];
     // (before する, only nouns seen with it: 答します is no word, and 訳します is another one, 訳す)
     const suru = w.pos === "noun" ? SURU.exec(after)?.[1] : undefined;
-    // (when only words of the same sort can stand in, the others are left out first: their forms need no working out)
-    const near = sameKindOnly ? pool.filter((k) => !!w.category && k.category === w.category && sameSort(w.label, k.label)) : pool;
-    const forms = near
+    const forms = knownNow()
       .filter((k) => suru === undefined || doesSuru(k.label, suru))
       .filter((k) => k.code !== w.code && k.pos === w.pos && !k.label.includes("〜") && !clash(k) && (!kind || kind === "Other" || formKind(k, formOf(k, kind) ?? "") === kind))
       .map((k) => ({ k, f: kind && kind !== "Other" ? formOf(k, kind) : k.label }))
       .filter((x): x is { k: BuiltWord; f: string } => !!x.f && x.f !== c.mark && !stillRight(c.s, before, after, x.f) && couldSay(w, x.k, before, x.f, after));
-    // (a heard sentence must still make sense with the stand-in — a date for a date, a book for a book — or it
-    // gives itself away before it is heard: 本に日本に来ました, 私の一日も六月です. A category can hold different sorts:
-    // 丸い石 and 丸い森)
-    if (sameKindOnly) return shuffle(forms, rand).filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i).slice(0, n);
     return nearest(forms, (x) => wordNear(w, x.k))
       .filter((x, i, all) => all.findIndex((y) => y.f === x.f) === i)
       .slice(0, n);
@@ -502,53 +493,23 @@ export function makeKit(ctx: KitContext) {
     return x;
   };
   const wordFor = (w: BuiltWord): Exercise => gapOf(w, false) ?? meaningOf(w);
-  /** The sentence with other words (at most `n` tried) in the word's place, those that make sense. */
-  const swapped = (w: BuiltWord, c: InSentence, n: number): string[] => {
-    const before = c.s.ja.slice(0, c.at);
-    const after = c.s.ja.slice(c.at + c.mark.length);
-    // (a sentence that says the word twice — 島の歴史はみかんの歴史です — is right only with the same word in both places)
-    if ((before + after).includes(c.mark)) return [];
-    // (りんごは果物です: パンは果物です is known to be wrong before it is heard)
-    const onlyWritten = w.pos === "verb" || w.pos?.endsWith("adjective") || commonKnowledge(c.mark, before, after);
-    // A verb or an adjective of the same kind still may not fit its subject or object (春に花が話します, 鉛筆は寒いです):
-    // only sentences the content has. A noun must go with the words beside it. Too few, and the caller takes other
-    // sentences with the word.
-    return standIns(w, c, n, knownNow(), true)
-      .filter((x) => (onlyWritten ? sentenceSet.has(before + x.f + after) : goesWith(x.f, before, after, written)))
-      .map((x) => before + x.f + after);
-  };
-  /** Every sentence `otherSentences` could ever make from these words and sentences. The student hears one when it is
-   * tapped, so each needs a recording (lib/lesson/made-up.ts). */
-  const everySwapped = (): string[] => {
-    const out = new Set<string>();
-    for (const w of ctx.known) {
-      const own = w.ja ? [{ ja: w.ja, en: w.en, accepted: [], tiles: [], words: [w.code], grammar: [] }] : [];
-      for (const s of [...ctx.sentences.filter((x) => x.words.includes(w.code)), ...own]) {
-        const m = markOf(s.ja, w);
-        if (m) for (const ja of swapped(w, { s, ...m }, Infinity)) out.add(ja);
-      }
-    }
-    return [...out];
-  };
-  /** Wrong sentences for a word's sentence: the same sentence with other words in the word's place — or, while
-   * kana are being learned (no sentence is cut then), other sentences the student can read. When the sentence is only
+  /** Wrong sentences for a sentence: others the content has, nearest first (それはパンですか。それは水ですか。), about as long.
+   * Never one made up by putting another word in: ここはお茶の駅です and これは果物じゃないです。りんごです were offered that way, and
+   * whatever a student is shown must be what someone would say (the user, 2026-12-27). When the sentence is only
    * `heard`, never one that sounds the same (この橋・この箸). */
-  const otherSentences = (w: BuiltWord, c: InSentence, heard = false) => {
+  const otherSentences = (c: InSentence, heard = false) => {
     const apart = heard ? unlike(c.s.ja) : () => true;
-    if (gated) return shuffle([...new Set(ctx.sentences.filter((x) => x.ja !== c.s.ja && (!readable || readable(x))).map((x) => x.ja))], rand).filter(apart).slice(0, 3);
-    return swapped(w, c, 30).filter(apart).slice(0, 3);
+    const others = ctx.sentences.filter((x) => x.ja !== c.s.ja && !saysTheSame(c.s, x) && apart(x.ja) && (!readable || readable(x)));
+    // (while kana are being learned there are few to choose from)
+    if (gated) return shuffle([...new Set(others.map((x) => x.ja))], rand).slice(0, 3);
+    const long = others.filter((x) => Math.abs(x.ja.length - c.s.ja.length) <= 6);
+    return [...new Set(nearest(long, sentenceNear(c.s)).map((x) => x.ja))].slice(0, 3);
   };
-  /** Hear the sentence; pick it among the same sentence with other words in the word's place — or, when too few of
-   * those make sense, other sentences with the same word, so that hearing the word is not enough. */
+  /** Hear the sentence; pick it among sentences near it. */
   const hear = (w: BuiltWord): Exercise => {
     const c = inSentence(w, (s) => !recent.includes(s.ja));
     if (c && recent.includes(c.s.ja)) return wordFor(w);
-    let others = c ? otherSentences(w, c, true) : [];
-    if (c && others.length < 2 && !gated) {
-      const same = ctx.sentences.filter((x) => x.words.includes(w.code) && !others.includes(x.ja) && unlike(c.s.ja)(x.ja) && Math.abs(x.ja.length - c.s.ja.length) <= 6 && (!readable || readable(x)));
-      const near = sentenceNear(c.s);
-      others = [...new Set([...others, ...nearest(same, near).map((x) => x.ja)])].slice(0, 3);
-    }
+    const others = c ? otherSentences(c, true) : [];
     if (!c || others.length < 2) return meaningOf(w);
     const all = shuffle([c.s.ja, ...others], rand);
     return { kind: "listen", say: c.s.ja, options: all, answer: all.indexOf(c.s.ja), meaning: c.s.en };
@@ -640,10 +601,10 @@ export function makeKit(ctx: KitContext) {
     const reading = readingOfMark(w, said);
     return { ...t, answers: [...new Set([said, reading].filter((x): x is string => !!x))], listen: true };
   };
-  /** The English of a sentence: pick its Japanese among the same sentence with other words in the word's place. */
+  /** The English of a sentence: pick its Japanese among sentences near it. */
   const sentenceFor = (w: BuiltWord): Exercise => {
     const c = inSentence(w);
-    const others = c ? otherSentences(w, c) : [];
+    const others = c ? otherSentences(c) : [];
     if (!c || others.length < 2) return meaningOf(w);
     const all = shuffle([c.s.ja, ...others], rand);
     return { kind: "choice", label: "How do you say this?", prompt: c.s.en, promptJa: false, options: all, optionsJa: true, answer: all.indexOf(c.s.ja), sayAfter: c.s.ja };
@@ -923,6 +884,5 @@ export function makeKit(ctx: KitContext) {
     nearest,
     heardMeaning,
     build,
-    everySwapped,
   };
 }

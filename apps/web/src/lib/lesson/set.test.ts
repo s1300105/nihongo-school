@@ -55,9 +55,7 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
       lessonsOf(p).forEach((l, i) => {
         const words = p.content.words.filter((w) => w.lesson === ORDER[i]).length;
         const steps = shape(l).slice(0, 4 * words);
-        // (これ: the only sentence it can build is the one just read, so it is heard, and built one word later)
-        if (p === market()[0] && !i) expect(steps.join()).toBe("intro,meaning,comprehend,intro,meaning,heard build,build,build");
-        else expect(steps).toEqual(Array.from({ length: words }, () => ["intro", "meaning", "heard build", "build"]).flat());
+        expect(steps).toEqual(Array.from({ length: words }, () => ["intro", "meaning", "heard build", "build"]).flat());
       });
   });
 

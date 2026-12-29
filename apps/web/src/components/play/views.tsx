@@ -34,7 +34,7 @@ function Asks({ children }: { children: ReactNode }) {
   return <div className={`rounded-3xl px-5 py-4 text-[15px] font-semibold text-stone-800 flat:py-2.5 ${CARD}`}>{children}</div>;
 }
 
-/** What someone says to you, and where you are: the answer is your reply to it. Its English shows on a tap, for reading
+/** What someone says to you, where you are, and what to answer (not where the answer is read aloud): the answer is your reply. Its English shows on a tap, for reading
  * the line is part of the question; the answer's comes once answered. Said aloud at the start (`quiet`: only on a tap). */
 function CueCard({ cue, quiet = false }: { cue: Cue; quiet?: boolean }) {
   const [english, setEnglish] = useState(false);
@@ -46,7 +46,7 @@ function CueCard({ cue, quiet = false }: { cue: Cue; quiet?: boolean }) {
   }, [cue.ja, voice, quiet]);
   return (
     <div className="space-y-2.5 text-left">
-      <p className="text-base font-bold text-stone-700">{cue.scene}</p>
+      <p className="text-base font-semibold text-stone-600">{cue.scene}</p>
       <div className={`rounded-3xl rounded-bl-lg px-4 py-2.5 ${CARD}`}>
         <span className="block text-xs font-extrabold tracking-wide text-stone-500 uppercase">{cue.name}</span>
         <span className="mt-0.5 flex items-center gap-3">
@@ -61,6 +61,7 @@ function CueCard({ cue, quiet = false }: { cue: Cue; quiet?: boolean }) {
           </button>
         )}
       </div>
+      {quiet ? null : <p className="text-lg leading-snug font-bold text-stone-800">{cue.hint}</p>}
     </div>
   );
 }

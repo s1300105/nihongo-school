@@ -88,7 +88,7 @@ function asReplies(base: PracticeInput, n: number, exercises: readonly Exercise[
   const cues = new Map([...base.earlier, base.place].flatMap((p) => p.content.sentences).flatMap((s) => (repliesFor(s, known) ? [[s.ja, s.cue!] as const] : [])));
   const cueOf = (ja: string | undefined): { cue?: Cue } => {
     const cue = cues.get(ja ?? "");
-    return cue ? { cue: { name: SPEAKER[cue.who] ?? cue.who, ja: cue.ja, en: cue.en, scene: cue.scene } } : {};
+    return cue ? { cue: { name: SPEAKER[cue.who] ?? cue.who, ja: cue.ja, en: cue.en, scene: cue.scene, hint: cue.hint } } : {};
   };
   return exercises.map((x) => {
     if (x.kind === "say") return { ...x, items: x.items.map((i) => ({ ...i, ...cueOf(i.text) })) };

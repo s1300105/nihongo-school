@@ -59,7 +59,7 @@ describe("answers given as replies", { timeout: 60_000 }, () => {
 
   it("does not give the first time's questions a line twice", () => {
     for (const p of places.filter((p) => p.replies)) {
-      const said = lessonsOf(p).flatMap((l) => l.exercises.flatMap((x) => (x.kind === "build" || x.kind === "type" ? cuesOf(x).map((c) => c.scene) : [])));
+      const said = lessonsOf(p).flatMap((l) => l.exercises.flatMap((x) => (x.kind === "build" || x.kind === "type" ? cuesOf(x).map((c) => `${c.scene} ${c.ja} ${c.hint}`) : [])));
       expect(new Set(said).size).toBe(said.length);
     }
   });

@@ -30,7 +30,7 @@ export const EXERCISE_KIND: Record<Exercise["kind"], string> = {
 const x0 = (source?: string) => (source ? `「${source}」→ ` : "");
 
 /** The line a reply answers, and its scene. */
-const cued = (cue?: Cue) => (cue ? `${cue.scene} ${cue.name}「${cue.ja}」→ ` : "");
+const cued = (cue?: Cue) => (cue ? `${cue.scene} ${cue.name}「${cue.ja}」→ ${cue.hint} ` : "");
 
 /** One exercise in a line or two: what is asked, and the answer. */
 export function exerciseSummary(e: Exercise): { kind: string; prompt: string; answer: string } {

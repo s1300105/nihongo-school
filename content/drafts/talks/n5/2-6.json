@@ -1,20 +1,12 @@
 {
   "talks": [
     {
-      "scene": "You're choosing a drink at Tanuki's shop.", "who": "tanuki",
+      "scene": "You're at Kappa's hut. You brought some sweets.", "who": "kappa",
       "turns": [
-        ["飲み物は何が好きですか。", "What drinks do you like?", "日本のお茶が大好きです。", "Say you love Japanese tea."],
-        ["そうですか。この店のお茶は日本のお茶です。一杯百円です。", "I see. The tea at this shop is Japanese. It's 100 yen a cup.", "お茶を一杯ください。", "Order one cup of tea."]
+        ["これは何ですか。", "What are these?", "これは私の国のお菓子です。", "Say these are sweets from your country."],
+        ["そうですか。ありがとうございます。お茶は好きですか。", "I see. Thank you. Do you like tea?", "日本のお茶が大好きです。", "Say you love Japanese tea."]
       ],
       "end": ["はい、お茶です。", "Here you are, tea."]
-    },
-    {
-      "scene": "You and a friend sit down at Tanuki's shop.", "who": "tanuki",
-      "turns": [
-        ["コーヒーは一杯三百円です。", "Coffee is 300 yen a cup.", "コーヒーを二杯おねがいします。", "Order two cups of coffee."],
-        ["はい、コーヒーです。日本のお菓子は好きですか。", "Here's your coffee. Do you like Japanese sweets?", "日本のお菓子が大好きです。", "Say you love Japanese sweets.", "Tanuki brings your coffee."]
-      ],
-      "end": ["そうですか。このお菓子は一つ百円です。", "I see. These sweets are 100 yen each."]
     },
     {
       "scene": "You're thirsty, so you stop at Tanuki's shop.", "who": "tanuki",
@@ -25,12 +17,12 @@
       "end": ["はい、牛乳です。", "Here you are, milk."]
     },
     {
-      "scene": "You pick up a bottle you've never seen before.", "who": "tanuki",
+      "scene": "You're visiting your teacher, Kitsune.", "who": "kitsune",
       "turns": [
-        ["それは日本の飲み物です。", "That's a Japanese drink.", "この飲み物は何ですか。", "Ask what this drink is."],
-        ["お茶です。", "It's tea.", "このお茶はいくらですか。", "Ask how much this tea is."]
+        ["お茶ですか、コーヒーですか。", "Tea or coffee?", "お茶をください。", "Ask for tea."],
+        ["はい、お茶です。", "Here you are, tea.", "このお茶は日本のお茶ですか。", "Ask if this tea is Japanese tea.", "Kitsune brings your tea."]
       ],
-      "end": ["百五十円です。", "It's 150 yen."]
+      "end": ["はい、日本のお茶です。", "Yes, it's Japanese tea."]
     },
     {
       "scene": "Tanuki is taking your order.", "who": "tanuki",
@@ -41,12 +33,12 @@
       "end": ["はい、砂糖です。", "Here you are, sugar."]
     },
     {
-      "scene": "You pick up a candy at Tanuki's shop.", "who": "tanuki",
+      "scene": "You and Kappa are taking a walk by the river.", "who": "kappa",
       "turns": [
-        ["その飴は甘いです。", "Those candies are sweet.", "この飴はいくらですか。", "Ask how much this candy is."],
-        ["一つ十円です。", "They're 10 yen each.", "この飴を十個ください。", "Order ten of this candy."]
+        ["甘い物は好きですか。", "Do you like sweet things?", "私は甘い物が大好きです。", "Say you love sweet things."],
+        ["私も大好きです。その飴は甘いですか。", "I love them too. Is that candy sweet?", "この飴は甘いです。", "Say this candy is sweet.", "Kappa gives you a candy. You try it."]
       ],
-      "end": ["はい、百円です。", "OK, that's 100 yen."]
+      "end": ["はい。私は飴が大好きです。", "Yes. I love candy."]
     },
     {
       "scene": "You're having lunch at Tanuki's shop.", "who": "tanuki",
@@ -57,12 +49,20 @@
       "end": ["ありがとうございます。", "Thank you."]
     },
     {
-      "scene": "You're looking at the sweets at Tanuki's shop.", "who": "tanuki",
+      "scene": "You and a friend sit down at Tanuki's shop.", "who": "tanuki",
       "turns": [
-        ["甘い物は好きですか。", "Do you like sweet things?", "甘いお菓子が好きです。", "Say you like sweet treats."],
-        ["そうですか。そのお菓子は甘いです。一つ百円です。", "I see. Those are sweet. They're 100 yen each.", "この小さいお菓子を五つください。", "Order five of these small sweets.", "Tanuki hands you a small sweet."]
+        ["コーヒーは一杯三百円です。", "Coffee is 300 yen a cup.", "コーヒーを二杯おねがいします。", "Order two cups of coffee."],
+        ["はい、コーヒーです。日本のお菓子は好きですか。", "Here's your coffee. Do you like Japanese sweets?", "日本のお菓子が大好きです。", "Say you love Japanese sweets.", "Tanuki brings your coffee."]
       ],
-      "end": ["はい、五百円です。", "OK, that's 500 yen."]
+      "end": ["そうですか。このお菓子は一つ百円です。", "I see. These sweets are 100 yen each."]
+    },
+    {
+      "scene": "You're making sweets with Kappa. You're holding a jar.", "who": "kappa",
+      "turns": [
+        ["それは塩ですか。", "Is that salt?", "これは塩じゃないです。砂糖です。", "Say this isn't salt. Then say it's sugar."],
+        ["お菓子はおいしいですか。", "Are the sweets good?", "このお菓子はおいしいです。", "Say these sweets are delicious.", "The sweets are ready. You try one."]
+      ],
+      "end": ["ありがとうございます。", "Thank you."]
     },
     {
       "scene": "You pick up a cup at Tanuki's shop. It's too big.", "who": "tanuki",
@@ -81,20 +81,12 @@
       "end": ["あなたのカップはこれです。", "This one is your cup."]
     },
     {
-      "scene": "You and Kappa see a shop across the street from Tanuki's.", "who": "kappa",
+      "scene": "You and Kappa are having lunch by the river.", "who": "kappa",
       "turns": [
-        ["あれはコーヒーの店です。", "That's a coffee shop over there.", "あの店のコーヒーは高いですか。", "Ask if the coffee at that shop is expensive."],
-        ["はい、一杯五百円です。この店のコーヒーは三百円です。", "Yes, it's 500 yen a cup. The coffee at this shop is 300 yen.", "この店のコーヒーは安いです。", "Say the coffee at this shop is cheap."]
+        ["これは私の飲み物です。", "This is my drink.", "私の飲み物はどれですか。", "Ask which drink is yours."],
+        ["あなたの飲み物はそれです。", "That one is your drink.", "この飲み物は何ですか。", "Ask what this drink is.", "You pick it up."]
       ],
-      "end": ["はい、安いです。", "Yes, it is."]
-    },
-    {
-      "scene": "Tanuki brings drinks for you and Kappa.", "who": "tanuki",
-      "turns": [
-        ["これはかっぱさんの飲み物です。", "This is Kappa's drink.", "私の飲み物はどれですか。", "Ask which drink is yours."],
-        ["あなたの飲み物はそれです。紅茶です。", "That one is yours. It's black tea.", "この紅茶は甘いですか。", "Ask if this black tea is sweet."]
-      ],
-      "end": ["いいえ。砂糖はこれです。", "No. Here's the sugar."]
+      "end": ["お茶です。", "It's tea."]
     },
     {
       "scene": "You pick up a big rice bowl you like.", "who": "tanuki",
@@ -103,6 +95,14 @@
         ["はい、そうです。日本のちゃわんです。", "Yes, that's right. It's a Japanese rice bowl.", "この大きいちゃわんを二つください。", "Order two of this big rice bowl."]
       ],
       "end": ["はい、二千円です。", "OK, that's 2,000 yen."]
+    },
+    {
+      "scene": "You and Kappa are on the street, outside Tanuki's shop.", "who": "kappa",
+      "turns": [
+        ["あれはコーヒーの店です。", "That's a coffee shop over there.", "あの店のコーヒーは高いですか。", "Ask if the coffee at that shop is expensive."],
+        ["はい、一杯五百円です。この店のコーヒーは三百円です。", "Yes, it's 500 yen a cup. The coffee at this shop is 300 yen.", "この店のコーヒーは安いです。", "Say the coffee at this shop is cheap."]
+      ],
+      "end": ["はい、安いです。", "Yes, it is."]
     }
   ]
 }

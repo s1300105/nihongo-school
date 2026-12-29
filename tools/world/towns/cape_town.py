@@ -259,3 +259,8 @@ def dress_cape_town():
     for j in range(6):
         box("breakwater", "stone_dark", (0.81, 1.33, 1.84),
             (x - 1.44 - j * 0.78, z - j * 0.16, -0.83), -0.19, bevel=0.075)
+
+    # Indigo and vermilion pennants frame the returning boats.
+    nobori(39.15, -6.34, 0.21, "nobori_indigo")
+    nobori(39.97, -6.52, 0.21, "nobori_red")
+    nobori(6.43, 0.14, 0.16, "nobori_red")

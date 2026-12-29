@@ -87,15 +87,17 @@ def wing(x, z, scene):
     box("ridge", "tile_ridge", (3.97, 0.23, 0.21), (x, z - 0.59, y + 4.4))
     box("step", "stone", (2, 0.57, 0.32), (x, z + 2.73, y + 0.13), bevel=0.04)
     if scene == "net":
-        box("canopy", "net", (2.86, 1.86, 0.09), (x, z + 0.48, y + 2.42))
+        # The front hem hangs beyond the eaves so the net reads from above.
+        box("canopy", "net", (2.86, 2.64, 0.09), (x, z + 0.87, y + 2.42))
+        box("hem", "net", (2.86, 0.055, 0.19), (x, z + 2.16, y + 2.31))
         for s in [-1, 1]:
-            box("net", "net", (0.09, 1.9, 1.83), (x + s * 1.39, z + 0.48, y + 1.53))
+            box("net", "net", (0.09, 2.64, 1.83), (x + s * 1.39, z + 0.87, y + 1.53))
             for k in range(5):
                 box(
                     "mesh",
                     "net",
                     (0.025, 0.04, 1.78),
-                    (x + s * (0.95 + k * 0.11), z + 1.42, y + 1.52),
+                    (x + s * (0.95 + k * 0.11), z + 2.16, y + 1.52),
                 )
         box("bed", "cloth", (1.53, 2.05, 0.2), (x, z + 0.48, y + 0.74), bevel=0.07)
     else:
@@ -136,6 +138,20 @@ def wing(x, z, scene):
             0.25,
             tilt=0.23,
         )
+    if scene == "veranda":
+        # Hang glass bells off a bamboo rail at the outer edge of the deck.
+        state = random.getstate()
+        for side in (-1, 1):
+            px = x + side * 3.19
+            cylinder("pole", "bamboo", 0.06, 2.42, (px, z + 2.17, y + 0.61))
+        box("rail", "bamboo", (6.61, 0.1, 0.11), (x, z + 2.17, y + 3.02))
+        for j, key in enumerate(("kimono", "net", "kimono", "net")):
+            px = x + (-2.78, -2.02, 2.02, 2.78)[j]
+            h = y + 2.52 - 0.24 * (j % 2)
+            cylinder("thread", "rope", 0.019, y + 3.02 - h, (px, z + 2.17, h))
+            blob("bell", "net", 0.24, (px, z + 2.17, h))
+            box("strip", key, (0.19, 0.04, 0.67), (px, z + 2.21, h - 0.55), tilt=0.17)
+        random.setstate(state)
     OCC.append((x, z, 4))
 
 

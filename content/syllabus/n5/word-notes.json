@@ -73,6 +73,7 @@
   "七つ": {"pos": "count", "note": "Seven (things). ななつ.", "related": ["六つ", "八つ"]},
   "八つ": {"pos": "count", "note": "Eight (things). やっつ.", "related": ["七つ", "九つ"]},
   "九つ": {"pos": "count", "note": "Nine (things). ここのつ. Ten is とお.", "related": ["八つ"]},
+  "〜杯": {"pos": "counter", "note": "Use 〜杯 for drinks served in cups or glasses. The reading changes: 一杯 いっぱい, 二杯 にはい, 三杯 さんばい, 四杯 よんはい, 五杯 ごはい, 六杯 ろっぱい, 八杯 はっぱい, 十杯 じゅっぱい. 何杯 なんばい asks how many cups.", "related": ["一つ", "〜個"]},
   "〜枚": {"pos": "counter", "note": "Counts flat things: plates, paper, slices of bread. 一枚 いちまい.", "related": ["〜本", "〜個"]},
   "〜本": {"pos": "counter", "note": "Counts long, thin things: spoons, bottles, pens. 一本 いっぽん, 三本 さんぼん, 六本 ろっぽん, 八本 はっぽん, 十本 じゅっぽん. 何本 なんぼん asks how many.", "related": ["〜枚", "〜個"]},
   "箸": {"note": "Chopsticks. A pair has its own counter, 膳 (一膳 いちぜん, 二膳 にぜん); 本 would count single sticks.", "related": ["スプーン", "フォーク"]},

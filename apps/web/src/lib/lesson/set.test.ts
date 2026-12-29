@@ -46,10 +46,14 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
     const shape = (l: BuiltLesson) => l.exercises.map(nameOf);
     // (those with nothing new; the first place has them all)
     const plainOnes = (p: At, ls: BuiltLesson[]) => ls.map((l, i) => (p.content.words.some((w) => w.lesson === ORDER[i]) ? null : shape(l)));
-    const [first, ...rest] = market().map((p) => plainOnes(p, lessonsOf(p)));
-    expect(first.filter((x) => !x)).toHaveLength(4);
-    for (const r of rest) r.forEach((x, i) => x && expect(x).toEqual(first[i]));
-    for (const waits of [() => 0, (i: number) => i % 3]) plainOnes(market()[4], lessonsOf(market()[4], { waits })).forEach((x, i) => x && expect(x).toEqual(first[i]));
+    // (those with talks, and those without: ROWS and TALK_ROWS)
+    for (const same of [market().filter((p) => p.content.talks?.length), market().filter((p) => !p.content.talks?.length)].filter((ps) => ps.length)) {
+      const [first, ...rest] = same.map((p) => plainOnes(p, lessonsOf(p)));
+      expect(first.filter((x) => !x)).toHaveLength(4);
+      for (const r of rest) r.forEach((x, i) => x && expect(x).toEqual(first[i]));
+      const last = same[same.length - 1];
+      for (const waits of [() => 0, (i: number) => i % 3]) plainOnes(last, lessonsOf(last, { waits })).forEach((x, i) => x && expect(x).toEqual(first[i]));
+    }
     // (those that bring the words: the same four steps for each word)
     for (const p of market())
       lessonsOf(p).forEach((l, i) => {
@@ -287,6 +291,7 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
       const lesson = (n: number, asked: ReadonlyMap<string, number>) =>
         buildSetLesson({ place: p, earlier, back: [], before: p.before, seen: standardSeen(earlier, p.seq), waiting, lesson: n, firstTime: false, seed: 2, asked });
       const asked = new Map<string, number>();
+      const inTalk = new Set((p.content.talks ?? []).flatMap((t) => t.turns.map((x) => x.reply))); // (kept for their talk)
       const note = (l: BuiltLesson) => l.exercises.forEach((x) => own.has(sentenceOf(x) ?? "") && asked.set(sentenceOf(x)!, (asked.get(sentenceOf(x)!) ?? 0) + 1));
       for (const n of ORDER) note(lesson(n, new Map(asked)));
       for (const n of [ORDER[2], ORDER[5], ORDER[6], ORDER[7]]) {
@@ -297,9 +302,9 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
         // (a sentence to build or type gives way only to one with none of its words had less and left out)
         for (const [i, x] of l.exercises.entries()) {
           const s = text.get(sentenceOf(x) ?? "");
-          if (!s || !kinds(x) || !l.shared[i] && !own.has(s.ja)) continue;
+          if (!s || !kinds(x) || !l.shared[i] && !own.has(s.ja) || inTalk.has(s.ja)) continue;
           const codes = s.words.filter((c) => p.content.words.some((w) => w.code === c && w.tier !== "know"));
-          const better = codes.map((c) => p.content.sentences.some((o) => o.words.includes(c) && readable(o) && o.tiles.length >= 3 && !here.has(o.ja) && (asked.get(o.ja) ?? 0) < (asked.get(s.ja) ?? 0)));
+          const better = codes.map((c) => p.content.sentences.some((o) => o.words.includes(c) && readable(o) && o.tiles.length >= 3 && !here.has(o.ja) && !inTalk.has(o.ja) && (asked.get(o.ja) ?? 0) < (asked.get(s.ja) ?? 0)));
           if (codes.length) expect(better.every(Boolean), `${p.seq} ${n} ${s.ja}`).toBe(false);
         }
         note(l);

@@ -39,7 +39,7 @@ export function TalkSoFar({ lines }: { lines: NonNullable<Cue["before"]> }) {
   return lines.map((l, i) => (
     <div key={i} className={`w-fit max-w-[88%] rounded-3xl px-4 py-1 ${l.name === "You" ? "ml-auto rounded-br-lg bg-[#dfe8cf]" : `rounded-bl-lg ${CARD}`}`}>
       <span className="sr-only">{l.name}: </span>
-      <Glossed text={l.ja} className="jp block text-lg" />
+      <Glossed text={l.ja} className="jp block text-base" />
     </div>
   ));
 }

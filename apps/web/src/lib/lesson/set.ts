@@ -41,13 +41,14 @@ export const ROWS: Record<number, readonly Row[]> = {
 };
 
 /** The same lessons at a place with talks: a talk is two questions, put in order like the ones it stands for (the user,
- * 2026-12-29: 3, 3, 4 and 3 talks). The rest, and the student's own, are as above: 20 questions, 19 with the scene. */
+ * 2026-12-29: 3, 3, 4 and 3 talks). As many questions as above: 20, 19 with the scene. As many of them are the student's
+ * own on squares 1 and 2; on square 3 all those of one sentence but the talks, which is a little less than PAST's half. */
 const withTalks = (own: readonly number[]): readonly Row[] =>
   (([["meaning", 2], ["talk", 1], ["recall", 1], ["reading", 2], ["heardBuild", 3], ["talk", 1], ["say", 1], ["gap", 1], ["type", 2], ["talk", 1], ["type", 1], ["say", 1]] as const).map(([kind, n], i) => [kind, n, own[i]] as const));
 const TALK_ROWS: Record<number, readonly Row[]> = {
   3: withTalks([1, 0, 0, 0, 2, 0, 0, 0, 1]),
   6: withTalks([1, 0, 0, 1, 2, 0, 0, 0, 1, 0, 1]),
-  7: [["meaning", 2, 2], ["talk", 1], ["recall", 1], ["type", 2, 1], ["talk", 1], ["heardBuild", 3, 3], ["say", 1], ["talk", 1], ["gap", 1, 1], ["type", 1, 1], ["talk", 1], ["say", 1]],
+  7: [["meaning", 2, 2], ["talk", 1], ["recall", 1], ["type", 2, 2], ["talk", 1], ["heardBuild", 3, 3], ["say", 1], ["talk", 1], ["gap", 1, 1], ["type", 1, 1], ["talk", 1], ["say", 1]],
   8: [["recall", 1], ["talk", 1], ["say", 1], ["heardBuild", 3, 3], ["talk", 1], ["gap", 1, 1], ["type", 2, 2], ["talk", 1], ["say", 1], ["recall", 1]],
 };
 /** How many talks each of them has, in the order they are played. */

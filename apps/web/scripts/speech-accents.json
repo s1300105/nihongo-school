@@ -747,7 +747,7 @@
  "nanami|がくこう": "がくこう。",
  "nanami|がっこう": "学校",
  "nanami|がつ": "<phoneme alphabet=\"sapi\" ph=\"ガ'ツ\">がつ</phoneme>。",
- "nanami|が・が": "<phoneme alphabet=\"sapi\" ph=\"ガ+\">が</phoneme>。",
+ "nanami|が・が": "<prosody rate=\"+50%\"><phoneme alphabet=\"sapi\" ph=\"ガー+\">が</phoneme>。</prosody>",
  "nanami|きぐるま": "きぐるま。",
  "nanami|きって": "切手",
  "nanami|きつねさん、ご飯、ごちそうさまでした。": "<phoneme alphabet=\"sapi\" ph=\"キツネサン+\">狐さん</phoneme>、<phoneme alphabet=\"sapi\" ph=\"ゴ'ハン\">ご飯</phoneme>、ごちそうさまでした。",

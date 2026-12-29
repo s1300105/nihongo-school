@@ -26,7 +26,7 @@
     ["朝の電車は七時に出ます。", "The morning train leaves at 7:00."],
     ["朝、店の前に山田さんがいました。", "In the morning Yamada was in front of the shop."],
     ["水曜日の朝も来ますか。", "Do you come on Wednesday mornings too?"],
-    ["朝のお茶はおいしいですね。", "Morning green tea is delicious, isn't it?"],
+    ["朝のお茶はおいしいですね。", "Morning tea is delicious, isn't it?"],
     ["朝、何を飲みますか。", "What do you drink in the morning?"],
     ["昨日の朝は何を食べましたか。", "What did you eat yesterday morning?"],
     ["朝ですよ。かっぱさん、おはようございます。", "It's morning. Good morning, Kappa."],
@@ -64,7 +64,7 @@
     ["毎朝、何を食べますか。", "What do you eat every morning?"],
     ["毎朝八時に電車が出ます。", "A train leaves at 8:00 every morning."],
     ["先生は毎朝紅茶を飲みますか。", "Does the teacher drink black tea every morning?"],
-    ["毎朝、お茶を飲みますか。", "Do you drink green tea every morning?"],
+    ["毎朝、お茶を飲みますか。", "Do you drink tea every morning?"],
     ["友達は毎朝りんごを一つ食べます。", "My friend eats one apple every morning."]
   ],
   "洗う": [

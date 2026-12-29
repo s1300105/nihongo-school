@@ -117,7 +117,7 @@
     ["ふたりで駅に行きました。", "The two of us went to the station together.", ["ふたりで駅へ行きました。", "駅にふたりで行きました。", "駅へふたりで行きました。"]],
     ["友達がふたり来ました。", "Two friends of mine came."],
     ["友達がふたり来ますよ。", "Two friends of mine are coming.", ["友達がふたり来ます。"]],
-    ["ふたりでお茶を飲みました。", "The two of us drank green tea together.", ["お茶をふたりで飲みました。"]],
+    ["ふたりでお茶を飲みました。", "The two of us drank tea together.", ["お茶をふたりで飲みました。"]],
     ["今日はふたりです。", "There are two of us today."],
     ["切符はふたりで千円です。", "Tickets are 1,000 yen for two people."],
     ["ふたりで橋を渡ります。", "The two of us cross the bridge together.", ["橋をふたりで渡ります。"]],
@@ -210,7 +210,7 @@
     ["午後一時の電車が出ました。", "The 1:00 p.m. train left."],
     ["店でパンを買います。", "I'll buy bread at the shop.", ["パンを店で買います。"]],
     ["駅で切符を買いますか。", "Do you buy tickets at the station?", ["切符を駅で買いますか。"]],
-    ["神社でお茶を飲みました。", "I drank green tea at the shrine.", ["お茶を神社で飲みました。"]],
+    ["神社でお茶を飲みました。", "I drank tea at the shrine.", ["お茶を神社で飲みました。"]],
     ["どこで食べますか。", "Where will you eat?"]
   ],
   "dialogue": [

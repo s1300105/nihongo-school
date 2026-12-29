@@ -136,7 +136,7 @@
     ["駅の中に店がありますか。", "Is there a shop in the station?", ["店が駅の中にありますか。"]],
     ["財布の中に千円あります。", "There is 1,000 yen in the wallet."],
     ["かっぱさんは店の中にいません。", "Kappa isn't in the shop."],
-    ["コップの中にお茶がありません。", "There is no green tea in the glass.", ["お茶がコップの中にありません。"]],
+    ["コップの中にお茶がありません。", "There is no tea in the glass.", ["お茶がコップの中にありません。"]],
     ["バスは駅の前です。", "The bus is in front of the station.", ["バスは駅の前にあります。"]],
     ["店は駅の前ですか。", "Is the shop in front of the station?", ["店は駅の前にありますか。"]],
     ["タクシーは神社の前です。", "The taxi is in front of the shrine.", ["タクシーは神社の前にあります。"]],

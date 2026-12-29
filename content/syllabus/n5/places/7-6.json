@@ -61,7 +61,7 @@
     ["あちらは温泉の建物です。", "Over there is the hot-spring building."],
     ["お部屋はどちらですか。", "Which way is my room?"],
     ["どちらに行きますか。", "Which way are you going?", ["どちらへ行きますか。"]],
-    ["お茶をどうぞ。", "Please have some green tea."],
+    ["お茶をどうぞ。", "Please have some tea."],
     ["どうぞ、座ってください。", "Please, have a seat."],
     ["明日、六時に起きる。", "Tomorrow I'll get up at 6:00.", ["明日、六時に起きます。", "明日は六時に起きます。"]],
     ["七時に朝ご飯を食べる。", "I'll eat breakfast at 7:00.", ["七時に朝ご飯を食べます。", "朝ご飯を七時に食べる。", "朝ご飯を七時に食べます。"]],
@@ -93,7 +93,7 @@
     ["毎朝、七時に[起きるます]。", "起きます", "起きります", "I get up at 7:00 every morning.", "起きる drops る before ます: 起きます. Write 起きる alone, or 起きます, not both."],
     ["階段[に]三階に行きます。", "で", "を", "We go up to the 3rd floor by the stairs.", "How you go takes で: 階段で行きます. に is for where you go: 三階に."],
     ["台所に[行きます]階段はどこですか。", "行く", "行って", "Where are the stairs that go to the kitchen?", "Before a noun, a verb takes its dictionary form: 台所に行く階段."],
-    ["お茶を[ください]。あなたのお茶ですよ。", "どうぞ", "どうも", "Here's some green tea. It's yours.", "To give something to someone, say どうぞ; ください asks someone to give it to you."]
+    ["お茶を[ください]。あなたのお茶ですよ。", "どうぞ", "どうも", "Here's some tea. It's yours.", "To give something to someone, say どうぞ; ください asks someone to give it to you."]
   ],
   "translate": [
     ["The stairs are this way.", "階段は[あちら]です。", "こちら", "そちら", "The teacher wrote “this way”, so it is こちら; あちら means that way, over there."],

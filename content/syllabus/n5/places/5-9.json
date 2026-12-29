@@ -66,7 +66,7 @@
     ["この店はいいですね。でも、少し高いです。", "This is a nice shop, isn't it? But it's a little expensive.", ["この店はいいですね。しかし、少し高いです。"]],
     ["天気が悪いですから、図書館で本を読みます。", "The weather is bad, so I'll read a book at the library.", ["天気が悪いですから、本を図書館で読みます。"]],
     ["祭りで友達に会いました。そして、一緒に花火を見ました。", "I met a friend at the festival. And we watched the fireworks together.", ["祭りで友達に会いました。そして、花火を一緒に見ました。", "友達に祭りで会いました。そして、一緒に花火を見ました。", "友達に祭りで会いました。そして、花火を一緒に見ました。", "祭りで友達に会いました。それから、一緒に花火を見ました。", "祭りで友達に会いました。それから、花火を一緒に見ました。", "友達に祭りで会いました。それから、一緒に花火を見ました。", "友達に祭りで会いました。それから、花火を一緒に見ました。"]],
-    ["お茶を飲みました。それから、駅に行きました。", "I drank green tea. Then I went to the station.", ["お茶を飲みました。そして、駅に行きました。"]],
+    ["お茶を飲みました。それから、駅に行きました。", "I drank tea. Then I went to the station.", ["お茶を飲みました。そして、駅に行きました。"]],
     ["この店は狭いです。しかし、人が多いです。", "This shop is cramped. However, there are a lot of people.", ["この店は狭いです。でも、人が多いです。"]],
     ["あの橋は低いです。でも、丈夫です。", "That bridge over there is low. But it's sturdy.", ["あの橋は低いです。しかし、丈夫です。"]],
     ["違います。でも、いい質問です。", "That's not right. But it's a good question."],

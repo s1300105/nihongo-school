@@ -113,6 +113,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
         walkingRank={walking}
         walkingAt={reachedIn(walking).number}
         passed={[...new Set((gates ?? []).map((x) => x.rank))]}
+        who={s.userId}
+        begun={BUILT_RANKS.flatMap((r) => TOWNS[r].flatMap((t) => (t.map && progressOf(r).some((p) => p.town === t.number && p.done.length) ? [t.map] : [])))}
         arrive={arrive === "1"}
         showJourney={journey === "1"}
         meet={

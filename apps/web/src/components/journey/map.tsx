@@ -23,8 +23,8 @@ import { ArrivalGreeting } from "./arrival";
 import { MapCover } from "./cover";
 import { WASHI_QUIET } from "./washi";
 import type { Quality } from "./look";
-import { pageHeld, whenFree } from "./hold";
-import { KAPPA_W, loadRegion, type Region, rememberedPlace, rememberPlace, SKY, YOKAI_W } from "./region";
+import { letGo, pageHeld, whenFree } from "./hold";
+import { hasBeenIn, KAPPA_W, loadRegion, type Region, rememberedPlace, rememberPlace, rememberTown, SKY, YOKAI_W } from "./region";
 import { SquareMark } from "./square-mark";
 import { placeColor, squaresPerPlace, withSquares } from "./squares";
 
@@ -79,6 +79,8 @@ export function JourneyMap({
   walkingRank,
   walkingAt,
   openRanks,
+  who = "",
+  begun,
   aside,
 }: {
   /** On a wide screen, above the lessons in the column beside the map (not shown on narrower ones). */
@@ -89,6 +91,10 @@ export function JourneyMap({
   walkingAt?: number;
   /** The built regions with lessons in (the journey's overview opens their towns); left out, this town's. */
   openRanks?: readonly string[];
+  /** The student (this device remembers the towns each one has been in). */
+  who?: string;
+  /** The maps of the towns where the student has done a lesson: they have been there. */
+  begun?: readonly string[];
   /** The ranks whose gate the student has passed (the journey's overview). */
   passed?: readonly string[];
   /** Open on the whole journey (the overview's Journey view): after passing a gate. */
@@ -261,6 +267,9 @@ export function JourneyMap({
     arrived.current?.();
   };
 
+  // (gone to another page: a quick way back finds the map free to be made)
+  useEffect(() => letGo, []);
+
   useEffect(() => {
     let live = true;
     let again = 0;
@@ -298,6 +307,7 @@ export function JourneyMap({
       if (!arrive) return;
       arrived.current = () => {
         arrived.current = null;
+        rememberTown(who, regionId);
         endTrip();
         kappaMove.current("wave");
         greet.current();
@@ -352,6 +362,10 @@ export function JourneyMap({
     setSelected(i);
     goTo.current(i);
   };
+  // In a town that is shown without the trip there, the student has been from then on.
+  useEffect(() => {
+    if (ready && !arrive) rememberTown(who, regionId);
+  }, [ready, arrive, who, regionId]);
   // Back from a lesson just finished, the kappa is glad. It stays at the square it was at, done or not: going on to the
   // next one is the student's to choose (the user, 2026-12-27).
   useEffect(() => {
@@ -381,7 +395,9 @@ export function JourneyMap({
   // once, here, while the next town's page loads behind it; that page carries it on and puts the kappa at its first
   // place (no walk to the way out, nor in from the entrance).
   const townDone = region ? (stops ? stops.length > 0 && stops.every((x) => x.state === "done") : done >= region.places.length) : false;
-  const nextHref = nextTown?.map ? `${linkBase}${nextTown.map}${stops ? "" : "&done=0"}&arrive=1` : null;
+  // The trip is for the first time there. (nextTown is known once the map's description is in, so never on the server.)
+  const nextIsNew = !!nextTown?.map && !hasBeenIn(who, nextTown.map, begun);
+  const nextHref = nextTown?.map ? `${linkBase}${nextTown.map}${stops ? "" : "&done=0"}${nextIsNew ? "&arrive=1" : ""}` : null;
   const router = useRouter();
   const [departing, setDeparting] = useState<"movie" | "cover" | null>(null);
   const departMovie = nextTown?.map ? townMovie(rank, nextTown.number) : undefined;
@@ -392,7 +408,7 @@ export function JourneyMap({
     if (!allDone || departing) return;
     if (atGate) return gate.built ? router.push(`/gate/${rank}`) : undefined;
     if (!nextHref || !nextTown?.map) return;
-    if (departMovie && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (nextIsNew && departMovie && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       beginTrip(nextTown.map);
       setDeparting("movie");
     }
@@ -632,6 +648,7 @@ export function JourneyMap({
             openAll={openAll}
             linkBase={linkBase}
             passed={passed}
+            isNew={(map) => !hasBeenIn(who, map, begun)}
             startOn={overviewOn}
             onClose={closeOverview}
           />

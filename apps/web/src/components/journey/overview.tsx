@@ -27,8 +27,11 @@ export function RegionOverview({
   passed = [],
   progress = 0,
   startOn = "region",
+  isNew = () => true,
   onClose,
 }: {
+  /** whether the student has never been in the town of this map: the trip there plays */
+  isNew?: (map: string) => boolean;
   /** which view to open on: the region's towns, or the whole journey */
   startOn?: "region" | "journey";
   /** the ranks whose gate the student has passed */
@@ -169,7 +172,7 @@ export function RegionOverview({
               <li key={t.number} className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2" style={style}>
                 {can ? (
                   <Link
-                    href={`${linkBase}${t.map}${state === "open" && shown === rank && t.number === current + 1 ? "&arrive=1" : ""}`}
+                    href={`${linkBase}${t.map}${state === "open" && shown === rank && t.number === current + 1 && isNew(t.map!) ? "&arrive=1" : ""}`}
                     className="flex flex-col items-center"
                     aria-label={t.name}
                   >

@@ -1,6 +1,6 @@
 "use client";
 
-import { FastForward, Volume2 } from "lucide-react";
+import { FastForward, LoaderCircle, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { clipFor, type Movie } from "@/lib/movies";
 
@@ -9,6 +9,8 @@ const START_WITHIN_MS = 10_000;
 /** The skip button comes after a moment, so the tap that started the trip does not skip the clip. */
 const SKIP_AFTER_MS = 700;
 const FADE_MS = 450;
+/** A clip that stops for more to come in says so after this long, and is given up when nothing comes for START_WITHIN_MS. */
+const SAY_WAITING_MS = 600;
 
 /**
  * A trip that started in the town before: its clip began playing there the moment "Go to …" was pressed, while the
@@ -49,6 +51,8 @@ export function TownMovie({ movie, label, onDone, from = 0 }: { movie: Movie; la
   const [canSkip, setCanSkip] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [waiting, setWaiting] = useState(false); // (stopped on the way: the connection is slower than the clip)
+  const stopped = useRef<number[]>([]);
   const done = useRef(false);
   const started = useRef(false);
   const doneRef = useRef(onDone);
@@ -96,6 +100,18 @@ export function TownMovie({ movie, label, onDone, from = 0 }: { movie: Movie; la
     // The clip is chosen once: a new movie is not passed while one plays.
   }, [finish]);
 
+  const goOn = () => {
+    stopped.current.forEach((t) => window.clearTimeout(t));
+    stopped.current = [];
+    setWaiting(false);
+  };
+  const stop = () => {
+    // (before it first plays, START_WITHIN_MS from the start of the trip decides)
+    if (!started.current || stopped.current.length || done.current) return;
+    stopped.current = [window.setTimeout(() => setWaiting(true), SAY_WAITING_MS), window.setTimeout(() => finish(), START_WITHIN_MS)];
+  };
+  useEffect(() => () => stopped.current.forEach((t) => window.clearTimeout(t)), []);
+
   const soundOn = () => {
     const v = video.current;
     if (!v) return;
@@ -122,7 +138,11 @@ export function TownMovie({ movie, label, onDone, from = 0 }: { movie: Movie; la
           // carried on from the page before, the clip may already be over
           if (from > 0 && from >= e.currentTarget.duration - 0.3) finish(false);
         }}
-        onPlaying={() => (started.current = true)}
+        onPlaying={() => {
+          started.current = true;
+          goOn();
+        }}
+        onWaiting={stop}
         onTimeUpdate={(e) => {
           const v = e.currentTarget;
           if (v.duration) setProgress(v.currentTime / v.duration);
@@ -130,6 +150,13 @@ export function TownMovie({ movie, label, onDone, from = 0 }: { movie: Movie; la
         onEnded={() => finish()}
         onError={() => finish(false)}
       />
+      <p role="status" className="absolute inset-x-0 bottom-8 flex justify-center">
+        {waiting ? (
+          <span className="flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-sm font-extrabold text-white">
+            <LoaderCircle className="size-4 animate-spin" strokeWidth={3} aria-hidden /> Slow connection. You can skip ahead.
+          </span>
+        ) : null}
+      </p>
       <div className="absolute top-4 right-4 flex gap-2" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         {muted ? (
           <button

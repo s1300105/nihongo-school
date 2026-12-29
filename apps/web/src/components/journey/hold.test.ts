@@ -37,6 +37,17 @@ describe("the map stands still while another page is opened", () => {
     expect(pageHeld()).toBe(false);
   });
 
+  it("lets go once the map has gone, or the student went back: the same page again is not held", async () => {
+    const { location, press } = page("/home");
+    const { letGo, pageHeld } = await import("./hold");
+    press("/practice");
+    location.pathname = "/practice"; // (the map goes)
+    letGo();
+    vi.advanceTimersByTime(1600);
+    location.pathname = "/home";
+    expect(pageHeld()).toBe(false);
+  });
+
   it("does not hold a map that is opened by a link", async () => {
     const { location, press } = page("/profile");
     const { pageHeld } = await import("./hold");

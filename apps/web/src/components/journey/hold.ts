@@ -14,6 +14,11 @@ if (typeof document !== "undefined")
     true,
   );
 
+/** The page that was waited for is there (the map has gone), or the student went back: coming to the map again, it does not
+ * wait out what is left of the press before. */
+export const letGo = () => void (pressed = { on: "", until: 0 });
+if (typeof window !== "undefined") window.addEventListener?.("popstate", letGo);
+
 /**
  * Whether a link to another page was pressed on this one and that page is still to come. The map then stands still, and
  * so does what is left of getting it ready (its surfaces, its batches, its shaders): on a slow device they would hold up

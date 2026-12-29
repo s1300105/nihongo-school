@@ -92,9 +92,14 @@ function asReplies(base: PracticeInput, n: number, exercises: readonly Exercise[
   };
   return exercises.map((x) => {
     if (x.kind === "say") return { ...x, items: x.items.map((i) => ({ ...i, ...cueOf(i.text) })) };
-    return (x.kind === "build" && !x.say) || (x.kind === "type" && !x.listen) ? { ...x, ...cueOf(sentenceOf(x)) } : x;
+    if (x.kind === "type" && !x.listen) return { ...x, ...cueOf(sentenceOf(x)) };
+    if (x.kind !== "build" || x.say) return x;
+    const { cue } = cueOf(sentenceOf(x));
+    return cue ? { ...x, cue, accepted: withoutOpener(x.accepted) } : x;
   });
 }
+/** A reply is as right without its 「すみません、」 (the user, 2026-12-29). */
+export const withoutOpener = (accepted: readonly string[]): string[] => [...new Set(accepted.flatMap((a) => [a, a.replace(/^すみません、/, "")]))];
 /** What the student can read in lesson `n`: the earlier places' items, and those the lessons before it brought. */
 const readBy = (base: Pick<PracticeInput, "before" | "place">, n: number): ReadonlySet<string> => {
   const done = lessonOrder(SET_PRACTICE).slice(0, n);

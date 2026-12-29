@@ -7,7 +7,7 @@ import type { Exercise } from "./build";
 import { lessonOrder } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
 import { SET_PRACTICE, shareOut } from "./rules";
-import { buildSetLesson } from "./set";
+import { buildSetLesson, withoutOpener } from "./set";
 
 /** Answers given as replies (docs/教材の構成.md, 3.8), with the drafts that wait for the user's check put in. */
 const DRAFTS = path.resolve(__dirname, "../../../../../content/drafts");
@@ -55,6 +55,11 @@ describe("answers given as replies", { timeout: 60_000 }, () => {
           else expect(l.exercises.flatMap(cuesOf)).toEqual([]);
           for (const x of l.exercises) if (x.kind === "build" && x.say) expect(x.cue).toBeUndefined();
         }
+  });
+
+  it("takes a reply without its opening すみません too", () => {
+    expect(withoutOpener(["すみません、砂糖をおねがいします。"])).toEqual(["すみません、砂糖をおねがいします。", "砂糖をおねがいします。"]);
+    expect(withoutOpener(["砂糖をください。"])).toEqual(["砂糖をください。"]);
   });
 
   it("does not give the first time's questions a line twice", () => {

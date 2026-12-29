@@ -560,6 +560,7 @@ export async function buildPlace(
     if (!(CALLERS as readonly string[]).includes(who)) bad(`話し手「${who}」がいない`);
     if (!scene?.trim() || scene.length > MAX_SCENE) bad(`場面は英語 1 行（${MAX_SCENE} 字まで）`);
     if (!hint?.trim() || hint.length > MAX_HINT) bad(`どう答えるかのヒントは英語 1 行（${MAX_HINT} 字まで）`);
+    if (reply.startsWith("すみません、") && !/excuse me/i.test(hint ?? "")) bad("「すみません」から始まる返事は、ヒントに Excuse me と書く");
     if (!en?.trim()) bad("相手のせりふの英語がない");
     if (ja === reply) bad("相手のせりふと同じ");
     const t = await checked(ja, "相手のせりふ");

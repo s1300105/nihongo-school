@@ -13,7 +13,6 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 出した日 | 出す側 | 中身 | 状態 | 受けた日 |
 |---|---|---|---|---|
 | 2026-12-26 | app | [宣伝の動画の名前を「Kappily」に変えてほしい](2026-12-26_appからreview_動画の名前をKappilyに.md) | 受けた | 2026-12-27 |
-| 2026-12-28 | app | [#1381（「かっぱ君」の録音の読み）を点検してほしい](2026-12-28_appからreview_1381のかっぱ君の読み.md) | 受けた | 2026-12-29 |
 
 ## 済み・取り下げ
 
@@ -27,6 +26,7 @@ nihongo-review（Codex。点検と Short）に頼みたいことを、このフ�
 | 2026-12-28 | content | [N4 の例文の名前（#1343・#1344）の点検](2026-12-28_contentからreview_n4の例文の名前の点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1343](https://github.com/s1300105/nihongo-school/pull/1343)、[#1344](https://github.com/s1300105/nihongo-school/pull/1344) |
 | 2026-12-28 | content | [Town 3 の例文の下書き（#1315）の自然さの点検](2026-12-28_contentからreview_Town3の例文の下書きの点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |
 | 2026-12-28 | content | [Town 3 の例文の下書き（#1315）の、直した所の再点検](2026-12-28_contentからreview_Town3の下書きの再点検.md) | 済み | 2026-12-28 | 2026-12-28 | [#1315](https://github.com/s1300105/nihongo-school/pull/1315) |
+| 2026-12-28 | app | [#1381（「かっぱ君」の録音の読み）を点検してほしい](2026-12-28_appからreview_1381のかっぱ君の読み.md) | 済み | 2026-12-29 | 2026-12-29 | [#1381](https://github.com/s1300105/nihongo-school/pull/1381) |
 | 2026-12-28 | app | [#1360（町の入口：模様を Web Worker で描く）を点検してほしい](2026-12-28_appからreview_1360の模様を裏側で描く.md) | 済み | 2026-12-28 | 2026-12-28 | [#1360](https://github.com/s1300105/nihongo-school/pull/1360) |
 | 2026-12-28 | app | [#1332（拡大した画面の電話と、中・低画質の峠の雲）を点検してほしい](2026-12-28_appからreview_1332の電話の拡大と峠の雲.md) | 済み | 2026-12-28 | 2026-12-28 | [#1332](https://github.com/s1300105/nihongo-school/pull/1332) |
 | 2026-12-27 | content | [茶畑の里（Town 4）に足した例文（#1204・#1212・#1218）の点検](2026-12-27_contentからreview_茶畑の里の例文の点検.md) | 済み | 2026-12-27 | 2026-12-27 | [#1204](https://github.com/s1300105/nihongo-school/pull/1204)・[#1212](https://github.com/s1300105/nihongo-school/pull/1212)・[#1218](https://github.com/s1300105/nihongo-school/pull/1218) |

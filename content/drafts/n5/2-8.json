@@ -100,8 +100,7 @@
     ["大きいスプーンはどれですか。", "Which spoon is the big one?"],
     ["このスプーンは安いですよ。", "These spoons are cheap."],
     ["カレーのスプーンはどれですか。", "Which spoon is for the curry?"],
-    ["このスプーンは小さいです。大きいスプーンをください。", "This spoon is small. A big spoon, please."],
-    ["砂糖とスプーンをおねがいします。", "Sugar and a spoon, please."]
+    ["このスプーンは小さいです。大きいスプーンをください。", "This spoon is small. A big spoon, please."]
   ],
   "フォーク": [
     ["フォークをおねがいします。", "A fork, please."],
@@ -196,8 +195,7 @@
     ["このナイフは日本の物ですか。", "Is this knife from Japan?"],
     ["箸はここです。ナイフはあそこです。", "The chopsticks are here. The knives are over there."],
     ["このナイフとフォークはいくらですか。", "How much are this knife and fork?"],
-    ["大きいナイフはどこですか。", "Where is the big knife?"],
-    ["パンのナイフはこれですか。", "Is this the bread knife?"]
+    ["大きいナイフはどこですか。", "Where is the big knife?"]
   ],
   "箱": [
     ["この箱は何ですか。", "What is this box?"],
@@ -214,7 +212,6 @@
     ["りんごの箱はここですよ。", "The box of apples is here."],
     ["この箱のお菓子はいくらですか。", "How much are the sweets in this box?"],
     ["このお菓子の箱は大きいですね。", "This box of sweets is big, isn't it?"],
-    ["この箱は全部お菓子ですか。", "Is this box all sweets?"],
     ["この箱のみかんは全部甘いですよ。", "The mandarin oranges in this box are all sweet."],
     ["その箱は私の物ですよ。", "That box is mine."],
     ["この箱のりんごを全部ください。", "All the apples in this box, please."],

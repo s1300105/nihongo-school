@@ -70,8 +70,7 @@
     ["この店のカレーは安いです。", "The curry at this shop is cheap."],
     ["これは豚肉のカレーですか。", "Is this pork curry?"],
     ["私はカレーをおねがいします。", "I'll have curry, please."],
-    ["カレーを三つください。", "Three curries, please."],
-    ["野菜のカレーをください。", "A vegetable curry, please."]
+    ["カレーを三つください。", "Three curries, please."]
   ],
   "しょうゆ": [
     ["すみません、しょうゆをください。", "Excuse me, soy sauce, please."],
@@ -85,8 +84,7 @@
     ["あの店のしょうゆは安いです。", "The soy sauce at that shop over there is cheap."],
     ["すみません、これはしょうゆですか。", "Excuse me, is this soy sauce?"],
     ["すみません、しょうゆはどれですか。", "Excuse me, which one is the soy sauce?"],
-    ["このしょうゆは高いです。安いしょうゆはどれですか。", "This soy sauce is expensive. Which soy sauce is the cheap one?"],
-    ["この小さいしょうゆをください。", "This small soy sauce, please."]
+    ["このしょうゆは高いです。安いしょうゆはどれですか。", "This soy sauce is expensive. Which soy sauce is the cheap one?"]
   ],
   "辛い": [
     ["このカレーは辛いですか。", "Is this curry spicy?"],
@@ -180,8 +178,7 @@
     ["外国の食べ物は好きですか。", "Do you like food from other countries?"],
     ["カレーは日本の食べ物ですか。", "Is curry a Japanese food?"],
     ["これは辛いですか。私は辛い食べ物が嫌いです。", "Is this spicy? I don't like spicy food."],
-    ["私の国の食べ物は辛いです。", "The food in my country is spicy."],
-    ["この店の食べ物は安いです。", "The food at this shop is cheap."]
+    ["私の国の食べ物は辛いです。", "The food in my country is spicy."]
   ],
   "とり肉": [
     ["とり肉が好きです。", "I like chicken."],
@@ -195,8 +192,7 @@
     ["このとり肉はいくらですか。", "How much is this chicken?"],
     ["これはとり肉じゃないです。豚肉です。", "This isn't chicken. It's pork."],
     ["このカレーの肉はとり肉ですか。", "Is the meat in this curry chicken?"],
-    ["とり肉のカレーは辛いですか。", "Is the chicken curry spicy?"],
-    ["肉はとり肉が好きです。", "When it comes to meat, I like chicken."]
+    ["とり肉のカレーは辛いですか。", "Is the chicken curry spicy?"]
   ],
   "塩": [
     ["すみません、塩をください。", "Excuse me, salt, please."],
@@ -206,8 +202,7 @@
     ["この塩はいくらですか。", "How much is this salt?"],
     ["しょうゆはこれです。塩はそれです。", "This is the soy sauce. That is the salt."],
     ["すみません、それは塩ですか。", "Excuse me, is that salt?"],
-    ["この塩は安いです。", "This salt is cheap."],
-    ["しょうゆをください。塩もください。", "Soy sauce, please. Salt too, please."]
+    ["この塩は安いです。", "This salt is cheap."]
   ],
   "バター": [
     ["バターをください。", "Butter, please."],
@@ -217,7 +212,6 @@
     ["これはバターですか。", "Is this butter?"],
     ["パンをください。バターもください。", "Bread, please. Butter too, please."],
     ["外国のバターは高いです。", "Butter from abroad is expensive."],
-    ["このバターは日本の物ですか。", "Is this butter from Japan?"],
     ["バターはどれですか。", "Which one is the butter?"]
   ]
 }

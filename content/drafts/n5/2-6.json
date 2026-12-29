@@ -160,8 +160,7 @@
     ["この牛乳はおいしいです。", "This milk is good."],
     ["この店の食べ物は全部おいしいです。", "All the food at this shop is delicious."],
     ["あの店はおいしいです。", "The food at that shop over there is good."],
-    ["この店のご飯はおいしいです。", "The rice at this shop is delicious."],
-    ["すみません、おいしいお菓子はどれですか。", "Excuse me, which sweets are the good ones?"]
+    ["この店のご飯はおいしいです。", "The rice at this shop is delicious."]
   ],
   "飴": [
     ["この飴は一つ十円です。", "These candies are 10 yen each."],

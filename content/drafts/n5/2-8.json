@@ -22,7 +22,6 @@
     ["この飴を七つください。", "Seven of these candies, please."],
     ["すみません、このお菓子を七つおねがいします。", "Excuse me, seven of these sweets, please."],
     ["大きいりんごを七つください。", "Seven big apples, please."],
-    ["このみかんはおいしいですね。七つください。", "These mandarin oranges are good, aren't they? Seven, please."],
     ["みかんを七つください。いくらですか。", "Seven mandarin oranges, please. How much is that?"]
   ],
   "八つ": [
@@ -60,8 +59,7 @@
     ["パンは三枚ですね。", "Three slices of bread, right?"],
     ["大きいお皿は一枚五百円です。", "The big plates are 500 yen each."],
     ["このパンを四枚ください。", "Four slices of this bread, please."],
-    ["このお皿は安いですね。五枚ください。", "These plates are cheap, aren't they? Five, please."],
-    ["パンを二枚ください。バターもください。", "Two slices of bread, please. Butter too, please."]
+    ["このお皿は安いですね。五枚ください。", "These plates are cheap, aren't they? Five, please."]
   ],
   "箸": [
     ["すみません、箸をください。", "Excuse me, chopsticks, please."],
@@ -79,7 +77,7 @@
     ["日本の箸が好きです。", "I like Japanese chopsticks."],
     ["この箸はどこの箸ですか。", "Where are these chopsticks from?"],
     ["箸もください。", "Chopsticks too, please."],
-    ["この箸は山田さんの箸ですよ。", "These are Yamada's chopsticks."]
+    ["これは山田さんの箸ですよ。", "These are Yamada's chopsticks."]
   ],
   "スプーン": [
     ["すみません、スプーンはどこですか。", "Excuse me, where are the spoons?"],
@@ -167,7 +165,6 @@
     ["このお皿は高いですね。安いお皿はどれですか。", "This plate is expensive, isn't it? Which plates are the cheap ones?"],
     ["このコップとお皿はいくらですか。", "How much are this glass and plate?"],
     ["このお皿は大きいですね。いくらですか。", "This plate is big, isn't it? How much is it?"],
-    ["日本のお皿は高いですね。", "Japanese plates are expensive, aren't they?"],
     ["大きいお皿はあそこです。小さいお皿はここです。", "The big plates are over there. The small plates are here."],
     ["お皿を十枚ください。コップも十個ください。", "Ten plates, please. Ten glasses too, please."]
   ],

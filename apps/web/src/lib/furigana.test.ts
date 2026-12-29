@@ -47,6 +47,13 @@ describe("furigana", () => {
     expect(read("あの人は日本人です。")).toBe("あの人(ひと)は日本人(にほんじん)です。");
   });
 
+  // (the tengu's また来なさい was shown as こなさい, 2026-12-29)
+  it("reads 来なさい きなさい, and 来ない こない", () => {
+    expect(read("もう一度復習して、また来なさい。")).toContain("来(き)なさい");
+    expect(read("来ないでください。")).toBe("来(こ)ないでください。");
+    expect(read("家を建てた")).toBe("家(いえ)を建(た)てた");
+  });
+
   it("reads a piece of a sentence as the sentence does", () => {
     const text = "六月一日に来ました。";
     expect(write(rubySlice(text, 2, 4))).toBe("一日(ついたち)");

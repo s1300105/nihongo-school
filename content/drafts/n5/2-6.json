@@ -16,7 +16,7 @@
     ["私の友達は日本のお茶が好きです。", "My friend likes Japanese green tea."],
     ["この店のお茶はいくらですか。", "How much is the green tea at this shop?"],
     ["高いお茶はどれですか。", "Which green tea is the expensive one?"],
-    ["お茶は百五十円です。", "The green tea is 150 yen."]
+    ["お茶は百円です。", "Green tea is 100 yen."]
   ],
   "紅茶": [
     ["すみません、紅茶をおねがいします。", "Excuse me, black tea, please."],
@@ -68,7 +68,7 @@
     ["コーヒーは何杯ですか。", "How many cups of coffee?"],
     ["カレーを一つください。水も一杯おねがいします。", "One curry, please. A glass of water too, please."],
     ["すみません、お茶を四杯おねがいします。", "Excuse me, four cups of green tea, please."],
-    ["紅茶は二杯ですか、三杯ですか。", "Two cups of black tea, or three?"],
+    ["この店のお茶は一杯百円です。安いです。", "The green tea at this shop is 100 yen a cup. That's cheap."],
     ["コーヒーを二杯ください。紅茶も一杯ください。", "Two cups of coffee, please. A cup of black tea too, please."],
     ["この店の紅茶は一杯二百円です。", "The black tea at this shop is 200 yen a cup."],
     ["お茶を二杯ください。パンも二つください。", "Two cups of green tea, please. Two bread rolls too, please."],

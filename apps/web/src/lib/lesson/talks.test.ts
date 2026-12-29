@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type PlaceFile } from "@/lib/syllabus/content";
@@ -13,7 +13,8 @@ import { buildSetLesson, replyForms } from "./set";
 const DRAFTS = path.resolve(__dirname, "../../../../../content/drafts");
 type Talks = NonNullable<PlaceFile["talks"]>;
 const json = <T,>(...at: string[]) => JSON.parse(readFileSync(path.join(DRAFTS, ...at), "utf8")) as T;
-const drafts = readdirSync(path.join(DRAFTS, "talks/n5")).map((f) => f.replace(".json", ""));
+const WAITING = path.join(DRAFTS, "talks/n5");
+const drafts = existsSync(WAITING) ? readdirSync(WAITING).map((f) => f.replace(".json", "")) : [];
 
 const ORDER = lessonOrder(SET_PRACTICE);
 type At = PlaceData & { before: Set<string>; at: string; talks?: Talks; errors: string[] };
@@ -23,9 +24,9 @@ beforeAll(async () => {
   for (const [t, n, f] of placeFiles("n5").filter(([t]) => t <= 2)) {
     const p = all.find((x) => x.town === t && x.number === n)!;
     const at = `${t}-${n}`;
-    const talks = drafts.includes(at) ? json<{ talks: Talks }>("talks/n5", `${at}.json`).talks : undefined;
+    const talks = drafts.includes(at) ? json<{ talks: Talks }>("talks/n5", `${at}.json`).talks : f.talks;
     // (a reply is one of the sentences that wait too: what the place's own lack is added)
-    const waiting = talks ? Object.values(json<Record<string, [string, string][]>>("n5", `${at}.json`)).flat() : [];
+    const waiting = drafts.includes(at) ? Object.values(json<Record<string, [string, string][]>>("n5", `${at}.json`)).flat() : [];
     const own = new Set(f.sentences!.map(([ja]) => ja));
     const added = (talks ?? []).flatMap((t) => t.turns.map((x) => x[2])).flatMap((ja) => (own.has(ja) ? [] : waiting.filter((s) => s[0] === ja).slice(0, 1)));
     const { built, errors } = await buildPlace(p, { ...f, sentences: [...f.sentences!, ...added], ...(talks ? { talks } : {}) }, tag, { pictures: pictureCodes(), categories: wordCategories("n5"), ...notesFor("n5"), kanaBefore: kanaBefore(all, p.seq) });

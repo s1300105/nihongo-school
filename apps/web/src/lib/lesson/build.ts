@@ -35,7 +35,7 @@ export function readingsOf(words: readonly { label: string; reading?: string }[]
 
 /** What someone says just before the answer, with where you are and what to answer: the answer is your reply. Its English
  * is then shown only once answered (docs/教材の構成.md, 3.8). */
-export type Cue = { name: string; ja: string; en: string; scene: string; hint: string };
+export type Cue = { name: string; ja: string; en: string; scene: string; hint: string; before?: { name: string; ja: string }[] };
 
 export type Exercise =
   | { kind: "intro"; phrase: Phrase }

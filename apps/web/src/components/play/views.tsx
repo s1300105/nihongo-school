@@ -46,7 +46,13 @@ function CueCard({ cue, quiet = false }: { cue: Cue; quiet?: boolean }) {
   }, [cue.ja, voice, quiet]);
   return (
     <div className="space-y-2.5 text-left">
-      <p className="text-base font-semibold text-stone-600">{cue.scene}</p>
+      {cue.scene ? <p className="text-base font-semibold text-stone-600">{cue.scene}</p> : null}
+      {cue.before?.map((l) => (
+        <p key={l.ja} className={`flex items-baseline gap-2 text-stone-600 ${l.name === "You" ? "justify-end" : ""}`}>
+          <span className="shrink-0 text-xs font-extrabold tracking-wide uppercase">{l.name}</span>
+          <Glossed text={l.ja} className="jp min-w-0 text-base" />
+        </p>
+      ))}
       <div className={`rounded-3xl rounded-bl-lg px-4 py-2.5 ${CARD}`}>
         <span className="block text-xs font-extrabold tracking-wide text-stone-500 uppercase">{cue.name}</span>
         <span className="mt-0.5 flex items-center gap-3">

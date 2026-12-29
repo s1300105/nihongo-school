@@ -73,6 +73,9 @@ export function saysOnTap(x: Exercise): { text: string; voice: Voice }[] {
     case "build":
       for (const t of x.tiles) add(tileSpeech(t, x.answer).text);
       break;
+    case "say":
+      for (const i of x.items) add(i.text); // (each is read as it comes up)
+      break;
     case "fill":
     case "type":
     case "spot":

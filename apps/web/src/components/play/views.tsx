@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Heart, Lightbulb, Mic, Play as PlayIcon, Snail, Sparkles, Volume2, X as XIcon } from "lucide-react";
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Furigana } from "@/components/furigana";
 import { btn } from "@/components/game/ui";
@@ -18,7 +18,7 @@ import { tileSpeech, type Voice, voiceOfSpeaker, wordSpeechText } from "@/lib/sp
 import { recognizerClass } from "@/lib/listen";
 import { MIC_LABEL, UNHEARD, useMic } from "./mic";
 import { useGate, useRuby, useRubyMixed, useShow } from "./script";
-import { isSpeaking, onSpeakingChange, play, speak, speakAll, speakAside, speechRefused } from "./sound";
+import { heardNow, isSpeaking, onHeardChange, onSpeakingChange, play, speak, speakAll, speakAside, speechRefused } from "./sound";
 
 /** The English of the sentence a question is about, under its Japanese: it says what to answer, so it is read as easily
  * as the question itself, set apart by a line. */
@@ -1092,6 +1092,9 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
 /** What a student is told when only the start of the answer was heard. The first time costs no try. */
 export const CUT_SHORT = "I only heard the start. Say it all in one go.";
 
+/** Who is heard while a sentence to say is read by itself (./sound.ts, `heardNow`). */
+const MODEL = "model";
+
 /** Say a run of words or sentences aloud, one after another. Two tries each; a miss waits, and the student may say the
  * browser misheard. Browsers without speech recognition skip the whole run. */
 export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "say" }>; onDone: (right: boolean) => void; onSkip: () => void }) {
@@ -1116,9 +1119,12 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
   }, []);
   useEffect(() => {
     if (finished) return;
-    const t = setTimeout(() => !busy() && speak(item.text), 250);
+    const t = setTimeout(() => !busy() && speak(item.text, false, "nanami", undefined, MODEL), 250);
     return () => clearTimeout(t);
   }, [item.text, finished]);
+  // The sentence is heard to its end before the microphone can be pressed: pressing it would cut the sentence off (the
+  // user, 2026-12-29). Only while it sounds, not while it is fetched: on a slow line nobody is kept waiting.
+  const reading = useSyncExternalStore(onHeardChange, () => heardNow() === MODEL, () => false);
 
   const marked = (ok: boolean) => marks.map((m, i) => (i === at ? ok : m));
   const mark = (ok: boolean) => {
@@ -1202,7 +1208,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
         <div className="flex flex-col items-center gap-3">
           <button
             type="button"
-            disabled={finished || listening || state !== null}
+            disabled={finished || listening || reading || state !== null}
             onClick={listen}
             aria-label="Speak"
             className={`flex size-24 items-center justify-center rounded-full text-white transition disabled:opacity-60 ${
@@ -1212,7 +1218,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
             <Mic className="size-10" aria-hidden />
           </button>
           <p className="text-sm font-bold text-stone-500">
-            {state === true ? "Nice!" : state === false ? (missed ? "Not quite" : "Let's go on") : mic !== "off" ? MIC_LABEL[mic] : tries ? "Almost — try once more" : "Tap and speak"}
+            {state === true ? "Nice!" : state === false ? (missed ? "Not quite" : "Let's go on") : mic !== "off" ? MIC_LABEL[mic] : reading ? "Listen first…" : tries ? "Almost — try once more" : "Tap and speak"}
           </p>
           {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
           {missed ? (

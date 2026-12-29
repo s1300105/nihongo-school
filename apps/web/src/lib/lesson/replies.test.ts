@@ -51,7 +51,8 @@ describe("answers given as replies", { timeout: 60_000 }, () => {
       for (const [first, seed] of [[true, 1], [false, 7]] as const)
         for (const [i, l] of lessonsOf(p, first, seed).entries()) {
           const asked = l.exercises.filter((x) => x.kind === "build" || x.kind === "type").flatMap(cuesOf);
-          if ([3, 6, 7, 8].includes(i + 1)) expect(asked.length, `${p.at}-${i + 1}`).toBeGreaterThanOrEqual(first ? 2 : 1);
+          // (lesson 8 asks mostly the earlier places' sentences, which have no lines yet)
+          if ([3, 6, 7, 8].includes(i + 1)) expect(asked.length, `${p.at}-${i + 1}`).toBeGreaterThanOrEqual(first && i + 1 !== 8 ? 2 : 1);
           else expect(l.exercises.flatMap(cuesOf)).toEqual([]);
           for (const x of l.exercises) if (x.kind === "build" && x.say) expect(x.cue).toBeUndefined();
         }

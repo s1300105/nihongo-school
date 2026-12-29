@@ -33,9 +33,9 @@ export function readingsOf(words: readonly { label: string; reading?: string }[]
   return read.length ? { readings: Object.fromEntries(read) } : {};
 }
 
-/** What someone says just before the answer, with where you are and what to answer: the answer is your reply. Its English
- * is then shown only once answered (docs/教材の構成.md, 3.8). */
-export type Cue = { name: string; ja: string; en: string; scene: string; hint: string; before?: { name: string; ja: string }[] };
+/** A line to reply to (docs/教材の構成.md, 3.8): who says it, where you are, what to answer (`hint`), what was said before
+ * it (empty for the first line), whether the talk goes on in the next question, and the line that ends it. */
+export type Cue = { name: string; ja: string; en: string; scene?: string; hint: string; before: { name: string; ja: string }[]; goesOn?: boolean; end?: { ja: string; en: string } };
 
 export type Exercise =
   | { kind: "intro"; phrase: Phrase }
@@ -73,7 +73,7 @@ export type Exercise =
   // Type the Japanese for a meaning (or a picture); romaji turns into kana. `answers` are the ways to write it.
   // With `listen`, the word is heard instead of read (dictation): type what you hear.
   // With `before` and `after`, the word is the gap in a sentence (`prompt` is then the sentence's English).
-  | { kind: "type"; prompt: string; picture?: string; answers: string[]; show: string; say: string; listen?: boolean; before?: string; after?: string; cue?: Cue }
+  | { kind: "type"; prompt: string; picture?: string; answers: string[]; show: string; say: string; listen?: boolean; before?: string; after?: string }
   // A sentence with one wrong particle: tap the piece that is wrong. `parts` are the sentence in pieces (tiles can
   // be tapped, the rest is punctuation); `wrong` is the index of the wrong one.
   | { kind: "spot"; parts: { text: string; tile: boolean }[]; wrong: number; right: string; en: string; say: string }
@@ -85,7 +85,7 @@ export type Exercise =
   | { kind: "comprehend"; lines: Line[]; question: string; options: string[]; answer: number }
   // Say a run of words or sentences aloud, one after another; the browser's speech recognition hears each.
   // `answers` are ways each may come back written. Right when at least half are said well enough.
-  | { kind: "say"; unit: "word" | "sentence"; items: { text: string; en: string; answers: string[]; picture?: string; cue?: Cue }[] }
+  | { kind: "say"; unit: "word" | "sentence"; items: { text: string; en: string; answers: string[]; picture?: string }[] }
   // An English word alone, its Japanese said aloud from memory, one word after another (lib/lesson/recall.ts): `answers`
   // are the ways that count, `near` other words that sound nearly like it. Right when at least half are said.
   | { kind: "recall"; items: { text: string; reading: string; en: string; answers: string[]; near: string[] }[] }

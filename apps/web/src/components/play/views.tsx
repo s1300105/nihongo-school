@@ -36,27 +36,43 @@ function Asks({ children }: { children: ReactNode }) {
 
 /** The talk so far, one line under the other: theirs on the left, yours on the right. */
 export function TalkSoFar({ lines }: { lines: NonNullable<Cue["before"]> }) {
-  return lines.map((l) => (
-    <div key={l.ja} className={`w-fit max-w-[88%] rounded-3xl px-4 py-1 ${l.name === "You" ? "ml-auto rounded-br-lg bg-[#dfe8cf]" : `rounded-bl-lg ${CARD}`}`}>
+  return lines.map((l, i) => (
+    <div key={i} className={`w-fit max-w-[88%] rounded-3xl px-4 py-1 ${l.name === "You" ? "ml-auto rounded-br-lg bg-[#dfe8cf]" : `rounded-bl-lg ${CARD}`}`}>
       <span className="sr-only">{l.name}: </span>
       <Glossed text={l.ja} className="jp block text-lg" />
     </div>
   ));
 }
 
-/** What someone says to you, where you are, and what to answer (not where the answer is read aloud): the answer is your reply. Its English shows on a tap, for reading
- * the line is part of the question; the answer's comes once answered. Said aloud at the start (`quiet`: only on a tap). */
-function CueCard({ cue, quiet = false }: { cue: Cue; quiet?: boolean }) {
+/** The whole talk once your last reply is right, with the line that ends it, said aloud. */
+function TalkEnd({ cue, end, reply, en }: { cue: Cue; end: NonNullable<Cue["end"]>; reply: string; en: string }) {
+  const voice = voiceOfSpeaker(cue.name);
+  useEffect(() => {
+    const t = setTimeout(() => speak(end.ja, false, voice), 900); // (after the sound of a right answer)
+    return () => clearTimeout(t);
+  }, [end.ja, voice]);
+  return (
+    <div className="space-y-2.5">
+      <TalkSoFar lines={[...cue.before, { name: cue.name, ja: cue.ja }, { name: "You", ja: reply }]} />
+      <p className={`text-right text-[15px] ${ENGLISH}`}>{en}</p>
+      <TalkSoFar lines={[{ name: cue.name, ja: end.ja }]} />
+      <p className={`text-[15px] ${ENGLISH}`}>{end.en}</p>
+    </div>
+  );
+}
+
+/** What someone says to you, where you are, and what to answer: the answer is your reply. The line's English shows on a
+ * tap, for reading it is part of the question; the answer's comes once answered. Said aloud at the start. */
+function CueCard({ cue }: { cue: Cue }) {
   const [english, setEnglish] = useState(false);
   const voice = voiceOfSpeaker(cue.name);
   useEffect(() => {
-    if (quiet) return;
     const t = setTimeout(() => speak(cue.ja, false, voice), 300);
     return () => clearTimeout(t);
-  }, [cue.ja, voice, quiet]);
+  }, [cue.ja, voice]);
   return (
     <div className="space-y-2.5 text-left">
-      {cue.before ? <TalkSoFar lines={cue.before} /> : null}
+      <TalkSoFar lines={cue.before} />
       {cue.scene ? <p className="text-base font-semibold text-stone-600">{cue.scene}</p> : null}
       <div className={`rounded-3xl rounded-bl-lg px-4 py-2.5 ${CARD}`}>
         <span className="block text-xs font-extrabold tracking-wide text-stone-500 uppercase">{cue.name}</span>
@@ -72,7 +88,7 @@ function CueCard({ cue, quiet = false }: { cue: Cue; quiet?: boolean }) {
           </button>
         )}
       </div>
-      {quiet ? null : <p className="text-lg leading-snug font-bold text-stone-800">{cue.hint}</p>}
+      <p className="text-lg leading-snug font-bold text-stone-800">{cue.hint}</p>
     </div>
   );
 }
@@ -443,8 +459,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
   }, []);
   return (
     <div className="space-y-6 flat:space-y-3">
-      <Title>{x.cue ? "Complete your reply" : x.before !== undefined ? (x.listen ? "Type the missing word you hear" : "Type the missing word") : x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>
-      {x.cue ? <CueCard cue={x.cue} /> : null}
+      <Title>{x.before !== undefined ? (x.listen ? "Type the missing word you hear" : "Type the missing word") : x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>
       {x.before !== undefined ? (
         <Asks>
           <span className="flex items-center gap-3">
@@ -461,7 +476,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
                 </span>
                 <Glossed text={x.after ?? ""} />
               </span>
-              {(!x.listen && !x.cue) || checked ? <Meaning>{x.prompt}</Meaning> : null}
+              {!x.listen || checked ? <Meaning>{x.prompt}</Meaning> : null}
             </span>
           </span>
         </Asks>
@@ -829,9 +844,10 @@ export function BuildView({
   const gapAt = drag?.moved ? drag.at : null;
   const others = chosen.filter((n) => n !== lifted);
 
+  if (checked && x.cue?.end && isRight(chosen.map((i) => x.tiles[i]))) return <TalkEnd cue={x.cue} end={x.cue.end} reply={x.answer} en={x.en} />;
   return (
     <div className="space-y-6 flat:space-y-3">
-      {x.cue?.before?.length ? null : <Title>{x.cue ? "Reply in Japanese" : x.say ? "Write what you hear" : "Write this in Japanese"}</Title>}
+      {x.cue?.before.length ? null : <Title>{x.cue ? "Reply in Japanese" : x.say ? "Write what you hear" : "Write this in Japanese"}</Title>}
       {x.say ? (
         <div className="flex items-end justify-center gap-4">
           <SpeakButton text={x.say} size="lg" />
@@ -1250,7 +1266,6 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
           // eslint-disable-next-line @next/next/no-img-element -- small static picture
           <img src={item.picture} alt="" width={96} height={96} className="size-20 object-contain" />
         ) : null}
-        {item.cue ? <CueCard cue={item.cue} quiet /> : null}
         <p className={`jp ${x.unit === "word" ? "text-4xl font-bold" : "text-2xl"}`}>{ruby(item.text)}</p>
         <p className={`text-lg ${ENGLISH}`}>{item.en}</p>
         <SpeakButton text={item.text} />

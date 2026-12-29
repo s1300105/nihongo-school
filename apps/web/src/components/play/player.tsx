@@ -168,7 +168,9 @@ function Play({
   const [mended, setMended] = useState<ReadonlySet<number>>(new Set()); // where in the queue a mistake of Kappa's was put right
   const [introSeen, setIntroSeen] = useState(false); // Kappa hands in his homework once, before its first sentence
   const [rested, setRested] = useState(false); // a long lesson stops once, halfway
-  const resting = !once && !rested && exercises.length >= LONG_LESSON && pos === Math.floor(exercises.length / 2);
+  const middle = Math.floor(exercises.length / 2);
+  const inTalk = (i: number) => i > 0 && cueOf(exercises[i - 1])?.goesOn; // (not between the two halves of a talk)
+  const resting = !once && !rested && exercises.length >= LONG_LESSON && pos === (inTalk(middle) ? middle + 1 : middle);
   const answer = useRef<Answer>({ ready: false, right: false, correct: "" });
   const [ready, setReady] = useState(false);
   const started = useRef(Date.now());
@@ -378,6 +380,14 @@ function Play({
   useLayoutEffect(() => {
     if (once && checked && graded) next();
   }, [once, checked, graded, next]);
+
+  // A talk goes on by itself after a right reply, when what comes next is its other half.
+  const talksOn = checked && !!result?.right && !!cueOf(exercises[index])?.goesOn && queue[pos + 1] === index + 1 && !reading && !quit;
+  useEffect(() => {
+    if (!talksOn) return;
+    const t = setTimeout(() => next(), TALK_PAUSE);
+    return () => clearTimeout(t);
+  }, [talksOn, next]);
 
   // Whether the student is going round with Tab: then Enter presses what is in focus, and each new question starts at
   // its top. (After a tap the focus stays on what was tapped, so Enter means Check there.)
@@ -728,6 +738,9 @@ function Play({
 
 /** From this many cards on, a lesson stops for a breath halfway. */
 const LONG_LESSON = 45;
+/** How long a right reply stays before the talk goes on (ms). */
+const TALK_PAUSE = 1300;
+const cueOf = (x: Exercise | undefined) => (x?.kind === "build" ? x.cue : undefined);
 
 /** A small arrow above the Check button while part of the question is still hidden below it. */
 function MoreBelow() {

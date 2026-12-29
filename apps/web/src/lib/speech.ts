@@ -168,7 +168,8 @@ export function speechLines(
   places: {
     words: { label: string; reading: string; ja: string; picture?: string; pos?: string }[];
     grammar: { examples: { ja: string }[]; detail?: { examples: { ja: string }[] } }[];
-    sentences: { ja: string; tiles: string[]; cue?: { who: string; ja: string } }[];
+    sentences: { ja: string; tiles: string[] }[];
+    talks?: { who: string; turns: { ja: string }[]; end: { ja: string } }[];
     dialogue: { who: string; ja: string }[];
     homework?: { ja: string }[];
     translate?: { ja: string }[];
@@ -200,7 +201,6 @@ export function speechLines(
     }
     for (const s of p.sentences) {
       add(s.ja);
-      if (s.cue) add(s.cue.ja, voiceOfSpeaker(s.cue.who));
       for (const t of s.tiles) {
         // (and as it is read when it is a spare tile in another sentence)
         for (const { text, say } of [tileSpeech(t, s.ja), tileSpeech(t, "")]) add(text, "nanami", say);
@@ -213,6 +213,7 @@ export function speechLines(
       for (const e of k.examples ?? []) add(e.kana);
     }
     for (const r of p.read ?? []) add(r.kana);
+    for (const t of p.talks ?? []) for (const l of [...t.turns, t.end]) add(l.ja, voiceOfSpeaker(t.who));
     for (const l of p.dialogue) {
       add(l.ja, voiceOfSpeaker(l.who));
       add(l.ja); // also spoken in the default voice where a line is a question's prompt

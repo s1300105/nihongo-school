@@ -30,7 +30,7 @@ export const EXERCISE_KIND: Record<Exercise["kind"], string> = {
 const x0 = (source?: string) => (source ? `「${source}」→ ` : "");
 
 /** The line a reply answers, and its scene. */
-const cued = (cue?: Cue) => (cue ? `${cue.scene} ${cue.name}「${cue.ja}」→ ${cue.hint} ` : "");
+const cued = (cue?: Cue) => (cue ? `${cue.scene ? `${cue.scene} ` : ""}${cue.name}「${cue.ja}」→ ${cue.hint} ` : "");
 
 /** One exercise in a line or two: what is asked, and the answer. */
 export function exerciseSummary(e: Exercise): { kind: string; prompt: string; answer: string } {
@@ -57,7 +57,7 @@ export function exerciseSummary(e: Exercise): { kind: string; prompt: string; an
     case "fill":
       return { kind, prompt: `${e.before}＿＿${e.after}（${e.en}）`, answer: e.options[e.answer] ?? "" };
     case "type":
-      return { kind, prompt: cued(e.cue) + (e.before !== undefined ? `${e.before}＿＿${e.after ?? ""}（${e.prompt}）` : e.listen ? `（音声）${e.say}` : e.prompt), answer: e.answers.join(" / ") };
+      return { kind, prompt: e.before !== undefined ? `${e.before}＿＿${e.after ?? ""}（${e.prompt}）` : e.listen ? `（音声）${e.say}` : e.prompt, answer: e.answers.join(" / ") };
     case "spot":
       return { kind, prompt: e.parts.map((p) => p.text).join(""), answer: `${e.parts[e.wrong]?.text ?? ""} → ${e.right}` };
     case "truefalse":

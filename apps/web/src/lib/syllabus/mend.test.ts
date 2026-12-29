@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rubyOf } from "@/lib/furigana";
+import { detectGrammar } from "./check";
 import { offlineTagger, tilesOf, tokenizer, toTokens } from "./offline";
 
 const tk = tokenizer();
@@ -34,6 +35,16 @@ describe("words the dictionary cuts in the wrong place", () => {
     expect((await cut("この山の高さ、来週はかります。"))[0]).toMatch(/^この\/山\/の\/高さ\/来週/);
   });
 
+  it("cuts 一杯 as a number and its counter", async () => {
+    const words = async (text: string) => toTokens(await tk, text).map((t) => t.surface);
+    expect(await words("お茶を一杯ください。")).toEqual(["お茶", "を", "一", "杯", "ください", "。"]);
+    expect(await words("このお茶は一杯いくらですか。")).toContain("杯");
+    expect(await cut("お茶を一杯ください。")).toEqual(["お茶/を/一杯/ください", "おちゃ/を/いっぱい/ください"]);
+    const codes = detectGrammar(toTokens(await tk, "お茶を一杯ください。")).flatMap((h) => h.codes);
+    expect(codes).toContain("G12");
+    expect(codes).not.toContain("G20");
+  });
+
   it("reads the words with a reading of their own as one", async () => {
     expect(await cut("おばあさんの誕生日は六月二十日です。")).toEqual(["おばあさん/の/誕生日/は/六月/二十日です", "おばあさん/の/たんじょうび/は/ろくがつ/はつかです"]);
     expect(await cut("お兄さんは二十歳です。")).toEqual(["お兄さん/は/二十歳です", "おにいさん/は/はたちです"]);
@@ -64,5 +75,11 @@ describe("words the dictionary cuts in the wrong place", () => {
     expect((await tag("客のじゃまをしないで、廊下を歩きます。", last)).grammar.flat()).not.toContain("G34");
     expect((await tag("その荷物はじゃまですね。", last)).grammar.flat()).toContain("G34");
     expect((await tag("かっぱさんは来週村に帰ります。", last)).words).toContain(code("村"));
+    const cup = await tag("お茶を一杯ください。", syllabus.items.find((i) => i.label === "〜杯")!.seq);
+    expect(cup.problems).toEqual([]);
+    expect(cup.words).toContain(code("〜杯"));
+    expect(cup.words).not.toContain(code("一杯"));
+    expect(cup.grammar.flat()).toContain("G13");
+    expect((await tag("箱がいっぱいです。", last)).words).toContain(code("一杯"));
   });
 });

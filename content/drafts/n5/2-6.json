@@ -32,7 +32,7 @@
     ["鈴木さんは紅茶が大好きです。", "Suzuki loves black tea."],
     ["お茶が好きですか、紅茶が好きですか。", "Do you like green tea or black tea?"],
     ["この店の紅茶は高いです。", "The black tea at this shop is expensive."],
-    ["紅茶は二百五十円です。", "Black tea is 250 yen."],
+    ["紅茶は二百円です。", "Black tea is 200 yen."],
     ["この紅茶は外国の物ですか。", "Is this black tea from abroad?"],
     ["これはどの国の紅茶ですか。", "Which country is this black tea from?"],
     ["外国の紅茶は好きですか。", "Do you like black tea from abroad?"],
@@ -55,7 +55,7 @@
     ["先生はコーヒーが好きですか。", "Does the teacher like coffee?"],
     ["私は紅茶が好きです。コーヒーは嫌いです。", "I like black tea. I don't like coffee."],
     ["あの店のコーヒーは高いですか。", "Is the coffee at that shop over there expensive?"],
-    ["コーヒーは三百円です。紅茶も三百円です。", "Coffee is 300 yen. Black tea is 300 yen too."],
+    ["コーヒーは三百円です。紅茶は二百円です。", "Coffee is 300 yen. Black tea is 200 yen."],
     ["これは紅茶じゃないです。コーヒーです。", "This isn't black tea. It's coffee."]
   ],
   "〜杯": [
@@ -161,8 +161,7 @@
     ["この店の食べ物は全部おいしいです。", "All the food at this shop is delicious."],
     ["あの店はおいしいです。", "The food at that shop over there is good."],
     ["この店のご飯はおいしいです。", "The rice at this shop is delicious."],
-    ["すみません、おいしいお菓子はどれですか。", "Excuse me, which sweets are the good ones?"],
-    ["このパンはおいしいです。二つください。", "This bread is good. Two, please."]
+    ["すみません、おいしいお菓子はどれですか。", "Excuse me, which sweets are the good ones?"]
   ],
   "飴": [
     ["この飴は一つ十円です。", "These candies are 10 yen each."],
@@ -172,8 +171,7 @@
     ["この飴は甘いです。", "This candy is sweet."],
     ["この飴を十個ください。", "Ten of these candies, please."],
     ["かっぱさんは飴が大好きです。", "Kappa loves candy."],
-    ["この小さい飴は一ついくらですか。", "How much is one of these small candies?"],
-    ["この飴はおいしいです。五つください。", "This candy is good. Five, please."]
+    ["この小さい飴は一ついくらですか。", "How much is one of these small candies?"]
   ],
   "砂糖": [
     ["すみません、砂糖をおねがいします。", "Excuse me, sugar, please."],

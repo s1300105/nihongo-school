@@ -80,7 +80,6 @@
     ["あの店の果物は高いです。", "The fruit at that shop over there is expensive."],
     ["日本の野菜は高いですか。", "Are Japanese vegetables expensive?"],
     ["すみません、これは高いですか。", "Excuse me, is this expensive?"],
-    ["りんごは一つ五百円ですか。高いです。", "Apples are 500 yen each? That's expensive."],
     ["あの店も高いです。", "That shop over there is expensive too."],
     ["外国の果物は高いです。", "Fruit from abroad is expensive."]
   ],
@@ -89,15 +88,12 @@
     ["安いパンはどれですか。", "Which one is the cheap bread?"],
     ["このパンは安いです。", "This bread is cheap."],
     ["あの店は高いですか、安いですか。", "Is that shop over there expensive or cheap?"],
-    ["安いりんごをください。", "Some cheap apples, please."],
     ["すみません、安いみかんはどれですか。", "Excuse me, which mandarin oranges are the cheap ones?"],
     ["このりんごは一つ五十円です。安いです。", "These apples are 50 yen each. They're cheap."],
     ["たぬきさんの店は安いです。", "Tanuki's shop is cheap."],
     ["あの店の野菜も安いです。", "The vegetables at that shop over there are cheap too."],
     ["この店の果物は安いですか。", "Is the fruit at this shop cheap?"],
     ["りんごは高いです。みかんは安いです。", "The apples are expensive. The mandarin oranges are cheap."],
-    ["そのパンは百円ですか。安いです。", "That bread is 100 yen? That's cheap."],
-    ["このパンは高いです。安いパンをください。", "This bread is expensive. Some cheap bread, please."],
     ["この店は高いです。あの店は安いです。", "This shop is expensive. That shop over there is cheap."]
   ],
   "大きい": [

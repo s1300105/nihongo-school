@@ -301,6 +301,8 @@ function wordSpans(text: string, { forms }: Index, tokens: Token[]): Span[] {
     const first = starts.get(at);
     const last = tokOffsets.findIndex(([a, b]) => a < end && end <= b);
     if (first === undefined || last < 0) return false;
+    // (一杯 cut as a number and its counter is one cup, 〜杯; "full" is written いっぱい)
+    if (last > first && tokens[first].surface === "一" && tokens[last].surface === "杯") return false;
     // (a particle after a word; なまえ at the start is cut な・まえ, ちゃわん ちゃ・わん, and those are no particles)
     if (last > first && PARTICLE_POS1.has(tokens[first].pos1) && first > 0 && !["助詞", "記号"].includes(tokens[first - 1].pos)) return false;
     for (let k = first + 1; k <= last; k++) if (tokens[k].pos === "助動詞" && base(tokens[k]) === "ない" && tokens[k - 1].pos === "動詞") return false;
@@ -595,7 +597,7 @@ export const LEXICAL_GRAMMAR: Record<string, string[]> = {
   G11: ["いくら", "円"],
   G12: ["ください"],
   // (〜人:にん is the counter 三人; 〜人 read じん, 日本人, is a nationality, not counting)
-  G13: ["一つ", "二つ", "三つ", "四つ", "五つ", "六つ", "七つ", "八つ", "九つ", "〜個", "〜枚", "〜本", "〜人:にん"],
+  G13: ["一つ", "二つ", "三つ", "四つ", "五つ", "六つ", "七つ", "八つ", "九つ", "〜個", "〜枚", "〜本", "〜杯", "〜人:にん"],
   G14: ["〜時", "〜分", "半"],
   G30: ["上", "下", "中", "前", "後ろ", "隣", "横", "近く", "そば"],
   G36: ["好き", "嫌い", "大好き"],

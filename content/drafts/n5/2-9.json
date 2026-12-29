@@ -21,7 +21,12 @@
     ["あの店のお菓子を買います。", "I'm going to buy sweets from that shop over there."],
     ["このりんごはおいしいですよ。買いますか。", "These apples are good. Are you going to buy some?"],
     ["この魚は安いですね。買います。", "This fish is cheap, isn't it? I'll buy it."],
-    ["お菓子を買います。お茶も買います。", "I'm going to buy sweets. I'm going to buy green tea too."]
+    ["お菓子を買います。お茶も買います。", "I'm going to buy sweets. I'm going to buy green tea too."],
+    ["鈴木さんはお菓子を買います。", "Suzuki is going to buy some sweets."],
+    ["山田さんは卵を買います。", "Yamada is going to buy some eggs."],
+    ["何を買いますか。果物ですか、野菜ですか。", "What are you going to buy? Fruit or vegetables?"],
+    ["全部買います。", "I'll buy all of them."],
+    ["このりんごを全部買いますか。", "Are you going to buy all of these apples?"]
   ],
   "売る": [
     ["たぬきさんは何を売りますか。", "What does Tanuki sell?"],
@@ -54,7 +59,9 @@
     ["どのお菓子を食べますか。", "Which sweets will you have?"],
     ["このカレーは辛いですよ。食べますか。", "This curry is spicy. Will you have some?"],
     ["私は肉が嫌いです。魚を食べます。", "I don't like meat. I'll have fish."],
-    ["ご飯を食べますか、パンを食べますか。", "Will you have rice or bread?"]
+    ["ご飯を食べますか、パンを食べますか。", "Will you have rice or bread?"],
+    ["このお菓子を食べますか。おいしいですよ。", "Will you have these sweets? They're good."],
+    ["友達は肉を食べます。私は魚を食べます。", "My friend is going to have meat. I'm going to have fish."]
   ],
   "飲む": [
     ["何を飲みますか。", "What will you drink?"],
@@ -73,7 +80,10 @@
     ["田中さんは紅茶を飲みます。", "Tanaka is going to have black tea."],
     ["このお茶を飲みますか。", "Will you have this green tea?"],
     ["このお茶はおいしいですよ。飲みますか。", "This green tea is good. Will you have some?"],
-    ["私はコーヒーが嫌いです。紅茶を飲みます。", "I don't like coffee. I'll have black tea."]
+    ["私はコーヒーが嫌いです。紅茶を飲みます。", "I don't like coffee. I'll have black tea."],
+    ["お茶を飲みますか、コーヒーを飲みますか。", "Will you have green tea or coffee?"],
+    ["水を飲みますか。", "Will you have some water?"],
+    ["中村さんはお茶を飲みます。", "Nakamura drinks green tea."]
   ],
   "買い物": [
     ["買い物は好きですか。", "Do you like shopping?"],
@@ -87,7 +97,6 @@
     ["買い物は好きじゃないです。", "I don't like shopping."],
     ["たぬきさん、買い物は好きですか。", "Tanuki, do you like shopping?"],
     ["佐藤さんも買い物が好きです。", "Sato likes shopping too."],
-    ["買い物は嫌いですか。", "Do you dislike shopping?"],
     ["買い物が好きですか。私も好きです。", "Do you like shopping? I like it too."],
     ["私は買い物が嫌いです。友達は大好きです。", "I don't like shopping. My friend loves it."]
   ],
@@ -103,13 +112,12 @@
     ["それは誰のお金ですか。", "Whose money is that?"],
     ["私のお金はどこですか。", "Where is my money?"],
     ["これは外国のお金ですね。", "This is money from another country, isn't it?"],
-    ["これはあなたのお金ですか。", "Is this your money?"],
     ["たぬきさんはお金が大好きです。", "Tanuki loves money."],
     ["これは店のお金です。", "This is the shop's money."],
     ["これは買い物のお金です。", "This is the shopping money."],
     ["お金はここですよ。", "The money is here."],
     ["これは友達のお金です。", "This is my friend's money."],
-    ["これはあなたのお金ですよ。", "This is your money."]
+    ["このお金は日本のお金じゃないです。", "This money isn't Japanese."]
   ],
   "財布": [
     ["私の財布はどこですか。", "Where is my wallet?"],
@@ -118,7 +126,6 @@
     ["この財布を買います。", "I'll buy this wallet."],
     ["その財布は高いですね。", "That wallet is expensive, isn't it?"],
     ["私は小さい財布が好きです。", "I like small wallets."],
-    ["すみません、これはあなたの財布ですか。", "Excuse me, is this your wallet?"],
     ["これは私の財布じゃないです。", "This isn't my wallet."],
     ["この財布は安いですね。", "This wallet is cheap, isn't it?"],
     ["あの財布はいくらですか。", "How much is that wallet over there?"],
@@ -132,7 +139,9 @@
     ["この財布は日本の物ですか。", "Is this wallet from Japan?"],
     ["この大きい財布は高いですか。", "Is this big wallet expensive?"],
     ["私の財布はこれじゃないです。それです。", "My wallet isn't this one. It's that one."],
-    ["この財布は高いですよ。一万円です。", "This wallet is expensive. It's 10,000 yen."]
+    ["この財布は高いですよ。一万円です。", "This wallet is expensive. It's 10,000 yen."],
+    ["田中さんの財布はどれですか。", "Which wallet is Tanaka's?"],
+    ["財布とお金はここですよ。", "The wallet and the money are here."]
   ],
   "八百屋": [
     ["八百屋はどこですか。", "Where is the fruit and vegetable shop?"],
@@ -150,24 +159,24 @@
     ["ここは八百屋じゃないです。", "This isn't a greengrocer's."],
     ["あの八百屋は高いですか。", "Is that greengrocer's over there expensive?"],
     ["この八百屋の果物はおいしいですよ。", "The fruit at this greengrocer's is delicious."],
-    ["ここは八百屋ですね。", "This is the greengrocer's, isn't it?"],
     ["この八百屋は大きいですね。", "This greengrocer's is big, isn't it?"],
     ["あの店は八百屋ですか。", "Is that shop over there a greengrocer's?"],
     ["八百屋はあそこじゃないです。ここです。", "The greengrocer's isn't over there. It's here."],
     ["あの小さい店は八百屋です。", "That small shop over there is a greengrocer's."],
-    ["八百屋はどこですか。あそこですか。", "Where is the greengrocer's? Over there?"]
+    ["八百屋はどこですか。あそこですか。", "Where is the greengrocer's? Over there?"],
+    ["あの八百屋は友達の店です。", "That greengrocer's over there is my friend's shop."]
   ],
   "店員": [
     ["店員さんはどこですか。", "Where is the shop clerk?"],
     ["あの人は店員さんですか。", "Is that person over there a shop clerk?"],
     ["すみません、店員さんはどこですか。", "Excuse me, where is the shop clerk?"],
-    ["あの店員さんは誰ですか。", "Who is that shop clerk over there?"],
     ["あの人は店員さんじゃないです。", "That person over there isn't a shop clerk."],
     ["この店の店員さんは留学生です。", "The clerk at this shop is an international student."],
     ["すみません、店員さんですか。", "Excuse me, are you a shop clerk?"],
     ["あの店の店員さんは私の友達です。", "The clerk at that shop over there is my friend."],
     ["店員さんはどの人ですか。", "Which person is the shop clerk?"],
-    ["あの店員さんの名前は何ですか。", "What is the name of that shop clerk over there?"]
+    ["あの店員さんの名前は何ですか。", "What is the name of that shop clerk over there?"],
+    ["この店の店員さんは日本人ですか。", "Is the clerk at this shop Japanese?"]
   ],
   "いらっしゃいませ": [
     ["いらっしゃいませ。りんごは安いですよ。", "Welcome! The apples are cheap."],
@@ -175,6 +184,7 @@
     ["いらっしゃいませ。みかんは甘いですよ。", "Welcome! The mandarin oranges are sweet."],
     ["いらっしゃいませ。このお菓子はおいしいですよ。", "Welcome! These sweets are delicious."],
     ["いらっしゃいませ。お菓子は一つ百円ですよ。", "Welcome! The sweets are 100 yen each."],
-    ["いらっしゃいませ。この財布は安いですよ。", "Welcome! This wallet is cheap."]
+    ["いらっしゃいませ。この財布は安いですよ。", "Welcome! This wallet is cheap."],
+    ["いらっしゃいませ。このりんごは日本のりんごですよ。", "Welcome! These apples are Japanese."]
   ]
 }

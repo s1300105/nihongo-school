@@ -15,6 +15,7 @@ import type { Reward } from "@/lib/game";
 import { saysFirst, saysOnTap } from "@/lib/lesson/ahead";
 import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
 import type { LessonGrammar } from "@/lib/lesson/grammar";
+import { recognizerClass } from "@/lib/listen";
 import { enterPresses } from "@/lib/lesson/keys";
 import { savedReward } from "@/app/(play)/actions";
 import { type Halfway, keep, printOf, RESUME_KEY, takeUp } from "@/lib/lesson/resume";
@@ -33,7 +34,6 @@ import {
   MatchView,
   MemoryView,
   PictureView,
-  recognizerClass,
   SayView,
   SpotView,
   StoryView,

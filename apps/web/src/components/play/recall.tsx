@@ -6,13 +6,11 @@ import { btn } from "@/components/game/ui";
 import type { Exercise } from "@/lib/lesson/build";
 import { saidWord } from "@/lib/lesson/recall";
 import { wordSpeechText } from "@/lib/speech";
+import { MIC_LABEL, UNHEARD, useMic } from "./mic";
 import { useRuby } from "./script";
 import { play, prepareSpeech, speakWord, stopSpeaking } from "./sound";
-import { type Recognizer, recognizerClass } from "./views";
 
 const TRIES = 2;
-/** A recognizer that never answers must not leave the mic stuck on "Listening…". */
-const LISTEN_MS = 10000;
 
 /** An English word alone: say its Japanese from memory. Two tries, then the word is shown and read. Nothing Japanese is
  * on the screen before that. A miss waits to be read, and the student may say the browser misheard. */
@@ -22,32 +20,15 @@ export function RecallView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind:
   const [marks, setMarks] = useState<(boolean | null)[]>(() => x.items.map(() => null));
   const [tries, setTries] = useState(0);
   const [heard, setHeard] = useState(false); // (what was heard is not shown: the user, 2026-12-23)
-  const [listening, setListening] = useState(false);
+  const { mic, listen: hear, hush } = useMic();
+  const listening = mic !== "off";
   const [problem, setProblem] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
-  const rec = useRef<Recognizer | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const main = useRef<HTMLButtonElement>(null);
   const item = x.items[at];
   const mark = marks[at];
   const last = at + 1 === x.items.length;
 
-  const hush = () => {
-    clearTimeout(timer.current);
-    const r = rec.current;
-    rec.current = null; // (what it still sends is of a word already answered)
-    r?.abort();
-    setListening(false);
-  };
-  useEffect(
-    () => () => {
-      clearTimeout(timer.current);
-      const r = rec.current;
-      rec.current = null;
-      r?.abort();
-    },
-    [],
-  );
   useEffect(() => prepareSpeech(wordSpeechText(item.text, item.reading)), [item]);
   // (the button pressed goes away with each step: the focus stays on the one that goes on)
   useEffect(() => {
@@ -70,39 +51,18 @@ export function RecallView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind:
   };
 
   const listen = () => {
-    const R = recognizerClass();
-    if (!R || mark !== null) return;
-    hush();
-    stopSpeaking();
-    const r = new R();
-    r.lang = "ja-JP";
-    r.interimResults = false;
-    r.maxAlternatives = 5;
-    r.onresult = (e) => {
-      if (rec.current !== r) return;
-      const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
-      setHeard(true);
-      setProblem(null);
-      if (saidWord(alts, item)) settle(true);
-      else if (tries + 1 >= TRIES) settle(false);
-      else setTries(tries + 1);
-    };
-    r.onerror = (e) => {
-      if (rec.current !== r) return;
-      setProblem(e.error === "not-allowed" ? "Allow the microphone to answer by speaking." : e.error === "no-speech" ? "I didn't hear anything. Try again." : "Something went wrong. Try again.");
-    };
-    r.onend = () => {
-      if (rec.current === r) setListening(false);
-    };
-    rec.current = r;
-    setListening(true);
+    if (mark !== null) return;
     setProblem(null);
-    r.start();
-    timer.current = setTimeout(() => {
-      if (rec.current !== r) return;
-      hush();
-      setProblem("I didn't hear anything. Try again.");
-    }, LISTEN_MS);
+    hear({
+      accept: (said) => saidWord(said, item),
+      onHeard: (_, right) => {
+        setHeard(true);
+        if (right) settle(true);
+        else if (tries + 1 >= TRIES) settle(false);
+        else setTries(tries + 1);
+      },
+      onUnheard: (why) => setProblem(UNHEARD[why]),
+    });
   };
 
   /** On to the next word, this one counted as `ok`. */
@@ -149,14 +109,14 @@ export function RecallView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind:
             onClick={listen}
             aria-label="Speak"
             className={`flex size-24 items-center justify-center rounded-full text-white transition flat:size-16 ${
-              listening ? "animate-pulse bg-[#2f4a6b] shadow-[0_0_0_10px_rgba(47,74,107,0.2)]" : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
+              mic === "on" ? "animate-pulse bg-[#2f4a6b] shadow-[0_0_0_10px_rgba(47,74,107,0.2)]" : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
             }`}
           >
             <Mic className="size-10 flat:size-7" aria-hidden />
           </button>
         ) : null}
         <p aria-live="polite" className="text-sm font-bold text-stone-500">
-          {mark === true ? "Nice!" : mark === false ? "Say it once to yourself, then go on" : listening ? "Listening…" : tries ? "Not quite. Try once more" : "Tap and say the Japanese word"}
+          {mark === true ? "Nice!" : mark === false ? "Say it once to yourself, then go on" : mic !== "off" ? MIC_LABEL[mic] : tries ? "Not quite. Try once more" : "Tap and say the Japanese word"}
         </p>
         {problem ? (
           <p role="alert" className="text-sm font-bold text-rose-600">

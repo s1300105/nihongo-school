@@ -187,6 +187,7 @@ ADD = [
     ("祭り", "まつり", "noun", "festival", "use", "場面の語"),
     ("花火", "はなび", "noun", "fireworks", "use", "場面の語"),
     ("温泉", "おんせん", "noun", "hot spring", "use", "場面の語"),
+    ("〜杯", "はい", "suffix", "(counter for cups and glasses)", "use", "数え方"),
 ]
 
 # Grammar teaching points: (draft id, pattern, meaning, example, example_en, source pattern in grammar.csv or "").

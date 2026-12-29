@@ -17,7 +17,7 @@
       "examples": [["水をください。", "Water, please."], ["りんごをおねがいします。", "Apples, please."]]
     },
     "G13": {
-      "explain": "Count things with 一つ, 二つ, 三つ. Four things are 四つ. Five things are 五つ. The number goes after を, just before ください: りんごを三つください. For small objects like apples you can also say a number and 個, with any number: 六個 (ろっこ), 十個 (じゅっこ).",
+      "explain": "Count things with 一つ, 二つ, 三つ. Four things are 四つ. Five things are 五つ. The number goes after を, just before ください: りんごを三つください. For the price of one, put the count right before the price: りんごは一つ百円です (Apples are 100 yen each). For small objects like apples you can also say a number and 個, with any number: 六個 (ろっこ), 十個 (じゅっこ).",
       "examples": [["りんごを三つください。", "Three apples, please."], ["みかんを二つください。", "Two mandarin oranges, please."]]
     }
   },
@@ -39,14 +39,14 @@
     ["りんごは一つ百円です。", "Apples are 100 yen each.", ["りんごは一個百円です。"]],
     ["みかんは一つ五十円ですか。", "Are the mandarin oranges 50 yen each?", ["みかんは一個五十円ですか。"]],
     ["すみません、それを一つください。", "Excuse me, one of those, please.", ["すみません、それを一つおねがいします。", "すみません、それを一個ください。", "すみません、それを一個おねがいします。"]],
-    ["水を一つおねがいします。", "One water, please.", ["水を一つください。"]],
+    ["すみません、りんごを一つおねがいします。", "Excuse me, one apple, please.", ["すみません、りんごを一つください。", "すみません、りんごを一個おねがいします。", "すみません、りんごを一個ください。"]],
     ["りんごを二つください。", "Two apples, please.", ["りんごを二つおねがいします。", "りんごを二個ください。", "りんごを二個おねがいします。"]],
     ["すみません、パンを二つおねがいします。", "Excuse me, two bread rolls, please.", ["すみません、パンを二つください。", "すみません、パンを二個おねがいします。", "すみません、パンを二個ください。"]],
     ["りんごは一つですか、二つですか。", "One apple or two?", ["りんごは一個ですか、二個ですか。", "りんごは二つですか、一つですか。", "りんごは二個ですか、一個ですか。"]],
     ["これを二つください。", "Two of these, please.", ["これを二つおねがいします。", "これを二個ください。", "これを二個おねがいします。"]],
-    ["水を二つおねがいします。", "Two waters, please.", ["水を二つください。"]],
+    ["すみません、それを二つください。", "Excuse me, two of those, please.", ["すみません、それを二つおねがいします。", "すみません、それを二個ください。", "すみません、それを二個おねがいします。"]],
     ["みかんを三つください。", "Three mandarin oranges, please.", ["みかんを三つおねがいします。", "みかんを三個ください。", "みかんを三個おねがいします。"]],
-    ["水を三つおねがいします。", "Three waters, please.", ["水を三つください。"]],
+    ["りんごを三つください。水もください。", "Three apples, please. Water too, please.", ["りんごを三個ください。水もください。"]],
     ["すみません、パンを三つください。", "Excuse me, three bread rolls, please.", ["すみません、パンを三つおねがいします。", "すみません、パンを三個ください。", "すみません、パンを三個おねがいします。"]],
     ["それを三つおねがいします。", "Three of those, please.", ["それを三つください。", "それを三個おねがいします。", "それを三個ください。"]],
     ["みかんを四つください。", "Four mandarin oranges, please.", ["みかんを四つおねがいします。", "みかんを四個ください。", "みかんを四個おねがいします。"]],

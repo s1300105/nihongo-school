@@ -211,7 +211,7 @@
     ["tanuki", "いらっしゃいませ。", "Welcome!"],
     ["you", "こんにちは。この店は何の店ですか。", "Hello. What kind of shop is this?"],
     ["tanuki", "お茶とお菓子の店です。ここのお茶はおいしいですよ。", "It's a green tea and sweets shop. The green tea here is delicious."],
-    ["you", "お茶を一つください。", "One green tea, please."],
+    ["you", "お茶を一杯ください。", "A cup of green tea, please."],
     ["tanuki", "はい。お菓子も食べますか。", "Sure. Will you have some sweets too?"],
     ["you", "はい、食べます。いくらですか。", "Yes, I will. How much is it?"],
     ["tanuki", "三百円です。", "It's 300 yen."],

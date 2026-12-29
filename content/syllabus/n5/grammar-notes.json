@@ -161,6 +161,8 @@
       "一つ ひとつ, 二つ ふたつ, 三つ みっつ count most things. 四つ よっつ is four. 五つ いつつ is five.",
       "The count goes after を, right before ください: りんごを三つください.",
       "〜個 (こ) counts small objects (apples, eggs, sweets) and works with any number: 六個 ろっこ, 十個 じゅっこ.",
+      "For the price of one, put the count right before the price: りんごは一つ百円です (Apples are 100 yen each).",
+      "Drinks are not counted with つ. They have their own counter, which comes later; for now, just say 水をください.",
       "全部 means \"all; everything\": 全部ください (I'll take all of them)."
     ],
     "examples": [
@@ -180,8 +182,8 @@
         ""
       ],
       [
-        "水を一つください。",
-        "One water, please.",
+        "パンを一つください。",
+        "One bread roll, please.",
         ""
       ],
       [
@@ -1157,6 +1159,8 @@
       "で after a vehicle says how you travel: バスで行きます (I go by bus).",
       "The vehicle comes first, then で, then the verb: 電車で町へ行きます.",
       "Going on foot takes no で: you just use the verb 歩く (to walk).",
+      "で also goes after a count when you give the price of several things together: りんごは三つで三百円です (Apples are three for 300 yen).",
+      "The price of one takes no で: りんごは一つ百円です (Apples are 100 yen each).",
       "で has other uses too, which come later."
     ],
     "examples": [

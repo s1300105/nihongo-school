@@ -39,6 +39,7 @@
  *     Azure Speech Studio's Audio Content Creation; the path is relative to content/syllabus/<rank>)
  * In "say", only the word that is misread goes in kana (今、午後よじです。), and the rest stays in kanji: a line all in kana is
  * read flat, as the voice no longer sees its words, and some sounds blur (はし heard as わし).
+ * 辛い in a sentence needs no entry: it is always read からい (see SPICY below).
  * A line whose accent the voice gets wrong is in scripts/speech-accents.json ("<voice>|<text>": SSML inside <voice>),
  * which tools/speech-check writes: it listens to every recording by machine. It goes before the "say" of a fix, and is
  * made when its recording is missing, or for all of them with --accents.
@@ -123,7 +124,11 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 type Fix = { say?: string; ssml?: string; file?: string; note?: string };
 const fixFile = join(ROOT, "content/syllabus", RANK, "speech-fixes.json");
 const fixes: Record<string, Fix> = existsSync(fixFile) ? JSON.parse(readFileSync(fixFile, "utf8")) : {};
-const fixOf = (l: SpeechLine) => fixes[l.text];
+/** 辛い in a sentence is からい in every line of the lessons (spicy), and the voice reads it つらい (painful) in about half of
+ * them: このカレーは辛いですか. Such a line counts as fixed without being in the list. (つらい is to be written in kana.) */
+const SPICY = /(?<!塩)辛(?=[いくか])/g;
+const spicy = (text: string): Fix | undefined => (!text.includes("・") && text.search(SPICY) >= 0 ? { say: text.replace(SPICY, "から") } : undefined);
+const fixOf = (l: SpeechLine) => fixes[l.text] ?? (l.say === l.text ? spicy(l.text) : undefined);
 /** The texts fixed in the other rank's list: a line both ranks share has one recording, which keeps that fix. */
 const fixedElsewhere = new Set(
   ["n5", "n4"].filter((r) => r !== RANK).flatMap((r) => {

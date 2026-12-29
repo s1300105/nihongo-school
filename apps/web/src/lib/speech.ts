@@ -169,6 +169,7 @@ export function speechLines(
     words: { label: string; reading: string; ja: string; picture?: string; pos?: string }[];
     grammar: { examples: { ja: string }[]; detail?: { examples: { ja: string }[] } }[];
     sentences: { ja: string; tiles: string[] }[];
+    talks?: { who: string; turns: { ja: string }[]; end: { ja: string } }[];
     dialogue: { who: string; ja: string }[];
     homework?: { ja: string }[];
     translate?: { ja: string }[];
@@ -212,6 +213,7 @@ export function speechLines(
       for (const e of k.examples ?? []) add(e.kana);
     }
     for (const r of p.read ?? []) add(r.kana);
+    for (const t of p.talks ?? []) for (const l of [...t.turns, t.end]) add(l.ja, voiceOfSpeaker(t.who));
     for (const l of p.dialogue) {
       add(l.ja, voiceOfSpeaker(l.who));
       add(l.ja); // also spoken in the default voice where a line is a question's prompt

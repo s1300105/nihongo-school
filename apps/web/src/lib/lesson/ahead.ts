@@ -25,7 +25,7 @@ export function saysFirst(x: Exercise): { text: string; voice: Voice } | null {
     case "picture":
     case "truefalse":
     case "build":
-      return by(x.say);
+      return x.kind === "build" && x.cue ? by(x.cue.ja, voiceOfSpeaker(x.cue.name)) : by(x.say);
     case "say":
       return by(x.items[0]?.text);
     case "comprehend":

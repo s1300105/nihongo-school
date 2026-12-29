@@ -7,6 +7,9 @@
  *   grammar:   { "<G..>": { "explain": "...", "examples": [[ja, en], [ja, en]], "lesson"?: 1 | 2 } }
  *              every grammar point of the place; "lesson" moves it from its usual lesson (e.g. 〜ます with lesson 1's verbs)
  *   sentences: [[ja, en] | [ja, en, [other accepted ja, ...]]]                                 at least MIN_SENTENCES
+ *   talks:     [{ scene, who, turns: [[line_ja, line_en, reply_ja, hint_en, scene_en?] × 2], end: [ja, en] }]
+ *              (docs/教材の構成.md, 3.8): who says each line and you reply with one of the sentences; scene is one line in
+ *              English on where you are (a turn's own: what happens in between); hint tells what to answer
  *   practice:  1 to 7                                                                           lessons of practice alone between
  *              lessons 2 and 3 (lib/lesson/order.ts): the more there are, the more sentences each word needs (practiceUses)
  *   dialogue:  [[speaker, ja, en, ("turn"|"wrong")?]]                                                          the scene that ends lesson 3
@@ -90,6 +93,7 @@ export type PlaceFile = {
   words?: Record<string, [string, string, string]>;
   grammar?: Record<string, { explain: string; examples: [string, string][]; lesson?: 1 | 2 }>;
   sentences?: ([string, string] | [string, string, string[]])[];
+  talks?: { scene: string; who: string; turns: ([string, string, string, string] | [string, string, string, string, string])[]; end: [string, string] }[];
   practice?: number;
   dialogue?: ([string, string, string] | [string, string, string, string])[];
   questions?: [string, string, string, string][];
@@ -177,6 +181,12 @@ export type GrammarDetail = {
 /** Where a word's picture is served from (apps/web/public/words/<code>.webp), when it has one. */
 export const picturePath = (code: string) => `/words/${code}.webp`;
 export type BuiltSentence = { ja: string; en: string; accepted: string[]; tiles: string[]; words: string[]; grammar: string[][] };
+/** A talk you answer twice: who with, where you are, each line with your reply (one of the sentences) and what to answer
+ * (`hint`), the line that ends it, and all it uses. */
+export type BuiltTalk = { who: string; scene: string; turns: { ja: string; en: string; reply: string; hint: string; scene?: string }[]; end: { ja: string; en: string }; words: string[]; grammar: string[][] };
+/** The longest scene and hint of a reply: two lines each on a phone. */
+export const MAX_SCENE = 80;
+const MAX_HINT = 60;
 /** English as a choice question tells it apart: case, punctuation, articles and Mr./Ms. aside. */
 export const sameEnglish = (en: string) =>
   en
@@ -273,6 +283,7 @@ export type BuiltPlace = {
     detail?: { form: string[]; points: string[]; examples: { ja: string; en: string; note?: string }[]; mistakes: { wrong: string; right: string; why: string }[] };
   }[];
   sentences: BuiltSentence[];
+  talks?: BuiltTalk[];
   practice?: number; // lessons of practice alone (lib/lesson/order.ts)
   dialogue: { who: string; ja: string; en: string; words: string[]; grammar: string[][]; turn?: boolean; wrong?: boolean }[];
   questions?: { question: string; right: string; wrong: string[] }[];
@@ -540,6 +551,41 @@ export async function buildPlace(
     for (const c of mine) uses.set(c, (uses.get(c) ?? 0) + 1);
     if (t.tiles.length < 2) errors.push(`${where} 例文「${ja}」が短すぎる（並べ替えにできない）`);
     built.sentences.push({ ja, en, accepted, tiles: t.tiles, words: t.words, grammar: t.grammar });
+  }
+  // Talks: two lines of someone's and your reply to each (docs/教材の構成.md, 3.8).
+  const replied = new Set<string>();
+  for (const [k, t] of (file.talks ?? []).entries()) {
+    const bad = (why: string) => errors.push(`${where} 会話 ${k + 1}：${why}`);
+    const sceneOk = (x: string | undefined) => !!x?.trim() && x.length <= MAX_SCENE;
+    if (!(CALLERS as readonly string[]).includes(t.who)) bad(`話し手「${t.who}」がいない`);
+    if (!sceneOk(t.scene)) bad(`場面は英語 1 行（${MAX_SCENE} 字まで）`);
+    if (t.turns?.length !== 2) bad("やり取りは 2 回");
+    const words = new Set<string>();
+    const grammar: string[][] = [];
+    const uses = async (ja: string) => {
+      const x = await checked(ja, `会話 ${k + 1} の相手のせりふ`);
+      x.words.forEach((w) => words.add(w));
+      grammar.push(...x.grammar);
+    };
+    for (const [ja, en, reply, hint, scene] of t.turns ?? []) {
+      const s = built.sentences.find((x) => x.ja === reply);
+      if (!s) bad(`返事「${reply}」が例文にない`);
+      else {
+        s.words.forEach((w) => words.add(w));
+        grammar.push(...s.grammar);
+        if (s.tiles.length < 3) bad(`返事「${reply}」が短すぎる（並べ替えにできない）`);
+      }
+      if (replied.has(reply)) bad(`返事「${reply}」が 2 回ある`);
+      replied.add(reply);
+      if (!hint?.trim() || hint.length > MAX_HINT) bad(`返事「${reply}」のヒントは英語 1 行（${MAX_HINT} 字まで）`);
+      if (reply.startsWith("すみません、") && !/excuse me/i.test(hint ?? "")) bad(`返事「${reply}」：「すみません」から始まる返事は、ヒントに Excuse me と書く`);
+      if (scene !== undefined && !sceneOk(scene)) bad(`2 回目の場面は英語 1 行（${MAX_SCENE} 字まで）`);
+      if (!en?.trim()) bad(`せりふ「${ja}」の英語がない`);
+      await uses(ja);
+    }
+    if (!t.end?.[0]?.trim() || !t.end[1]?.trim()) bad("終わりのせりふと英語がない");
+    else await uses(t.end[0]);
+    (built.talks ??= []).push({ who: t.who, scene: t.scene, turns: (t.turns ?? []).map(([ja, en, reply, hint, scene]) => ({ ja, en, reply, hint, ...(scene ? { scene } : {}) })), end: { ja: t.end?.[0] ?? "", en: t.end?.[1] ?? "" }, words: [...words], grammar });
   }
   const minSentences = teachesKana ? MIN_SENTENCES_KANA : MIN_SENTENCES;
   if ((file.sentences ?? []).length < minSentences) errors.push(`${where} 例文が ${(file.sentences ?? []).length} 文（${minSentences} 文以上必要）`);

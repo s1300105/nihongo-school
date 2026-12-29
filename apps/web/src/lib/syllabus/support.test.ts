@@ -40,7 +40,10 @@ describe("supporting words", () => {
   it("has none in the drafts", () => {
     const dir = path.resolve(__dirname, "../../../../../content/drafts");
     const drafts = readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith(".json"));
-    const texts = drafts.flatMap((f) => Object.values(JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Record<string, [string, string][]>).flat().map(([ja]) => ja));
+    const [talks, lists] = [drafts.filter((f) => f.startsWith("talks")), drafts.filter((f) => !f.startsWith("talks"))];
+    const said = talks.flatMap((f) => (JSON.parse(readFileSync(path.join(dir, f), "utf8")) as { talks: { turns: string[][]; end: string[] }[] }).talks).flatMap((t) => [...t.turns, t.end].map(([ja]) => ja));
+    expect(said.filter((ja) => personIsPlace(ja) || totalWithoutDe(ja))).toEqual([]);
+    const texts = lists.flatMap((f) => Object.values(JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Record<string, [string, string][]>).flat().map(([ja]) => ja));
     expect(texts.filter(personIsPlace)).toEqual([]);
     expect(texts.filter(totalWithoutDe)).toEqual([]);
   });

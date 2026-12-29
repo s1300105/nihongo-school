@@ -260,6 +260,8 @@ describe("the rules of a place's lessons", () => {
           const asked = l.exercises.filter(isGraded).length;
           const past = l.shared.filter((s) => !s).length;
           if (newIn(p, i).length) expect(past).toBe(3);
+          // (with talks, square 3 has as many as it can: all questions of one sentence outside them)
+          else if (p.content.talks?.length && at === 2) l.exercises.forEach((x, k) => ["choice", "fill", "type", "build"].includes(x.kind) && expect(l.shared[k], `2-${p.number}-${i + 1}`).toBe(x.kind === "build" && !!x.cue));
           else expect(Math.abs((100 * past) / asked - PAST[at]), `2-${p.number}-${i + 1}`).toBeLessThanOrEqual(2);
         }
       });

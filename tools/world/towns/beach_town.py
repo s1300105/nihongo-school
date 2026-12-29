@@ -199,3 +199,9 @@ def dress_beach_town():
         blob("ice", key, 0.21, (px, z+0.79, y+1.18), sub=2)
     ice_flag(-42.53, -6.91, reserve=False)
     random.setstate(state)
+
+    # A small fan of scallops on the shell beach, away from the path.
+    state = random.getstate()
+    for x, z, size in [(-3.65, 1.9, 0.39), (-2.35, 1.4, 0.32), (-2.8, 2.6, 0.25)]:
+        shell(x, z, size)
+    random.setstate(state)

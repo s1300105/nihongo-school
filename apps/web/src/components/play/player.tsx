@@ -13,7 +13,7 @@ import { ScriptProvider, Shown, type ScriptGateData } from "./script";
 import type { GlossEntry } from "@/lib/glossary";
 import type { Reward } from "@/lib/game";
 import { saysFirst, saysOnTap } from "@/lib/lesson/ahead";
-import { buildAccepts, buildIsRight, type Exercise, isGraded } from "@/lib/lesson/build";
+import { buildAccepts, buildIsRight, type Exercise, isGraded, talkBefore } from "@/lib/lesson/build";
 import type { LessonGrammar } from "@/lib/lesson/grammar";
 import { recognizerClass } from "@/lib/listen";
 import { enterPresses } from "@/lib/lesson/keys";
@@ -186,6 +186,14 @@ function Play({
   // (the English to write, the word to type), and a "tap what you hear" is left out like the one skipped.
   const [noSound, setNoSound] = useState(false);
   const index = queue[pos];
+  // A later reply of a talk shows what the student really said before it.
+  const replied = useMemo(() => {
+    const now = exercises[index];
+    if (now?.kind !== "build" || !now.cue?.before.length) return null;
+    const turns = now.cue.before.filter((l) => l.name === "You").length;
+    const earlier = Array.from({ length: turns }, (_, k) => index - turns + k).map((i) => ({ x: exercises[i], given: given.current.get(i) }));
+    return { ...now, cue: { ...now.cue, before: talkBefore(now.cue, earlier) } };
+  }, [exercises, index]);
   const x = quiet(exercises[index], noSound);
   const homework = x?.kind === "fix" || x?.kind === "mark";
   const graded = x ? isGraded(x) : false;
@@ -619,7 +627,7 @@ function Play({
               onSkip={cantSpeak}
             />
           ) : (
-            <BuildView x={x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, buildAccepts(x))} onNoSound={() => setNoSound(true)} />
+            <BuildView x={replied ?? x} checked={checked} onAnswer={onAnswer} isRight={(c) => buildIsRight(c, buildAccepts(x))} onNoSound={() => setNoSound(true)} />
           )}
           <MoreBelow />
         </div>

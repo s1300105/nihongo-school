@@ -3,7 +3,7 @@ import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type PlaceFile } from "@/lib/syllabus/content";
 import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
-import type { Exercise } from "./build";
+import { buildAccepts, buildIsRight, buildSaid, type Exercise, talkBefore } from "./build";
 import { lessonOrder } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
 import { SET_PRACTICE, shareOut } from "./rules";
@@ -84,4 +84,40 @@ describe("talks answered twice", { timeout: 60_000 }, () => {
     expect(replyForms(["すみません、砂糖をおねがいします。"])).toEqual(["すみません、砂糖をおねがいします。", "砂糖をおねがいします。", "すみません、砂糖をください。", "砂糖をください。"]);
     expect(replyForms(["この飴はいくらですか。"])).toEqual(["この飴はいくらですか。"]);
   });
+
+  it("takes each thing asked for either way, 「私は」 left out, and a choice the other way round", () => {
+    const right = (answer: string, said: string) => expect(replyForms([answer]), said).toContain(said);
+    right("カレーを一つください。水も一杯おねがいします。", "カレーを一つおねがいします。水も一杯ください。");
+    right("カレーを一つください。水も一杯おねがいします。", "カレーを一つください。水も一杯ください。");
+    right("私は甘い物が大好きです。", "甘い物が大好きです。");
+    right("これは砂糖ですか、塩ですか。", "これは塩ですか、砂糖ですか。");
+    expect(replyForms(["私の飲み物はどれですか。"])).toEqual(["私の飲み物はどれですか。"]);
+  });
+
+  it("takes the two ways of asking with the tiles there are, the ください and おねがいします changed over", () => {
+    const x = withTalks().flatMap((p) => lessonsOf(p)).flatMap((l) => l.exercises).find((e) => e.kind === "build" && e.cue && e.answer.startsWith("カレーを一つください。"));
+    if (x?.kind !== "build") throw new Error("no such reply");
+    const said = ["カレー", "を", "一つ", "おねがい", "します", "水", "も", "一杯", "ください"];
+    for (const t of said) expect(x.tiles).toContain(t);
+    expect(buildIsRight(said, buildAccepts(x))).toBe(true);
+    // (and it is shown back as it was said)
+    expect(buildSaid(x, said)).toBe("カレーを一つおねがいします。水も一杯ください。");
+    const before = [{ name: "Tanuki", ja: "…" }, { name: "You", ja: x.answer }];
+    const cue = { ...x.cue!, before };
+    expect(talkBefore(cue, [{ x, given: said }])[1].ja).toBe("カレーを一つおねがいします。水も一杯ください。");
+    expect(talkBefore(cue, [{ x, given: ["水"] }])[1].ja).toBe(x.answer);
+    expect(talkBefore(cue, [{ x, given: undefined }])[1].ja).toBe(x.answer);
+  });
+
+  it("has no spare tile that the hint does not rule out: black tea where it says tea, 食べ物 for a sweet thing", () => {
+    for (const p of withTalks())
+      for (let seed = 1; seed <= 12; seed++)
+        for (const x of lessonsOf(p, seed % 2 === 1, seed).flatMap((l) => l.exercises)) {
+          if (x.kind !== "build" || !x.cue) continue;
+          const at = `${x.answer} (${x.tiles.join(" ")})`;
+          if (/\btea\b/i.test(x.cue.hint) && !/black tea/i.test(x.cue.hint)) expect(x.tiles, at).not.toContain("紅茶");
+          if (x.tiles.includes("物")) expect(x.tiles.filter((t) => t !== "物" && t.endsWith("物")), at).toEqual([]);
+          expect(x.tiles.length, at).toBeGreaterThan(3);
+        }
+  }, 60_000);
 });

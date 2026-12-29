@@ -799,8 +799,10 @@ export function makeKit(ctx: KitContext) {
    * own first: それ and どれ beside これ, 来ます beside 行きます. A spare tile never makes a second right answer: へ beside に
    * (町に行きます・町へ行きます), は or も where nothing is the topic yet, ね, or それ beside あれ when the English is only
    * "that"; and when the sentence is heard, a tile that sounds like one of its own (誰・だれ, 雨・飴). The rest holds
-   * for a heard one too: with the sound off, its English is shown instead (components/play/player.tsx). */
-  const build = (s: BuiltSentence, heard: boolean): Exercise => {
+   * for a heard one too: with the sound off, its English is shown instead (components/play/player.tsx). With `hint` (a
+   * reply), that is what is read instead of the English: a piece it does not rule out is no spare either (black tea where
+   * it says "tea", 食べ物 where it says "sweet things"). */
+  const build = (s: BuiltSentence, heard: boolean, hint?: string): Exercise => {
     const own = new Set(s.tiles.map(plain));
     const spots = tileSpots(s);
     const sounds = new Set(!heard ? [] : spots ? spots.map((t) => soundOf(s.ja, t.at, t.at + t.tile.length)) : s.tiles.map((t) => soundOf(t)));
@@ -826,11 +828,11 @@ export function makeKit(ctx: KitContext) {
         if (p) spare.push({ t, near: p.near ? 1.2 + p.near / 2 : 0, of: p.of });
         continue;
       }
-      if (UNSEEN.has(t)) continue;
+      if (UNSEEN.has(t) || (hint && own.has("物") && t.endsWith("物"))) continue;
       let best: { near: number; of: number } | null = { near: 0, of: -1 };
       for (const [i, mine] of s.tiles.entries()) {
         const near = pieceNear(mine, t, en, asks);
-        if (near === null || (heard && pieceNear(mine, t, s.en, asks) === null)) {
+        if (near === null || (heard && pieceNear(mine, t, s.en, asks) === null) || (hint && pieceNear(mine, t, hint, asks) === null)) {
           best = null;
           break;
         }

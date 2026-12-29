@@ -157,6 +157,20 @@ export function shuffle<T>(items: readonly T[], rand: () => number): T[] {
 /** The sentences a build takes: all the ways to say its English; but heard, only the one that was said (review of #582). */
 export const buildAccepts = (x: Extract<Exercise, { kind: "build" }>): readonly string[] => (x.say ? [x.answer] : x.accepted);
 
+/** A right tile answer as it is written: the way of saying it that the student chose. */
+export const buildSaid = (x: Extract<Exercise, { kind: "build" }>, chosen: readonly string[]): string | undefined => buildAccepts(x).find((a) => buildIsRight(chosen, [a]));
+
+/** The talk before a reply, with what the student said in it where that was right (else the sentence it asked for). */
+export function talkBefore(cue: Cue, earlier: readonly { x: Exercise | undefined; given: unknown }[]): Cue["before"] {
+  let turn = 0;
+  return cue.before.map((l) => {
+    if (l.name !== "You") return l;
+    const { x, given } = earlier[turn++] ?? {};
+    const said = x?.kind === "build" && x.answer === l.ja && Array.isArray(given) ? buildSaid(x, given.map(String)) : undefined;
+    return said ? { ...l, ja: said } : l;
+  });
+}
+
 /** Is this tile answer right? Compared without spaces and punctuation, against every accepted sentence. */
 export function buildIsRight(chosen: readonly string[], accepted: readonly string[]): boolean {
   const said = plain(chosen.join(""));

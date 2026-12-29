@@ -93,11 +93,17 @@ export function buildSetLesson(input: SetInput): BuiltLesson {
   };
 }
 
-/** What a reply may be, beside the sentence itself: as right without its 「すみません、」 (the user, 2026-12-29), and asked for
- * with ください or with おねがいします, as the other can be among the tiles. */
+/** What a reply may be, beside the sentence itself: as right without its 「すみません、」 (the user, 2026-12-29) or its
+ * 「私は」, with the two of 「AですかBですか」 the other way round, and each thing asked for with ください or with
+ * おねがいします (one of each too: both can be among the tiles). */
 export function replyForms(accepted: readonly string[]): string[] {
-  const asked = accepted.flatMap((a) => [a, a.replace(/おねがいします。$/, "ください。"), a.replace(/ください。$/, "おねがいします。")]);
-  return [...new Set(asked.flatMap((a) => [a, a.replace(/^すみません、/, "")]))];
+  const forms = (one: string) => {
+    const asked = [one, one.replace(/おねがいします。$/, "ください。"), one.replace(/ください。$/, "おねがいします。"), one.replace(/^(.+?は)(.+)ですか、(.+)ですか。$/, "$1$3ですか、$2ですか。")];
+    const bare = asked.flatMap((a) => [a, a.replace(/^すみません、/, "")]);
+    return [...new Set(bare.flatMap((a) => [a, a.replace(/^(すみません、)?私は/, "$1")]))];
+  };
+  const whole = (a: string) => (a.match(/[^。]+。?/g) ?? [a]).reduce<string[]>((said, one) => said.flatMap((s) => forms(one).map((f) => s + f)), [""]);
+  return [...new Set(accepted.flatMap(whole))];
 }
 /** What the student can read in lesson `n`: the earlier places' items, and those the lessons before it brought. */
 const readBy = (base: Pick<PracticeInput, "before" | "place">, n: number): ReadonlySet<string> => {
@@ -242,8 +248,8 @@ type Made = { x: Exercise; items: readonly string[]; tests: readonly string[] };
 /** A place kept for a question of the student's own. */
 type Slot = Made | { own: Ask };
 
-/** A question of this kind on this sentence (`only`: the word to be typed or read), or null when there is none. */
-function ask({ kit, words, codesOf, own }: Parts, kind: Ask, s: BuiltSentence, only?: BuiltWord): Made | null {
+/** A question of this kind on this sentence (`only`: the word to be typed or read; `hint`: what a reply is made from), or null when there is none. */
+function ask({ kit, words, codesOf, own }: Parts, kind: Ask, s: BuiltSentence, only?: BuiltWord, hint?: string): Made | null {
   const codes = codesOf(s);
   const whole = (x: Exercise | null): Made | null => (x && !("options" in x && x.options.length < 3) ? { x, items: codes, tests: codes } : null);
   const onWord = (make: (w: BuiltWord) => Exercise | null): Made | null => {
@@ -266,7 +272,7 @@ function ask({ kit, words, codesOf, own }: Parts, kind: Ask, s: BuiltSentence, o
       return whole(kit.fillOf(s, "particle") ?? kit.fillOf(s, "word"));
     case "build":
     case "heardBuild":
-      return s.tiles.length >= PIECES ? whole(kit.build(s, kind === "heardBuild")) : null;
+      return s.tiles.length >= PIECES ? whole(kit.build(s, kind === "heardBuild", hint)) : null;
     case "reading":
       return onWord((w) => kit.readingOf(w));
     case "type":
@@ -504,7 +510,7 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
     const name = t && (SPEAKER[t.who] ?? t.who);
     const made = (t?.turns ?? []).flatMap((x, i) => {
       const s = mine.find((m) => m.ja === x.reply);
-      const m = s && ask(parts, "build", s);
+      const m = s && ask(parts, "build", s, undefined, x.hint);
       if (!t || !name || !m || m.x.kind !== "build") return [];
       const before = t.turns.slice(0, i).flatMap((b) => [{ name, ja: b.ja }, { name: "You", ja: b.reply }]);
       const scene = i ? x.scene : t.scene;

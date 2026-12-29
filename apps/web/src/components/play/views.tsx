@@ -8,7 +8,7 @@ import { btn } from "@/components/game/ui";
 import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed, usePictureAlt } from "@/components/word-card";
 import { dropSlot } from "@/lib/lesson/drop-slot";
-import type { Cue, Exercise } from "@/lib/lesson/build";
+import { buildSaid, type Cue, type Exercise } from "@/lib/lesson/build";
 import { saidAloud, saidStart } from "@/lib/lesson/aloud";
 import { optionColumns } from "@/lib/lesson/columns";
 import { toKana, typedIsRight } from "@/lib/lesson/kana";
@@ -844,7 +844,8 @@ export function BuildView({
   const gapAt = drag?.moved ? drag.at : null;
   const others = chosen.filter((n) => n !== lifted);
 
-  if (checked && x.cue?.end && isRight(chosen.map((i) => x.tiles[i]))) return <TalkEnd cue={x.cue} end={x.cue.end} reply={x.answer} en={x.en} />;
+  const said = checked && x.cue?.end ? buildSaid(x, chosen.map((i) => x.tiles[i])) : undefined;
+  if (x.cue?.end && said) return <TalkEnd cue={x.cue} end={x.cue.end} reply={said} en={x.en} />;
   return (
     <div className="space-y-6 flat:space-y-3">
       {x.cue?.before.length ? null : <Title>{x.cue ? "Reply in Japanese" : x.say ? "Write what you hear" : "Write this in Japanese"}</Title>}

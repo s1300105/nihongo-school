@@ -21,7 +21,7 @@ function rows(file: string): Record<string, string>[] {
 /** Spellings the rules below leave out, or that the list of levels does not have, seen in what recognizers wrote. */
 const BY_HAND: [string, string][] = [
   ["入り口", "いりぐち"], ["お祖父さん", "おじいさん"], ["お祖母さん", "おばあさん"], ["下さい", "ください"], ["何時も", "いつも"],
-  ["一昨日", "おととい"], ["一昨年", "おととし"], ["景観", "けいかん"], ["葵", "あおい"],
+  ["一昨日", "おととい"], ["一昨年", "おととし"], ["景観", "けいかん"], ["葵", "あおい"], ["一番", "いちばん"], ["1番", "いちばん"],
 ];
 
 const plain = (s: string) => s.replace(/[〜～]|[（(].*?[）)]/g, "");

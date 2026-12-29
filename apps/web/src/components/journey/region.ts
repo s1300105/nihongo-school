@@ -45,7 +45,31 @@ export function rememberedPlace(regionId: string, stops: Stop[]): number | null 
   const saved = Number(window.localStorage.getItem(placeKey(regionId, stops)) ?? NaN);
   return Number.isInteger(saved) && stops[saved] && stops[saved].state !== "locked" ? saved : null;
 }
-export const rememberPlace = (regionId: string, stops: Stop[], i: number) => window.localStorage.setItem(placeKey(regionId, stops), String(i));
+/** Keep a note on this device. A full or closed store loses the note, never the map (setItem throws there). */
+const keep = (key: string, value: string) => {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {}
+};
+export const rememberPlace = (regionId: string, stops: Stop[], i: number) => keep(placeKey(regionId, stops), String(i));
+
+/** The towns a student has been in on this device, by their maps. */
+const beenKey = (who: string) => `journey-been:${who}`;
+const beenIn = (who: string): string[] => {
+  try {
+    const maps: unknown = JSON.parse(window.localStorage.getItem(beenKey(who)) ?? "[]");
+    return Array.isArray(maps) ? maps.filter((m) => typeof m === "string") : [];
+  } catch {
+    return [];
+  }
+};
+/** Whether the student has been in this town: seen on this device, or with a lesson done there (`begun`, from any device).
+ * The trip there and its host's welcome are for the first time only (docs/町の移動の動画.md). */
+export const hasBeenIn = (who: string, map: string, begun: readonly string[] = []) => begun.includes(map) || beenIn(who).includes(map);
+export const rememberTown = (who: string, map: string) => {
+  const maps = beenIn(who);
+  if (!maps.includes(map)) keep(beenKey(who), JSON.stringify([...maps, map]));
+};
 
 const regions = new Map<string, Promise<unknown>>();
 

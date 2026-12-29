@@ -62,7 +62,7 @@ use: 魚 肉 卵 ご飯 カレー しょうゆ 辛い 好き 嫌い 大好き �
 know: とり肉 塩 バター
 grammar: G36
 -- 6 | The tea house | 茶屋 | Order drinks and sweets
-use: お茶 紅茶 コーヒー 牛乳 飲み物 お菓子 甘い おいしい
+use: お茶 紅茶 コーヒー 〜杯 牛乳 飲み物 お菓子 甘い おいしい
 know: 飴 砂糖 ちゃわん カップ
 grammar: G26
 -- 7 | The lane corner | 路地の角 | Ask where things are

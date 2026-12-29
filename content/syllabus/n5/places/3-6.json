@@ -14,7 +14,7 @@
   },
   "grammar": {
     "G24": {
-      "explain": "で after a vehicle says how you travel: バスで行きます (I go by bus), 電車で帰ります (I go home by train). The vehicle comes first, then で, then the verb.",
+      "explain": "で after a vehicle says how you travel: バスで行きます (I go by bus), 電車で帰ります (I go home by train). The vehicle comes first, then で, then the verb. で also goes after a count to give a price for several things together: りんごは三つで三百円です (Apples are three for 300 yen). The price of one takes no で: りんごは一つ百円です (Apples are 100 yen each).",
       "examples": [["バスで行きます。", "I go by bus."], ["電車で帰ります。", "I go home by train."]],
       "lesson": 1
     },

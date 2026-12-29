@@ -14,10 +14,10 @@ import { toKana, typedIsRight } from "@/lib/lesson/kana";
 import { romajiOf } from "@/lib/lesson/script";
 import { optionSays, pairSays } from "@/lib/lesson/ahead";
 import { tileSpeech, type Voice, voiceOfSpeaker, wordSpeechText } from "@/lib/speech";
-import { nativePlugin } from "@/lib/native";
-import { NativeRecognizer } from "@/lib/native-speech";
+import { recognizerClass } from "@/lib/listen";
+import { MIC_LABEL, UNHEARD, useMic } from "./mic";
 import { useGate, useRuby, useRubyMixed, useShow } from "./script";
-import { isSpeaking, onSpeakingChange, play, speak, speakAll, speechRefused, stopSpeaking } from "./sound";
+import { isSpeaking, onSpeakingChange, play, speak, speakAll, speechRefused } from "./sound";
 
 /** The English of the sentence a question is about, under its Japanese: it says what to answer, so it is read as easily
  * as the question itself, set apart by a line. */
@@ -1089,24 +1089,6 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
   );
 }
 
-export type Recognizer = {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  start(): void;
-  abort(): void;
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: ((e: { error: string }) => void) | null;
-  onend: (() => void) | null;
-};
-export const recognizerClass = () =>
-  typeof window === "undefined"
-    ? undefined
-    : nativePlugin("SpeechRecognition")
-      ? NativeRecognizer
-      : ((window as unknown as { SpeechRecognition?: new () => Recognizer; webkitSpeechRecognition?: new () => Recognizer }).SpeechRecognition ??
-      (window as unknown as { webkitSpeechRecognition?: new () => Recognizer }).webkitSpeechRecognition);
-
 /** What a student is told when only the start of the answer was heard. The first time costs no try. */
 export const CUT_SHORT = "I only heard the start. Say it all in one go.";
 
@@ -1117,33 +1099,24 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
   const [at, setAt] = useState(0);
   const [marks, setMarks] = useState<(boolean | null)[]>(() => x.items.map(() => null));
   const [tries, setTries] = useState(0);
-  const [listening, setListening] = useState(false);
+  const { mic, listen: hear, hush, busy } = useMic();
+  const listening = mic !== "off";
   const [problem, setProblem] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
   const [missed, setMissed] = useState(false); // (heard twice and not right: waiting for the student)
   const goOn = useRef<HTMLButtonElement>(null);
-  const rec = useRef<Recognizer | null>(null);
   const cutOnce = useRef(false);
   const can = typeof window !== "undefined" && !!recognizerClass();
   const item = x.items[Math.min(at, x.items.length - 1)];
 
-  const hush = () => {
-    const r = rec.current;
-    rec.current = null; // (what it still sends is not of this answer)
-    r?.abort();
-    setListening(false);
-  };
   // The microphone must not hear the app read the answer: it would pass before the student has said it.
   useEffect(() => {
     const off = onSpeakingChange(() => isSpeaking() && hush());
-    return () => {
-      off();
-      hush();
-    };
+    return off;
   }, []);
   useEffect(() => {
     if (finished) return;
-    const t = setTimeout(() => !rec.current && speak(item.text), 250);
+    const t = setTimeout(() => !busy() && speak(item.text), 250);
     return () => clearTimeout(t);
   }, [item.text, finished]);
 
@@ -1181,37 +1154,20 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
   };
 
   const listen = () => {
-    const R = recognizerClass();
-    if (!R || finished) return;
-    hush();
-    stopSpeaking();
-    const r = new R();
-    r.lang = "ja-JP";
-    r.interimResults = false;
-    r.maxAlternatives = 5;
-    r.onresult = (e) => {
-      if (rec.current !== r) return;
-      const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
-      setProblem(null);
-      if (saidAloud(alts, item.answers, x.unit)) mark(true);
-      else if (x.unit === "sentence" && !cutOnce.current && saidStart(alts, item.answers)) {
-        cutOnce.current = true;
-        setProblem(CUT_SHORT);
-      } else if (tries + 1 >= 2) miss();
-      else setTries(tries + 1);
-    };
-    r.onerror = (e) => {
-      if (rec.current !== r) return;
-      setProblem(e.error === "not-allowed" ? "Allow the microphone to answer by speaking." : e.error === "no-speech" ? "I didn't hear anything. Try again." : "Something went wrong. Try again.");
-    };
-    r.onend = () => {
-      if (rec.current !== r) return;
-      rec.current = null;
-      setListening(false);
-    };
-    rec.current = r;
-    setListening(true);
-    r.start();
+    if (finished) return;
+    setProblem(null);
+    hear({
+      accept: (heard) => saidAloud(heard, item.answers, x.unit),
+      onHeard: (heard, right) => {
+        if (right) mark(true);
+        else if (x.unit === "sentence" && !cutOnce.current && saidStart(heard, item.answers)) {
+          cutOnce.current = true;
+          setProblem(CUT_SHORT);
+        } else if (tries + 1 >= 2) miss();
+        else setTries(tries + 1);
+      },
+      onUnheard: (why) => setProblem(UNHEARD[why]),
+    });
   };
 
   const state = marks[at];
@@ -1250,13 +1206,13 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
             onClick={listen}
             aria-label="Speak"
             className={`flex size-24 items-center justify-center rounded-full text-white transition disabled:opacity-60 ${
-              listening ? "animate-pulse bg-[#2f4a6b] shadow-[0_0_0_10px_rgba(47,74,107,0.2)]" : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
+              mic === "on" ? "animate-pulse bg-[#2f4a6b] shadow-[0_0_0_10px_rgba(47,74,107,0.2)]" : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
             }`}
           >
             <Mic className="size-10" aria-hidden />
           </button>
           <p className="text-sm font-bold text-stone-500">
-            {state === true ? "Nice!" : state === false ? (missed ? "Not quite" : "Let's go on") : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap and speak"}
+            {state === true ? "Nice!" : state === false ? (missed ? "Not quite" : "Let's go on") : mic !== "off" ? MIC_LABEL[mic] : tries ? "Almost — try once more" : "Tap and speak"}
           </p>
           {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
           {missed ? (

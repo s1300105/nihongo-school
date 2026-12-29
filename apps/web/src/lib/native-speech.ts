@@ -1,4 +1,4 @@
-import type { Recognizer } from "@/components/play/views";
+import type { Recognizer } from "@/lib/listen";
 import { nativePlugin } from "@/lib/native";
 
 // How long to wait after the last word before taking the answer, and the most a turn may last.
@@ -16,6 +16,7 @@ export class NativeRecognizer implements Recognizer {
   lang = "ja-JP";
   interimResults = false;
   maxAlternatives = 5;
+  onaudiostart: Recognizer["onaudiostart"] = null;
   onresult: Recognizer["onresult"] = null;
   onerror: Recognizer["onerror"] = null;
   onend: Recognizer["onend"] = null;
@@ -45,8 +46,10 @@ export class NativeRecognizer implements Recognizer {
         if (this.quiet) clearTimeout(this.quiet);
         this.quiet = setTimeout(() => this.finish(true), QUIET_MS);
       });
-      this.limit = setTimeout(() => this.finish(true), MAX_MS);
       await sr.start({ language: this.lang, maxResults: this.maxAlternatives, partialResults: true, popup: false });
+      if (this.done) return void sr.stop().catch(() => {}); // (given up while the microphone opened)
+      this.limit = setTimeout(() => this.finish(true), MAX_MS);
+      this.onaudiostart?.(); // (only now is the student heard)
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       this.fail(/denied|permission|microphone/i.test(msg) ? "not-allowed" : "network");

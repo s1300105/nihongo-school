@@ -122,6 +122,8 @@ export const NAME_GROUPS: NameGroup[] = [
       { name: "出番率", what: "わき役で出た回数を、習ってからの Chapter の数で割った数。低い語から使う", code: "supportRates" },
       { name: "例文の下書き", what: "最終点検を待つ例文。通った文だけを教材に入れる", code: "content/drafts/" },
       { name: "自分で作る問題", what: "選ぶだけでなく、並べる・打つ・声で言う問題", was: "アウトプット" },
+      { name: "返事を作る問題", what: "場面と相手のせりふを見て、返事として文を作る問題。答えの英語は答えたあとに出す。8 Lesson の型の 3・6・7・8 回目だけに出る", code: "replies・cue", example: "たぬき「牛乳は一杯百円です。」→「牛乳を一杯おねがいします。」" },
+      { name: "相手のせりふ", what: "返事を作る問題で、生徒の返事の前に相手が言う文。例文 1 つに 1 つまで付けられる。最終点検を待つ物は content/drafts/replies/", code: "replies" },
       { name: "別解", what: "正解として認める、別の並べ方や言い方", code: "accepted" },
       { name: SCOPE_LABEL.shared, what: "どの生徒でも中身と順番が同じ Screen。1 度確認すればよい", code: "scope: shared" },
       { name: SCOPE_LABEL.review, what: "その生徒の記録から選ぶ、前に習った物の復習の Screen", code: "scope: review" },

@@ -8,7 +8,7 @@ import { btn } from "@/components/game/ui";
 import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed, usePictureAlt } from "@/components/word-card";
 import { dropSlot } from "@/lib/lesson/drop-slot";
-import type { Exercise } from "@/lib/lesson/build";
+import type { Cue, Exercise } from "@/lib/lesson/build";
 import { saidAloud, saidStart } from "@/lib/lesson/aloud";
 import { optionColumns } from "@/lib/lesson/columns";
 import { toKana, typedIsRight } from "@/lib/lesson/kana";
@@ -32,6 +32,37 @@ const ENGLISH = "font-semibold text-stone-700";
  * a screen, docs/世界観.md 5 節). */
 function Asks({ children }: { children: ReactNode }) {
   return <div className={`rounded-3xl px-5 py-4 text-[15px] font-semibold text-stone-800 flat:py-2.5 ${CARD}`}>{children}</div>;
+}
+
+/** What someone says to you, and where you are: the answer is your reply to it. Its English shows on a tap, for reading
+ * the line is part of the question; the answer's comes once answered. Said aloud at the start (`quiet`: only on a tap). */
+function CueCard({ cue, quiet = false }: { cue: Cue; quiet?: boolean }) {
+  const [english, setEnglish] = useState(false);
+  const voice = voiceOfSpeaker(cue.name);
+  useEffect(() => {
+    if (quiet) return;
+    const t = setTimeout(() => speak(cue.ja, false, voice), 300);
+    return () => clearTimeout(t);
+  }, [cue.ja, voice, quiet]);
+  return (
+    <div className="space-y-2.5 text-left">
+      <p className="text-base font-bold text-stone-700">{cue.scene}</p>
+      <div className={`rounded-3xl rounded-bl-lg px-4 py-2.5 ${CARD}`}>
+        <span className="block text-xs font-extrabold tracking-wide text-stone-500 uppercase">{cue.name}</span>
+        <span className="mt-0.5 flex items-center gap-3">
+          <Glossed text={cue.ja} className="jp block min-w-0 flex-1 text-xl" />
+          <SpeakButton text={cue.ja} voice={voice} />
+        </span>
+        {english ? (
+          <span className={`block text-[15px] ${ENGLISH}`}>{cue.en}</span>
+        ) : (
+          <button type="button" onClick={() => setEnglish(true)} className="py-1 text-sm font-bold text-stone-500 underline underline-offset-4 hover:text-stone-700">
+            Show English
+          </button>
+        )}
+      </div>
+    </div>
+  );
 }
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
@@ -400,7 +431,8 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
   }, []);
   return (
     <div className="space-y-6 flat:space-y-3">
-      <Title>{x.before !== undefined ? (x.listen ? "Type the missing word you hear" : "Type the missing word") : x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>
+      <Title>{x.cue ? "Complete your reply" : x.before !== undefined ? (x.listen ? "Type the missing word you hear" : "Type the missing word") : x.listen ? "Type what you hear" : "Type it in Japanese"}</Title>
+      {x.cue ? <CueCard cue={x.cue} /> : null}
       {x.before !== undefined ? (
         <Asks>
           <span className="flex items-center gap-3">
@@ -417,7 +449,7 @@ export function TypeView({ x, checked, onAnswer, onNoSound }: { x: Extract<Exerc
                 </span>
                 <Glossed text={x.after ?? ""} />
               </span>
-              {!x.listen || checked ? <Meaning>{x.prompt}</Meaning> : null}
+              {(!x.listen && !x.cue) || checked ? <Meaning>{x.prompt}</Meaning> : null}
             </span>
           </span>
         </Asks>
@@ -787,13 +819,18 @@ export function BuildView({
 
   return (
     <div className="space-y-6 flat:space-y-3">
-      <Title>{x.say ? "Write what you hear" : "Write this in Japanese"}</Title>
+      <Title>{x.cue ? "Reply in Japanese" : x.say ? "Write what you hear" : "Write this in Japanese"}</Title>
       {x.say ? (
         <div className="flex items-end justify-center gap-4">
           <SpeakButton text={x.say} size="lg" />
           <SpeakButton text={x.say} slow />
           {checked ? <p className={`self-center text-lg ${ENGLISH}`}>{x.en}</p> : null}
         </div>
+      ) : x.cue ? (
+        <>
+          <CueCard cue={x.cue} />
+          {checked ? <p className={`text-lg ${ENGLISH}`}>{x.en}</p> : null}
+        </>
       ) : (
         <Asks>
           <span className="text-xl">{x.en}</span>
@@ -1194,6 +1231,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
           // eslint-disable-next-line @next/next/no-img-element -- small static picture
           <img src={item.picture} alt="" width={96} height={96} className="size-20 object-contain" />
         ) : null}
+        {item.cue ? <CueCard cue={item.cue} quiet /> : null}
         <p className={`jp ${x.unit === "word" ? "text-4xl font-bold" : "text-2xl"}`}>{ruby(item.text)}</p>
         <p className={`text-lg ${ENGLISH}`}>{item.en}</p>
         <SpeakButton text={item.text} />

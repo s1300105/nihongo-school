@@ -7,7 +7,7 @@
  */
 import type { BuiltSentence, BuiltWord } from "@/lib/syllabus/content";
 import { chance, isCommon, supportRates } from "@/lib/syllabus/support";
-import { type Exercise, isGraded, type Line, rng, shuffle } from "./build";
+import { type Cue, type Exercise, isGraded, type Line, rng, shuffle } from "./build";
 import { KANJI } from "./kit";
 import { pickWaiting } from "./mix";
 import { lessonOrder } from "./order";
@@ -72,12 +72,36 @@ export function buildSetLesson(input: SetInput): BuiltLesson {
   if (!input.firstTime || avoid) lesson.shared.fill(false);
   const cards = passedBy(base, lesson, wordSteps(lesson));
   return {
-    exercises: [...cards.exercises, ...lesson.exercises],
+    exercises: asReplies(base, n, [...cards.exercises, ...lesson.exercises]),
     tested: [...cards.tested, ...lesson.tested],
     shared: [...cards.exercises.map(() => false), ...lesson.shared],
     items: [...cards.items, ...lesson.items],
   };
 }
+
+/** In the lessons with nothing new (the last of squares 1 and 2, both of square 3; the user, 2026-12-29): the questions
+ * whose answer has a line it replies to, with that line (docs/教材の構成.md, 3.8) — put in order, written or said, not
+ * heard (that is copying). Only a line the student can read by then. The answers stay as they are. */
+function asReplies(base: PracticeInput, n: number, exercises: readonly Exercise[]): Exercise[] {
+  if (!ROWS[n]) return [...exercises];
+  const known = readBy(base, n);
+  const cues = new Map([...base.earlier, base.place].flatMap((p) => p.content.sentences).flatMap((s) => (repliesFor(s, known) ? [[s.ja, s.cue!] as const] : [])));
+  const cueOf = (ja: string | undefined): { cue?: Cue } => {
+    const cue = cues.get(ja ?? "");
+    return cue ? { cue: { name: SPEAKER[cue.who] ?? cue.who, ja: cue.ja, en: cue.en, scene: cue.scene } } : {};
+  };
+  return exercises.map((x) => {
+    if (x.kind === "say") return { ...x, items: x.items.map((i) => ({ ...i, ...cueOf(i.text) })) };
+    return (x.kind === "build" && !x.say) || (x.kind === "type" && !x.listen) ? { ...x, ...cueOf(sentenceOf(x)) } : x;
+  });
+}
+/** What the student can read in lesson `n`: the earlier places' items, and those the lessons before it brought. */
+const readBy = (base: Pick<PracticeInput, "before" | "place">, n: number): ReadonlySet<string> => {
+  const done = lessonOrder(SET_PRACTICE).slice(0, n);
+  const { words, grammar } = base.place.content;
+  return new Set([...base.before, ...[...words, ...grammar].filter((x) => done.includes(x.lesson)).map((x) => x.code)]);
+};
+const repliesFor = (s: BuiltSentence, known: ReadonlySet<string>) => !!s.cue && readsSentence(s.cue, known);
 
 /** The fewest sentences of the place a lesson of practice is made of, and how many to choose from for each question of
  * the student's own, for those with a word never met to be left out. */
@@ -453,8 +477,12 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
   const typed = new Map(before.typed);
   const writable = here.words.filter((w) => taught.has(w.code) && canWrite(w));
 
+  const canRead = readBy(input, n);
   const next = (kind: Ask): Made | null => {
-    const free = queue.filter((s) => !taken.has(s.ja));
+    // (sentences with a line to reply to are kept for the questions that show it, those of no lesson before first)
+    const replies = (s: BuiltSentence) => Number(repliesFor(s, canRead) && !before.used.get(s.ja));
+    const way = kind === "build" || kind === "type" ? -1 : 1;
+    const free = queue.filter((s) => !taken.has(s.ja)).sort((a, b) => way * (replies(a) - replies(b)));
     // (played again: of the sentences with that word, those the student has had least, in the queue's order)
     const least = (ss: readonly BuiltSentence[]) => (input.firstTime ? ss : [...ss].sort((a, b) => (before.used.get(a.ja) ?? 0) - (before.used.get(b.ja) ?? 0)));
     const take = (s: BuiltSentence, m: Made | null) => {

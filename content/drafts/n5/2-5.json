@@ -27,7 +27,7 @@
     ["安い肉はどれですか。", "Which meat is the cheap one?"],
     ["あの店の肉は安いです。", "The meat at that shop over there is cheap."],
     ["魚は高いです。肉は安いです。", "Fish is expensive. Meat is cheap."],
-    ["すみません、これは何の肉ですか。", "Excuse me, what meat is this?"],
+    ["すみません、これは何の肉ですか。", "Excuse me, what kind of meat is this?"],
     ["その肉はいくらですか。", "How much is that meat?"],
     ["外国の肉は安いです。", "Meat from abroad is cheap."]
   ],
@@ -39,7 +39,7 @@
     ["卵をおねがいします。", "Eggs, please."],
     ["大きい卵をください。", "Some big eggs, please."],
     ["卵を六個おねがいします。", "Six eggs, please."],
-    ["この卵は一個五十円です。", "These eggs are 50 yen each."],
+    ["この卵は一個三十円です。", "These eggs are 30 yen each."],
     ["すみません、卵を五個ください。", "Excuse me, five eggs, please."],
     ["この店の卵は安いです。", "The eggs at this shop are cheap."],
     ["卵は高いですか。", "Are eggs expensive?"],
@@ -47,7 +47,7 @@
     ["卵は一個いくらですか。", "How much is one egg?"],
     ["これは何の卵ですか。", "What kind of egg is this?"],
     ["卵もください。", "Eggs too, please."],
-    ["卵は一個三十円ですか。安いです。", "Eggs are 30 yen each? That's cheap."]
+    ["卵は一個三十円ですか。", "Are the eggs 30 yen each?"]
   ],
   "ご飯": [
     ["すみません、ご飯をおねがいします。", "Excuse me, rice, please."],
@@ -55,10 +55,8 @@
     ["ご飯はいくらですか。", "How much is the rice?"],
     ["ご飯を一つください。", "One serving of rice, please."],
     ["ご飯をください。", "Rice, please."],
-    ["ご飯も一つおねがいします。", "One rice too, please."],
+    ["ご飯もおねがいします。", "Rice too, please."],
     ["すみません、ご飯はいくらですか。", "Excuse me, how much is the rice?"],
-    ["ご飯を二つください。", "Two rice, please."],
-    ["ご飯は百五十円です。", "Rice is 150 yen."],
     ["私はご飯をおねがいします。", "I'll have rice, please."],
     ["魚をください。ご飯もください。", "Fish, please. Rice too, please."]
   ],
@@ -72,9 +70,6 @@
     ["すみません、カレーはいくらですか。", "Excuse me, how much is the curry?"],
     ["この店のカレーは安いです。", "The curry at this shop is cheap."],
     ["これは豚肉のカレーですか。", "Is this pork curry?"],
-    ["牛肉のカレーをください。", "Beef curry, please."],
-    ["豚肉のカレーは六百円です。", "The pork curry is 600 yen."],
-    ["牛肉のカレーは高いですか。", "Is the beef curry expensive?"],
     ["私はカレーをおねがいします。", "I'll have curry, please."],
     ["カレーを三つください。", "Three curries, please."]
   ],
@@ -99,11 +94,9 @@
     ["これは辛いです。", "This is spicy."],
     ["辛いカレーはどれですか。", "Which curry is the spicy one?"],
     ["すみません、これは辛いですか。", "Excuse me, is this spicy?"],
-    ["この魚は辛いです。", "This fish is spicy."],
-    ["豚肉のカレーは辛いですか。", "Is the pork curry spicy?"],
     ["この店のカレーは辛いですか。", "Is the curry at this shop spicy?"],
     ["辛いカレーを二つおねがいします。", "Two spicy curries, please."],
-    ["このカレーは辛いです。そのカレーは辛いですか。", "This curry is spicy. Is that curry spicy?"],
+    ["このカレーは辛いです。そのカレーも辛いですか。", "This curry is spicy. Is that curry spicy too?"],
     ["あの店のカレーも辛いです。", "The curry at that shop over there is spicy too."],
     ["辛いカレーは好きですか。", "Do you like spicy curry?"]
   ],
@@ -122,7 +115,6 @@
     ["果物は何が好きですか。", "What fruit do you like?"],
     ["野菜は好きですか。", "Do you like vegetables?"],
     ["かっぱさんは魚が好きですか。", "Does Kappa like fish?"],
-    ["佐藤さんは肉が好きです。", "Sato likes meat."],
     ["友達は日本が好きです。", "My friend likes Japan."],
     ["肉が好きですか、魚が好きですか。", "Do you like meat or fish?"],
     ["この店のカレーが好きです。", "I like the curry at this shop."],
@@ -137,7 +129,6 @@
     ["佐藤さんは肉が嫌いです。", "Sato doesn't like meat."],
     ["何が嫌いですか。", "What don't you like?"],
     ["私は魚が嫌いです。", "I don't like fish."],
-    ["卵は嫌いですか。", "Do you dislike eggs?"],
     ["野菜は嫌いですか。", "Do you dislike vegetables?"],
     ["友達は肉が嫌いです。", "My friend doesn't like meat."],
     ["肉は好きです。魚は嫌いです。", "I like meat. I don't like fish."],
@@ -145,7 +136,6 @@
     ["みかんは嫌いじゃないです。", "I don't dislike mandarin oranges."],
     ["私の友達は野菜が嫌いです。", "My friend doesn't like vegetables."],
     ["鈴木さんは辛いカレーが嫌いです。", "Suzuki doesn't like spicy curry."],
-    ["肉は嫌いですか。", "Do you dislike meat?"],
     ["私は野菜が嫌いです。", "I don't like vegetables."],
     ["私は魚が嫌いです。肉をください。", "I don't like fish. Meat, please."]
   ],
@@ -193,12 +183,10 @@
     ["とり肉のカレーをください。", "The chicken curry, please."],
     ["とり肉をください。", "Chicken, please."],
     ["とり肉は好きですか。", "Do you like chicken?"],
-    ["とり肉のカレーはいくらですか。", "How much is the chicken curry?"],
     ["牛肉は高いです。とり肉は安いです。", "Beef is expensive. Chicken is cheap."],
     ["私はとり肉が大好きです。", "I love chicken."],
     ["すみません、とり肉はどれですか。", "Excuse me, which one is the chicken?"],
     ["このとり肉はいくらですか。", "How much is this chicken?"],
-    ["とり肉のカレーは辛いですか。", "Is the chicken curry spicy?"],
     ["これはとり肉じゃないです。豚肉です。", "This isn't chicken. It's pork."]
   ],
   "塩": [
@@ -207,7 +195,6 @@
     ["塩はどれですか。", "Which one is the salt?"],
     ["塩をおねがいします。", "Salt, please."],
     ["この塩はいくらですか。", "How much is this salt?"],
-    ["これは塩じゃないです。", "This isn't salt."],
     ["しょうゆはこれです。塩はそれです。", "This is the soy sauce. That is the salt."],
     ["すみません、それは塩ですか。", "Excuse me, is that salt?"],
     ["この塩は安いです。", "This salt is cheap."]

@@ -27,6 +27,10 @@ describe("what an exercise says as it opens", () => {
 });
 
 describe("what a tap on an exercise can say", () => {
+  it("has every sentence to say aloud, so that each is read at once as it comes up", () => {
+    const items = ["店です。", "駅です。", "水です。"].map((text) => ({ text, en: "", answers: [text] }));
+    expect(saysOnTap({ kind: "say", unit: "sentence", items }).map((l) => l.text)).toEqual(["店です。", "駅です。", "水です。"]);
+  });
   it("is each tile, as its sentence reads it", () => {
     const build = { kind: "build", en: "", tiles: ["六月", "一日", "から"], answer: "六月一日から", accepted: [] } as const;
     expect(saysOnTap(build as unknown as Exercise).map((l) => l.text)).toEqual(["六月", "一日・ついたち", "から"]);

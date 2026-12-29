@@ -388,6 +388,35 @@ export function speak(text: string, slow = false, voice: Voice = "nanami", spoke
   return true;
 }
 
+let asideTurn = 0; // the turn of the last word said by a tap on a tile or an option
+/**
+ * A word said because its tile or option was tapped. It never cuts off a sentence being read (or fetched to be read):
+ * the student would not hear the rest of the question (the user, 2026-12-29). The tile then only makes its tap sound.
+ * Another tapped word it does replace. Returns whether it is said.
+ */
+export function speakAside(text: string, spoken?: string): boolean {
+  if (speakingNow && turn !== asideTurn) return false;
+  const said = speak(text, false, "nanami", spoken);
+  asideTurn = turn;
+  return said;
+}
+
+/** Runs `say` once what is being read now has ended by itself (at once when nothing is), and not at all when something
+ * else was read or it was stopped meanwhile. The returned function calls it off. */
+export function afterSpeaking(say: () => void): () => void {
+  if (!speakingNow) {
+    say();
+    return () => {};
+  }
+  const heard = turn;
+  const off = onSpeakingChange(() => {
+    if (speakingNow) return;
+    off();
+    if (turn === heard) say();
+  });
+  return off;
+}
+
 /** Reads one line and resolves when it has finished (the recording, or the browser's voice), or when it has taken
  * far longer than such a line could: a browser voice that never says it has ended must not hold the scene or call. */
 function speakAndWait(text: string, voice: Voice, who?: string): Promise<void> {

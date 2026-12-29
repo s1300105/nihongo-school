@@ -34,6 +34,16 @@ function Asks({ children }: { children: ReactNode }) {
   return <div className={`rounded-3xl px-5 py-4 text-[15px] font-semibold text-stone-800 flat:py-2.5 ${CARD}`}>{children}</div>;
 }
 
+/** The talk so far, one line under the other: theirs on the left, yours on the right. */
+export function TalkSoFar({ lines }: { lines: NonNullable<Cue["before"]> }) {
+  return lines.map((l) => (
+    <div key={l.ja} className={`w-fit max-w-[88%] rounded-3xl px-4 py-1 ${l.name === "You" ? "ml-auto rounded-br-lg bg-[#dfe8cf]" : `rounded-bl-lg ${CARD}`}`}>
+      <span className="sr-only">{l.name}: </span>
+      <Glossed text={l.ja} className="jp block text-lg" />
+    </div>
+  ));
+}
+
 /** What someone says to you, where you are, and what to answer (not where the answer is read aloud): the answer is your reply. Its English shows on a tap, for reading
  * the line is part of the question; the answer's comes once answered. Said aloud at the start (`quiet`: only on a tap). */
 function CueCard({ cue, quiet = false }: { cue: Cue; quiet?: boolean }) {
@@ -46,13 +56,8 @@ function CueCard({ cue, quiet = false }: { cue: Cue; quiet?: boolean }) {
   }, [cue.ja, voice, quiet]);
   return (
     <div className="space-y-2.5 text-left">
+      {cue.before ? <TalkSoFar lines={cue.before} /> : null}
       {cue.scene ? <p className="text-base font-semibold text-stone-600">{cue.scene}</p> : null}
-      {cue.before?.map((l) => (
-        <p key={l.ja} className={`flex items-baseline gap-2 text-stone-600 ${l.name === "You" ? "justify-end" : ""}`}>
-          <span className="shrink-0 text-xs font-extrabold tracking-wide uppercase">{l.name}</span>
-          <Glossed text={l.ja} className="jp min-w-0 text-base" />
-        </p>
-      ))}
       <div className={`rounded-3xl rounded-bl-lg px-4 py-2.5 ${CARD}`}>
         <span className="block text-xs font-extrabold tracking-wide text-stone-500 uppercase">{cue.name}</span>
         <span className="mt-0.5 flex items-center gap-3">
@@ -826,7 +831,7 @@ export function BuildView({
 
   return (
     <div className="space-y-6 flat:space-y-3">
-      <Title>{x.cue ? "Reply in Japanese" : x.say ? "Write what you hear" : "Write this in Japanese"}</Title>
+      {x.cue?.before?.length ? null : <Title>{x.cue ? "Reply in Japanese" : x.say ? "Write what you hear" : "Write this in Japanese"}</Title>}
       {x.say ? (
         <div className="flex items-end justify-center gap-4">
           <SpeakButton text={x.say} size="lg" />

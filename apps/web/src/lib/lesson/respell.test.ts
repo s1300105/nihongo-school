@@ -15,7 +15,7 @@ describe("respell (the user, 2026-12-27: said right and marked wrong)", () => {
       expect([h, word(h, ...a)]).toEqual([h, true]);
   });
   it("takes a sentence with such a word, in any form of it", () => {
-    for (const [h, a] of [["醤油はどこですか", "しょうゆはどこですか。"], ["どの景観ですか", "どの警官ですか。"], ["その本は面白かったです", "その本はおもしろかったです。"], ["パンを飼いました", "パンを買いました。"]])
+    for (const [h, a] of [["醤油はどこですか", "しょうゆはどこですか。"], ["どの景観ですか", "どの警官ですか。"], ["その本は面白かったです", "その本はおもしろかったです。"], ["パンを飼いました", "パンを買いました。"], ["花火が一番好きでした", "花火がいちばん好きでした。"], ["花火が1番好きでした", "花火がいちばん好きでした。"]])
       expect([h, sentence(h, a), saidLine([h], [a], [])]).toEqual([h, true, true]);
   });
   it("does not take another word", () => {

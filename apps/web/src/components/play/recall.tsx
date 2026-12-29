@@ -54,6 +54,7 @@ export function RecallView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind:
     if (mark !== null) return;
     setProblem(null);
     hear({
+      word: true,
       accept: (said) => saidWord(said, item),
       onHeard: (_, right) => {
         setHeard(true);
@@ -61,7 +62,7 @@ export function RecallView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind:
         else if (tries + 1 >= TRIES) settle(false);
         else setTries(tries + 1);
       },
-      onUnheard: (why) => setProblem(UNHEARD[why]),
+      onUnheard: (why, muted) => setProblem(muted ?? UNHEARD[why]),
     });
   };
 

@@ -1207,6 +1207,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
     if (finished) return;
     setProblem(null);
     hear({
+      word: x.unit === "word",
       accept: (heard) => saidAloud(heard, item.answers, x.unit),
       onHeard: (heard, right) => {
         if (right) mark(true);
@@ -1216,7 +1217,7 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
         } else if (tries + 1 >= 2) miss();
         else setTries(tries + 1);
       },
-      onUnheard: (why) => setProblem(UNHEARD[why]),
+      onUnheard: (why, muted) => setProblem(muted ?? UNHEARD[why]),
     });
   };
 

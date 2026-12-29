@@ -18,7 +18,7 @@ import { tileSpeech, type Voice, voiceOfSpeaker, wordSpeechText } from "@/lib/sp
 import { recognizerClass } from "@/lib/listen";
 import { MIC_LABEL, UNHEARD, useMic } from "./mic";
 import { useGate, useRuby, useRubyMixed, useShow } from "./script";
-import { isSpeaking, onSpeakingChange, play, speak, speakAll, speechRefused } from "./sound";
+import { isSpeaking, onSpeakingChange, play, speak, speakAll, speakAside, speechRefused } from "./sound";
 
 /** The English of the sentence a question is about, under its Japanese: it says what to answer, so it is read as easily
  * as the question itself, set apart by a line. */
@@ -117,7 +117,7 @@ function Options({ options, ja, asksReading, picked, setPicked, checked, answer,
               onClick={() => {
                 setPicked(i);
                 play("tap");
-                if (ja) speak(optionSays({ asksReading }, o));
+                if (ja) speakAside(optionSays({ asksReading }, o));
               }}
               aria-pressed={i === picked}
               className={`${optionClass(state)} low:py-2 flat:h-full`}
@@ -708,7 +708,7 @@ export function BuildView({
   // A tile read differently by its sentence (空いて, 開きます, 一日) is said as the sentence reads it.
   const sayTile = (tile: number) => {
     const t = tileSpeech(x.tiles[tile], x.answer);
-    speak(t.text, false, "nanami", t.say);
+    speakAside(t.text, t.say);
   };
   const tap = (tile: number, from: "bank" | "answer") => {
     if (from === "bank") {

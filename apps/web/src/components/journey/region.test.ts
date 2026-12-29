@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { hasBeenIn, rememberTown } from "./region";
+import { hasBeenIn, rememberPlace, rememberTown } from "./region";
 
 describe("the towns a student has been in", () => {
   let kept: Map<string, string>;
@@ -29,5 +29,18 @@ describe("the towns a student has been in", () => {
     expect(hasBeenIn("a", "n5-market")).toBe(false);
     rememberTown("a", "n5-market");
     expect(hasBeenIn("a", "n5-market")).toBe(true);
+  });
+
+  it("goes on when the device has no room to keep it", () => {
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: () => null,
+        setItem: () => {
+          throw new DOMException("full", "QuotaExceededError");
+        },
+      },
+    });
+    expect(() => rememberTown("a", "n5-market")).not.toThrow();
+    expect(() => rememberPlace("n5-market", [], 1)).not.toThrow();
   });
 });

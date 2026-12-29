@@ -45,7 +45,13 @@ export function rememberedPlace(regionId: string, stops: Stop[]): number | null 
   const saved = Number(window.localStorage.getItem(placeKey(regionId, stops)) ?? NaN);
   return Number.isInteger(saved) && stops[saved] && stops[saved].state !== "locked" ? saved : null;
 }
-export const rememberPlace = (regionId: string, stops: Stop[], i: number) => window.localStorage.setItem(placeKey(regionId, stops), String(i));
+/** Keep a note on this device. A full or closed store loses the note, never the map (setItem throws there). */
+const keep = (key: string, value: string) => {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {}
+};
+export const rememberPlace = (regionId: string, stops: Stop[], i: number) => keep(placeKey(regionId, stops), String(i));
 
 /** The towns a student has been in on this device, by their maps. */
 const beenKey = (who: string) => `journey-been:${who}`;
@@ -62,7 +68,7 @@ const beenIn = (who: string): string[] => {
 export const hasBeenIn = (who: string, map: string, begun: readonly string[] = []) => begun.includes(map) || beenIn(who).includes(map);
 export const rememberTown = (who: string, map: string) => {
   const maps = beenIn(who);
-  if (!maps.includes(map)) window.localStorage.setItem(beenKey(who), JSON.stringify([...maps, map]));
+  if (!maps.includes(map)) keep(beenKey(who), JSON.stringify([...maps, map]));
 };
 
 const regions = new Map<string, Promise<unknown>>();

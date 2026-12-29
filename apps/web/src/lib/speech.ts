@@ -5,7 +5,7 @@
  */
 
 import { FRIENDS, N4_GUESTS } from "@/lib/friends";
-import { readingAt } from "@/lib/furigana";
+import { readingAt, wordAt } from "@/lib/furigana";
 import type { CharacterId } from "@/lib/mascot";
 
 /** The voices: who reads what. */
@@ -237,12 +237,17 @@ export const wordSpeechText = (label: string, reading?: string) =>
 
 /**
  * Sentence tiles written alike but read by their sentence (review, 2026-12-22 and 2026-12-25): 空いて is すいて for a
- * train and あいて for a seat, 十分 is じゅっぷん after a time and じゅうぶん for enough, 何 is なん and なに. Such a tile
- * is said by its own recording, named like a word card's (wordSpeechText), so the two readings never share one; how it
+ * train and あいて for a seat, 十分 is じゅっぷん after a time and じゅうぶん for enough, 何 is なん and なに, 一日です is
+ * ついたちです after a month. Such a tile is said by its own recording, named like a word card's (wordSpeechText), so the two readings never share one; how it
  * is read is what its furigana shows (lib/furigana.ts). Other tiles are said by their writing. (tile-speech.test.ts
  * finds a tile of the content that should be here.)
  */
-export const READ_BY_SENTENCE: ReadonlySet<string> = new Set(["空いて", "開きます", "開きました", "一日", "一月", "十分", "十分です", "何", "方", "降ります", "降りました"]);
+export const READ_BY_SENTENCE: ReadonlySet<string> = new Set(["空いて", "開きます", "開きました", "開く", "一日", "一日です", "一月", "十分", "十分です", "何", "方", "方です", "時", "降り", "降ります", "降りました"]);
+
+/** A tile of one kanji, alone or with です: with nothing beside it the voice may take the kanji's other reading (人です was
+ * read にんです, the 高 of 高すぎます こう; 2026-12-29), so its recording is made from the reading in its sentence. (Not a number: the 六 of
+ * 六つですね。六百円です。 is no reading of its own.) */
+const LONE_KANJI = /^(?![一二三四五六七八九十百千万億])[一-鿿](?:です|でした|だ|な|で)?$/;
 
 /** The recording name and reading of a sentence's tile (a tile not in the sentence, a spare, is read alone). */
 export function tileSpeech(tile: string, sentence: string): { text: string; say?: string } {
@@ -251,10 +256,11 @@ export function tileSpeech(tile: string, sentence: string): { text: string; say?
     const say = PARTICLE_SAY[label] ?? label;
     return { text: wordSpeechText(label, say), say };
   }
-  if (!READ_BY_SENTENCE.has(label)) return { text: tile };
-  const at = sentence.indexOf(label);
+  const bySentence = READ_BY_SENTENCE.has(label);
+  if (!bySentence && !LONE_KANJI.test(label)) return { text: tile };
+  const at = wordAt(sentence, label);
   const say = readingAt(at < 0 ? label : sentence, Math.max(0, at), Math.max(0, at) + label.length);
-  return { text: wordSpeechText(label, say), say };
+  return { text: bySentence ? wordSpeechText(label, say) : tile, say };
 }
 
 /** One recording per word (writing + reading), for word cards and the dictionary. */

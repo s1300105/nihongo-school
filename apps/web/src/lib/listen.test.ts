@@ -162,6 +162,87 @@ describe("listenOnce", () => {
     expect(r.abort).toHaveBeenCalled();
   });
 
+  const track = {} as MediaStreamTrack;
+  const onTrack = async (right = "ねこ") => {
+    const log: string[] = [];
+    listenOnce(Fake, { accept: (h) => h.includes(right), track: async () => track, onReady: () => log.push("ready"), onHeard: (h, ok) => log.push(`${ok ? "right" : "wrong"}: ${h.join("|")}`), onUnheard: (w) => log.push(w) });
+    await vi.advanceTimersByTimeAsync(0);
+    return log;
+  };
+
+  it("listens in both ways to a microphone already open, and takes the answer from either", async () => {
+    const log = await onTrack();
+    expect(made.map((r) => [r.continuous, r.start.mock.calls])).toEqual([[true, [[track]]], [false, [[track]]]]);
+    made[0].onaudiostart?.();
+    made[1].onaudiostart?.();
+    made[0].say([[""], true]);
+    made[1].say([["はこ", "ねこ"], true]);
+    expect(log).toEqual(["ready", "right: はこ|ねこ"]);
+    expect(made[0].abort).toHaveBeenCalled();
+  });
+
+  it("waits for the one that listens on when the other has ended at a pause", async () => {
+    const log = await onTrack("ねこがすき");
+    made[0].onaudiostart?.();
+    made[1].say([["ねこが"], true]);
+    made[1].onend?.();
+    made[0].say([["ねこが"], true]);
+    await vi.advanceTimersByTimeAsync(1000);
+    made[0].say([["ねこが"], true], [["すき"], true]);
+    expect(log).toEqual(["ready", "right: ねこがすき"]);
+  });
+
+  it("gives what both heard when neither is right", async () => {
+    const log = await onTrack();
+    made[0].onaudiostart?.();
+    made[1].say([["いぬ"], true]);
+    made[1].onend?.();
+    made[0].say([["いぬ", "いむ"], true]);
+    await vi.advanceTimersByTimeAsync(1600);
+    expect(log).toEqual(["ready", "wrong: いぬ|いむ"]);
+  });
+
+  it("lets one recognizer open its own microphone when the open one fails", async () => {
+    const log = await onTrack();
+    for (const r of [...made]) {
+      r.onerror?.({ error: "audio-capture" });
+      r.onend?.();
+    }
+    await vi.advanceTimersByTimeAsync(300);
+    expect(made).toHaveLength(3);
+    expect(made[2].start).toHaveBeenCalledWith();
+    made[2].say([["ねこ"], true]);
+    expect(log).toEqual(["ready", "right: ねこ"]);
+  });
+
+  it("says soon that it could not make out what was said, when the words come back empty", () => {
+    const { log, r } = listen();
+    r.onaudiostart?.();
+    r.say([[""], true]);
+    vi.advanceTimersByTime(1600);
+    expect(log).toEqual(["ready", "unclear"]);
+  });
+
+  it("stops at the first pause for a word alone", () => {
+    listenOnce(Fake, { accept: () => true, word: true, onReady: () => {}, onHeard: () => {}, onUnheard: () => {} });
+    expect(made[0].continuous).toBe(false);
+  });
+
+  it("tells when the student does not allow the microphone", async () => {
+    const why: string[] = [];
+    listenOnce(Fake, { accept: () => true, track: () => Promise.reject(new Error("no")), onReady: () => {}, onHeard: () => {}, onUnheard: (w) => why.push(w) });
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(why).toEqual(["blocked"]);
+    expect(made).toHaveLength(0);
+  });
+
+  it("does not start once cancelled while the microphone opens", async () => {
+    const cancel = listenOnce(Fake, { accept: () => true, track: async () => null, onReady: () => {}, onHeard: () => {}, onUnheard: () => {} });
+    cancel();
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(made).toHaveLength(0);
+  });
+
   it("does not listen on in Chrome on Android, which repeats itself", () => {
     expect(listen().r.continuous).toBe(true);
     vi.stubGlobal("navigator", { userAgent: "Mozilla/5.0 (Linux; Android 16) Chrome/140" });

@@ -2,14 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { listenOnce, recognizerClass, type Unheard } from "@/lib/listen";
+import { holdMic, micMuted, micTrack } from "@/lib/open-mic";
 import { stopSpeaking } from "./sound";
 
 /** What the student is told when nothing was heard. */
 export const UNHEARD: Record<Unheard, string> = {
   blocked: "Allow the microphone to answer by speaking.",
   silent: "I didn't hear anything. Try again.",
+  unclear: "I couldn't make that out. Try again.",
   failed: "Something went wrong. Try again.",
 };
+/** The microphone sent no sound at all. */
+const MUTED = "Your microphone is silent. Check that it is on, and which one your browser uses.";
 /** Under the microphone while it opens, then once it hears. */
 export const MIC_LABEL = { opening: "Wait a moment…", on: "Speak now" } as const;
 
@@ -23,13 +27,17 @@ export function useMic() {
     setMic("off");
   };
   useEffect(
-    () => () => {
-      cancel.current?.();
-      cancel.current = null;
+    () => {
+      const letGo = holdMic();
+      return () => {
+        cancel.current?.();
+        cancel.current = null;
+        letGo();
+      };
     },
     [],
   );
-  const listen = (on: { accept: (heard: string[]) => boolean; onHeard: (heard: string[], right: boolean) => void; onUnheard: (why: Unheard) => void }) => {
+  const listen = (on: { accept: (heard: string[]) => boolean; word?: boolean; onHeard: (heard: string[], right: boolean) => void; onUnheard: (why: Unheard, muted: string | null) => void }) => {
     const R = recognizerClass();
     if (!R) return;
     hush();
@@ -41,9 +49,15 @@ export function useMic() {
     };
     cancel.current = listenOnce(R, {
       accept: on.accept,
+      word: on.word,
+      track: micTrack,
       onReady: () => setMic("on"),
       onHeard: (heard, right) => (done(), on.onHeard(heard, right)),
-      onUnheard: (why) => (done(), on.onUnheard(why)),
+      onUnheard: (why) => {
+        done();
+        on.onUnheard(why, null);
+        if (why === "silent") void micMuted().then((muted) => muted && !cancel.current && on.onUnheard(why, MUTED));
+      },
     });
   };
   return { mic, listen, hush, busy: () => cancel.current !== null };

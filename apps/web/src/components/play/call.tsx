@@ -763,7 +763,7 @@ function YourTurn({ line, onAnswered }: { line: Turn; onAnswered: (ok: boolean) 
           speak(line.ja);
         } else setTries(tries + 1);
       },
-      onUnheard: (why) => setProblem(why === "blocked" ? "Allow the microphone to talk, or tap your answer instead." : UNHEARD[why]),
+      onUnheard: (why, muted) => setProblem(muted ?? (why === "blocked" ? "Allow the microphone to talk, or tap your answer instead." : UNHEARD[why])),
     });
   };
 

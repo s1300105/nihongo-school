@@ -1,7 +1,7 @@
 {
   "practice": 7,
   "words": {
-    "ここ": ["here", "ここはお茶の店です。", "This is a green tea shop."],
+    "ここ": ["here", "ここはお茶の店です。", "This is a tea shop."],
     "そこ": ["there (near you)", "先生のカップはそこです。", "The teacher's cup is there."],
     "あそこ": ["over there", "あそこはたぬきさんの店です。", "That place over there is Tanuki's shop."],
     "どこ": ["where", "バターはどこですか。", "Where is the butter?"],
@@ -18,7 +18,7 @@
   },
   "sentences": [
     ["ここのコーヒーはおいしいです。", "The coffee here is delicious."],
-    ["ここはお茶の店です。", "This is a green tea shop."],
+    ["ここはお茶の店です。", "This is a tea shop."],
     ["すみません、ここは何の店ですか。", "Excuse me, what kind of shop is this?"],
     ["しょうゆと塩はここです。", "The soy sauce and salt are here.", ["塩としょうゆはここです。"]],
     ["ここのお菓子が大好きです。", "I love the sweets here."],
@@ -47,7 +47,7 @@
     ["飲み物はあそこじゃないです。ここです。", "The drinks aren't over there. They're here."],
     ["バターはどこですか。", "Where is the butter?"],
     ["これはどこの牛肉ですか。", "Where is this beef from?"],
-    ["日本語の先生はどこですか。", "Where is the Japanese teacher?"],
+    ["日本語の先生はどこですか。", "Where is the Japanese language teacher?"],
     ["私のカップはどこですか。", "Where is my cup?"],
     ["コーヒーの店はどこですか。あそこですか。", "Where is the coffee shop? Over there?"],
     ["すみません、砂糖はどこですか。", "Excuse me, where is the sugar?"],

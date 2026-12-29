@@ -1,7 +1,7 @@
 {
   "ここ": [
     ["ここのコーヒーはおいしいです。", "The coffee here is delicious."],
-    ["ここはお茶の店です。", "This is a green tea shop."],
+    ["ここはお茶の店です。", "This is a tea shop."],
     ["すみません、ここは何の店ですか。", "Excuse me, what kind of shop is this?"],
     ["しょうゆと塩はここです。", "The soy sauce and salt are here."],
     ["ここのお菓子が大好きです。", "I love the sweets here."],
@@ -60,7 +60,7 @@
   "どこ": [
     ["バターはどこですか。", "Where is the butter?"],
     ["これはどこの牛肉ですか。", "Where is this beef from?"],
-    ["日本語の先生はどこですか。", "Where is the Japanese teacher?"],
+    ["日本語の先生はどこですか。", "Where is the Japanese language teacher?"],
     ["私のカップはどこですか。", "Where is my cup?"],
     ["コーヒーの店はどこですか。あそこですか。", "Where is the coffee shop? Over there?"],
     ["すみません、砂糖はどこですか。", "Excuse me, where is the sugar?"],

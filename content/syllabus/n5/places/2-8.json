@@ -62,7 +62,7 @@
     ["ナイフは一本二百円です。", "Knives are 200 yen each."],
     ["箱は大きいですよ。", "The box is big.", ["箱は大きいです。"]],
     ["この箱は小さいですね。", "This box is small, isn't it?"],
-    ["このお茶はおいしいですね。", "This green tea is delicious, isn't it?"],
+    ["このお茶はおいしいですね。", "This tea is delicious, isn't it?"],
     ["りんごは安いですよ。", "The apples are cheap.", ["りんごは安いです。"]],
     ["この店は大きいですね。", "This shop is big, isn't it?"],
     ["コップを六つください。", "Six glasses, please.", ["コップを六つおねがいします。", "コップを六個ください。", "コップを六個おねがいします。"]],

@@ -76,6 +76,9 @@ export function mend(tokens: Token[]): Token[] {
       const surface = `二十${tokens[i + 2].surface}`;
       out.push({ surface, base: surface, reading: twenty[0], pos: "名詞", pos1: twenty[1], cform: "*" });
       i += 2;
+    } else if (t.surface === "一杯" && t.pos === "副詞") {
+      // (お茶を一杯ください: one cup, a number and its counter as in 二杯. "Full" is written いっぱい in the sentences.)
+      out.push({ surface: "一", base: "一", reading: "イチ", pos: "名詞", pos1: "数", cform: "*" }, { surface: "杯", base: "杯", reading: "ハイ", pos: "名詞", pos1: "接尾", cform: "*" });
     } else if (t.surface === "毎日") out.push({ ...t, pos1: "副詞可能" }); // (not the newspaper's name)
     // (客のじゃまをする, じゃまになる: the noun; じゃまな, じゃまです: the な-adjective)
     else if (t.surface === "じゃま" && ["を", "に", "の"].includes(tokens[i + 1]?.surface)) out.push({ ...t, pos1: "サ変接続" });

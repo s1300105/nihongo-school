@@ -7,6 +7,7 @@ import { Furigana } from "@/components/furigana";
 import { btn } from "@/components/game/ui";
 import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed, usePictureAlt } from "@/components/word-card";
+import { dropSlot } from "@/lib/lesson/drop-slot";
 import type { Exercise } from "@/lib/lesson/build";
 import { saidAloud, saidStart } from "@/lib/lesson/aloud";
 import { optionColumns } from "@/lib/lesson/columns";
@@ -14,10 +15,10 @@ import { toKana, typedIsRight } from "@/lib/lesson/kana";
 import { romajiOf } from "@/lib/lesson/script";
 import { optionSays, pairSays } from "@/lib/lesson/ahead";
 import { tileSpeech, type Voice, voiceOfSpeaker, wordSpeechText } from "@/lib/speech";
-import { nativePlugin } from "@/lib/native";
-import { NativeRecognizer } from "@/lib/native-speech";
+import { recognizerClass } from "@/lib/listen";
+import { MIC_LABEL, UNHEARD, useMic } from "./mic";
 import { useGate, useRuby, useRubyMixed, useShow } from "./script";
-import { isSpeaking, onSpeakingChange, play, speak, speakAll, speechRefused, stopSpeaking } from "./sound";
+import { isSpeaking, onSpeakingChange, play, speak, speakAll, speechRefused } from "./sound";
 
 /** The English of the sentence a question is about, under its Japanese: it says what to answer, so it is read as easily
  * as the question itself, set apart by a line. */
@@ -656,7 +657,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
 }
 
 /** Where a dragged tile is: which tile, where it came from, where the pointer is, and where it would drop. */
-type Drag = { tile: number; from: "bank" | "answer"; dx: number; dy: number; x: number; y: number; w: number; moved: boolean; at: number | null };
+type Drag = { tile: number; from: "bank" | "answer"; dx: number; dy: number; x: number; y: number; w: number; h: number; moved: boolean; at: number | null };
 
 const TILE =
   `jp touch-none select-none rounded-[5px_12px_12px_5px] px-3.5 py-1.5 text-lg transition ${WOOD.idle}`;
@@ -717,19 +718,21 @@ export function BuildView({
     play("tap");
   };
 
-  // Where in the line a tile let go at (px, py) goes: before the first other tile it comes before, in reading
-  // order; null when it is let go away from the line.
-  const dropAt = (px: number, py: number, tile: number): number | null => {
-    const box = answerBox.current?.getBoundingClientRect();
-    if (!box || px < box.left - 24 || px > box.right + 24 || py < box.top - 40 || py > box.bottom + 40) return null;
-    const others = chosen.filter((n) => n !== tile);
-    for (let k = 0; k < others.length; k++) {
-      const r = placed.current.get(others[k])?.getBoundingClientRect();
-      if (!r) continue;
-      if (py < r.top) return k;
-      if (py <= r.bottom && px < r.left + r.width / 2) return k;
-    }
-    return others.length;
+  // Where in the line the dragged tile goes with the pointer at (px, py): the place nearest to the tile as it is
+  // drawn; null when it is away from the line.
+  const dropAt = (d: Drag, px: number, py: number): number | null => {
+    const el = answerBox.current;
+    const box = el?.getBoundingClientRect();
+    if (!el || !box || px < box.left - 24 || px > box.right + 24 || py < box.top - 40 || py > box.bottom + 40) return null;
+    const css = getComputedStyle(el);
+    const [padX, padY] = [parseFloat(css.paddingLeft), parseFloat(css.paddingTop)];
+    const others = chosen.filter((n) => n !== d.tile).map((n) => {
+      const tile = placed.current.get(n);
+      return { w: tile?.offsetWidth ?? 0, h: tile?.offsetHeight ?? 0 };
+    });
+    const x = px - d.dx - box.left - el.clientLeft - padX;
+    const y = py - d.dy - box.top - el.clientTop - padY;
+    return dropSlot({ w: d.w, h: d.h }, others, el.clientWidth - 2 * padX, parseFloat(css.columnGap) || 0, x, y);
   };
 
   const handlers = (tile: number, from: "bank" | "answer") => ({
@@ -738,7 +741,7 @@ export function BuildView({
       const r = e.currentTarget.getBoundingClientRect();
       e.currentTarget.setPointerCapture(e.pointerId);
       lifting.current = false;
-      setDrag({ tile, from, dx: e.clientX - r.left, dy: e.clientY - r.top, x: e.clientX, y: e.clientY, w: r.width, moved: false, at: null });
+      setDrag({ tile, from, dx: e.clientX - r.left, dy: e.clientY - r.top, x: e.clientX, y: e.clientY, w: e.currentTarget.offsetWidth, h: e.currentTarget.offsetHeight, moved: false, at: null });
     },
     onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
       if (!drag || drag.tile !== tile) return;
@@ -749,14 +752,14 @@ export function BuildView({
         lifting.current = true;
         sayTile(tile);
       }
-      setDrag({ ...drag, x: e.clientX, y: e.clientY, moved: true, at: dropAt(e.clientX, e.clientY, tile) });
+      setDrag({ ...drag, x: e.clientX, y: e.clientY, moved: true, at: dropAt(drag, e.clientX, e.clientY) });
     },
     onPointerUp: (e: React.PointerEvent<HTMLButtonElement>) => {
       if (!drag || drag.tile !== tile) return;
       const d = drag;
       setDrag(null);
       if (!d.moved) return tap(tile, from);
-      const at = dropAt(e.clientX, e.clientY, tile);
+      const at = dropAt(d, e.clientX, e.clientY);
       if (at === null) {
         if (from === "answer") {
           take(tile);
@@ -776,14 +779,11 @@ export function BuildView({
   });
 
   const lifted = drag?.moved ? drag.tile : null;
-  // The line as shown: a lifted tile keeps its place in the DOM (it holds the pointer) but is hidden, and a gap
-  // shows where it would drop.
-  const line: (number | "gap")[] = [...chosen];
-  if (drag?.moved && drag.at !== null) {
-    const others = chosen.filter((n) => n !== lifted);
-    const before = others[drag.at];
-    line.splice(before === undefined ? line.length : line.indexOf(before), 0, "gap");
-  }
+  // While a tile is dragged, the tiles keep their places in the DOM: a button that is moved there loses the pointer
+  // it holds, and the drag stops halfway. The gap that shows where the tile would drop is always the last child, and
+  // CSS order puts it in its place.
+  const gapAt = drag?.moved ? drag.at : null;
+  const others = chosen.filter((n) => n !== lifted);
 
   return (
     <div className="space-y-6 flat:space-y-3">
@@ -807,24 +807,24 @@ export function BuildView({
         }`}
       >
         {chosen.length === 0 && !drag?.moved ? <span className="px-1 text-sm font-semibold text-stone-400">Tap or drag the words here</span> : null}
-        {line.map((i) =>
-          i === "gap" ? (
-            <span key="gap" aria-hidden className="h-[2.6rem] rounded-xl border-2 border-dashed border-sky-300 bg-sky-100/60" style={{ width: drag?.w }} />
-          ) : (
-            <button
-              key={i}
-              ref={(el) => {
-                if (el) placed.current.set(i, el);
-                else placed.current.delete(i);
-              }}
-              type="button"
-              disabled={checked}
-              {...handlers(i, "answer")}
-              className={i === lifted ? `${TILE} pointer-events-none absolute opacity-0` : `${TILE} animate-pop cursor-grab active:cursor-grabbing`}
-            >
-              {tileText(x.tiles[i])}
-            </button>
-          ),
+        {chosen.map((i) => (
+          <button
+            key={i}
+            ref={(el) => {
+              if (el) placed.current.set(i, el);
+              else placed.current.delete(i);
+            }}
+            type="button"
+            disabled={checked}
+            {...handlers(i, "answer")}
+            style={gapAt === null || i === lifted ? undefined : { order: others.indexOf(i) < gapAt ? 0 : 2 }}
+            className={i === lifted ? `${TILE} pointer-events-none absolute opacity-0` : `${TILE} animate-pop cursor-grab active:cursor-grabbing`}
+          >
+            {tileText(x.tiles[i])}
+          </button>
+        ))}
+        {gapAt === null ? null : (
+          <span aria-hidden className="rounded-xl border-2 border-dashed border-sky-300 bg-sky-100/60" style={{ width: drag?.w, height: drag?.h, order: 1 }} />
         )}
       </div>
       <div className="flex flex-wrap justify-center gap-2.5">
@@ -1089,24 +1089,6 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
   );
 }
 
-export type Recognizer = {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  start(): void;
-  abort(): void;
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: ((e: { error: string }) => void) | null;
-  onend: (() => void) | null;
-};
-export const recognizerClass = () =>
-  typeof window === "undefined"
-    ? undefined
-    : nativePlugin("SpeechRecognition")
-      ? NativeRecognizer
-      : ((window as unknown as { SpeechRecognition?: new () => Recognizer; webkitSpeechRecognition?: new () => Recognizer }).SpeechRecognition ??
-      (window as unknown as { webkitSpeechRecognition?: new () => Recognizer }).webkitSpeechRecognition);
-
 /** What a student is told when only the start of the answer was heard. The first time costs no try. */
 export const CUT_SHORT = "I only heard the start. Say it all in one go.";
 
@@ -1117,33 +1099,24 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
   const [at, setAt] = useState(0);
   const [marks, setMarks] = useState<(boolean | null)[]>(() => x.items.map(() => null));
   const [tries, setTries] = useState(0);
-  const [listening, setListening] = useState(false);
+  const { mic, listen: hear, hush, busy } = useMic();
+  const listening = mic !== "off";
   const [problem, setProblem] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
   const [missed, setMissed] = useState(false); // (heard twice and not right: waiting for the student)
   const goOn = useRef<HTMLButtonElement>(null);
-  const rec = useRef<Recognizer | null>(null);
   const cutOnce = useRef(false);
   const can = typeof window !== "undefined" && !!recognizerClass();
   const item = x.items[Math.min(at, x.items.length - 1)];
 
-  const hush = () => {
-    const r = rec.current;
-    rec.current = null; // (what it still sends is not of this answer)
-    r?.abort();
-    setListening(false);
-  };
   // The microphone must not hear the app read the answer: it would pass before the student has said it.
   useEffect(() => {
     const off = onSpeakingChange(() => isSpeaking() && hush());
-    return () => {
-      off();
-      hush();
-    };
+    return off;
   }, []);
   useEffect(() => {
     if (finished) return;
-    const t = setTimeout(() => !rec.current && speak(item.text), 250);
+    const t = setTimeout(() => !busy() && speak(item.text), 250);
     return () => clearTimeout(t);
   }, [item.text, finished]);
 
@@ -1181,37 +1154,20 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
   };
 
   const listen = () => {
-    const R = recognizerClass();
-    if (!R || finished) return;
-    hush();
-    stopSpeaking();
-    const r = new R();
-    r.lang = "ja-JP";
-    r.interimResults = false;
-    r.maxAlternatives = 5;
-    r.onresult = (e) => {
-      if (rec.current !== r) return;
-      const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
-      setProblem(null);
-      if (saidAloud(alts, item.answers, x.unit)) mark(true);
-      else if (x.unit === "sentence" && !cutOnce.current && saidStart(alts, item.answers)) {
-        cutOnce.current = true;
-        setProblem(CUT_SHORT);
-      } else if (tries + 1 >= 2) miss();
-      else setTries(tries + 1);
-    };
-    r.onerror = (e) => {
-      if (rec.current !== r) return;
-      setProblem(e.error === "not-allowed" ? "Allow the microphone to answer by speaking." : e.error === "no-speech" ? "I didn't hear anything. Try again." : "Something went wrong. Try again.");
-    };
-    r.onend = () => {
-      if (rec.current !== r) return;
-      rec.current = null;
-      setListening(false);
-    };
-    rec.current = r;
-    setListening(true);
-    r.start();
+    if (finished) return;
+    setProblem(null);
+    hear({
+      accept: (heard) => saidAloud(heard, item.answers, x.unit),
+      onHeard: (heard, right) => {
+        if (right) mark(true);
+        else if (x.unit === "sentence" && !cutOnce.current && saidStart(heard, item.answers)) {
+          cutOnce.current = true;
+          setProblem(CUT_SHORT);
+        } else if (tries + 1 >= 2) miss();
+        else setTries(tries + 1);
+      },
+      onUnheard: (why) => setProblem(UNHEARD[why]),
+    });
   };
 
   const state = marks[at];
@@ -1250,13 +1206,13 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
             onClick={listen}
             aria-label="Speak"
             className={`flex size-24 items-center justify-center rounded-full text-white transition disabled:opacity-60 ${
-              listening ? "animate-pulse bg-[#2f4a6b] shadow-[0_0_0_10px_rgba(47,74,107,0.2)]" : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
+              mic === "on" ? "animate-pulse bg-[#2f4a6b] shadow-[0_0_0_10px_rgba(47,74,107,0.2)]" : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
             }`}
           >
             <Mic className="size-10" aria-hidden />
           </button>
           <p className="text-sm font-bold text-stone-500">
-            {state === true ? "Nice!" : state === false ? (missed ? "Not quite" : "Let's go on") : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap and speak"}
+            {state === true ? "Nice!" : state === false ? (missed ? "Not quite" : "Let's go on") : mic !== "off" ? MIC_LABEL[mic] : tries ? "Almost — try once more" : "Tap and speak"}
           </p>
           {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
           {missed ? (

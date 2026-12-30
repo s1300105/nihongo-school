@@ -259,3 +259,10 @@ def dress_dream_town():
     for j in range(6):
         susuki(-41.48 + j * 0.43, -2.56 - j * 0.29, 1.07 + 0.19 * math.cos(j))
     random.setstate(state)
+
+    # Repeat the stone arrow and pale plumes between the rest stops.
+    state = random.getstate()
+    milestone(-9.64, 0.1, 0.93)
+    for x, z in [(-5.28, 1.9), (-4.8, 2.28), (5.91, -0.45), (6.52, -0.27), (6.1, 0.36)]:
+        susuki(x, z, 1.12)
+    random.setstate(state)

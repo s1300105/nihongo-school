@@ -193,3 +193,10 @@ def dress_post_town():
                 (px, pz, height(px, pz) + 0.012),
                 -hd,
             )
+
+    # Different curtains identify the two neighbouring inns at night.
+    state = random.getstate()
+    curtain(-26.6, -2.03, 2.18, "indigo")
+    curtain(-21.26, -1.71, 2.18, "plum")
+    curtain(30, -3.39, 2.35, "indigo")
+    random.setstate(state)

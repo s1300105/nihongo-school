@@ -10,7 +10,8 @@ const trees = new Set([
 ]);
 const walls = new Set(["plaster", "timber"]);
 const roofs = new Set(["tile", "thatch", "thatch_dark"]);
-export function contactShadows() {
+export function contactShadows(compact = false) {
+  const levels = compact ? 4 : 32;
   const grid = new Map();
   function add(x, y, z, r, type) {
     for (let i = Math.floor(x - r); i <= x + r; i++)
@@ -110,7 +111,7 @@ export function contactShadows() {
             vertical * radial ** 2 * (wall ? 0.26 : 0.34),
           );
         }
-        const gain = 1 - Math.round(amount * 32) / 32;
+        const gain = 1 - Math.round(amount * levels) / levels;
         for (let k = i * 4; k < i * 4 + 3; k++)
           rgb[k] = Math.round(rgb[k] * gain);
       });

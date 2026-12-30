@@ -28,7 +28,8 @@ GROUND_COLOR_LIMIT="$color_limit" node tools/world/ground/reduce.js "$raw/region
 WORLD_REGION="$region" node tools/world/ground/batches.js "$out"/kit.glb "$out"/tile-*.glb
 node tools/world/ground/batches.js --trim "$out"/tile-*.glb
 case "$region" in
-  n5-shrine|n5-onsen) node tools/world/ground/batches.js --shade "$out"/tile-*.glb ;;
+  n4-cape|n4-island|n4-mansion|n4-matsuri) node tools/world/ground/batches.js --shade-compact "$out"/tile-*.glb ;;
+  n5-shrine|n5-onsen|n5-pond|n5-market|n5-tea|n5-ferry|n5-pass|n4-harbor|n4-beach|n4-post|n4-dream) node tools/world/ground/batches.js --shade "$out"/tile-*.glb ;;
 esac
 python3 - "$out" "$raw/region.json" <<'PY'
 import hashlib, json, os, sys

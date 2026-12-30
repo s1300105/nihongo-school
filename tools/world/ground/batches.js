@@ -467,7 +467,9 @@ function palette(doc) {
     for (const p of m.primitives) p.material = ids[p.material];
 }
 const trim = process.argv[2] === "--trim";
-const shade = process.argv[2] === "--shade" ? contactShadows() : null;
+const compact = process.argv[2] === "--shade-compact";
+const shade =
+  compact || process.argv[2] === "--shade" ? contactShadows(compact) : null;
 const files = process.argv.slice(trim || shade ? 3 : 2);
 if (shade) for (const file of files) edit(file, false, shade, true);
 for (const file of files) edit(file, trim, shade, false);

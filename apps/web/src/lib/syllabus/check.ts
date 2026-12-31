@@ -79,6 +79,9 @@ function nounFollows(tokens: Token[], at: number): boolean {
   return j - at >= 2 && tokens[j]?.pos === "助詞" && ["を", "が", "は", "も"].includes(tokens[j].surface);
 }
 
+/** Verbs whose に is a point of its own (G81: に（会う・乗る・入る）). */
+const NI_VERBS = new Set(["乗る", "会う", "入る"]);
+
 export function detectGrammar(tokens: Token[]): GrammarHit[] {
   const hits: GrammarHit[] = [];
   const hit = (at: number, n: number, ...codes: string[]) =>
@@ -156,7 +159,8 @@ export function detectGrammar(tokens: Token[]): GrammarHit[] {
       else if (s === "に" && a.pos1 === "格助詞") {
         if (prev?.pos === "動詞" && (base(b) === "行く" || base(b) === "来る")) hit(i, 2, "G46");
         else if (base(b) === "なる") hit(i, 2, "G70");
-        else hit(i, 1, "G21", "G22", "G81", "G30");
+        // (に with 乗る, 会う, 入る … is its own point, G81, once it is taught: before that, any other に the student knows)
+        else hit(i, 1, ...(NI_VERBS.has(base(tokens.slice(i + 1, i + 3).find((t) => t.pos === "動詞"))) ? ["G81", "G21", "G22", "G30"] : ["G21", "G22", "G81", "G30"]));
       } else if (s === "で" && a.pos1 === "格助詞") hit(i, 1, "G23", "G24");
       else if (s === "から") hit(i, 1, a.pos1 === "接続助詞" ? "G40" : "G15");
       else if (s === "まで") hit(i, 1, "G15");

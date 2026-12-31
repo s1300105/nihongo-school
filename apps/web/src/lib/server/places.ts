@@ -109,7 +109,7 @@ export function lessonFor(course: Course, seq: number, lesson: number, state: Le
   // The first time, everyone gets the same lesson but for its review, which alone takes the sample's dice.
   const firstTime = plays === 0;
   const seed = plays + 1 + (firstTime ? 0 : sample);
-  const set = inSetShape(course.rank, here.townNumber, practice);
+  const set = inSetShape(course.rank, here.townNumber, hereContent.practice);
   // (what it explains names no word of its own that comes in a later lesson)
   const labels = content.filter((p) => p.seq < seq).flatMap((p) => (p.content.words ?? []).map((w) => w.label));
   const hereExplained = set ? explainedAt(hereContent, lesson, labels) : hereContent;

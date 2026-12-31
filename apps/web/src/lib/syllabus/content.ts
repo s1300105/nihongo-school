@@ -46,6 +46,7 @@
 import { placeCode } from "@/lib/lesson/code";
 import { canRead, knownFrom, romajiOf } from "@/lib/lesson/script";
 import { MAX_PRACTICE, practiceOf } from "@/lib/lesson/order";
+import { practiceFor, shapeOf } from "@/lib/lesson/rules";
 import { LEXICAL_GRAMMAR, type Problem } from "./check";
 
 export const MIN_SENTENCES = 30;
@@ -797,6 +798,9 @@ export async function buildPlace(
       }
     }
   }
+  // (every town but the first is taught by the rules of lib/lesson/rules.ts: what is stored says how many lessons it takes)
+  const shape = shapeOf(place.rank, place.town);
+  if (shape && !teachesKana) built.practice ??= practiceFor(shape, built.words.length);
   // Warnings (not errors yet): words practised in too few sentences besides their card's example, and lessons
   // that bring many new words at once.
   for (const w of built.words) {

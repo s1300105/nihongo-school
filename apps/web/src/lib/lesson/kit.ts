@@ -453,8 +453,10 @@ export function makeKit(ctx: KitContext) {
   };
 
   /** What the word means, asked without a sentence. */
-  const meaningAlone = (w: BuiltWord): Exercise => {
+  const meaningAlone = (w: BuiltWord, fill = false): Exercise => {
     const others = knownNow().filter((k) => k.code !== w.code && (contrasts(w.label, k.label) || !sameMeaning(k, w)));
+    // (`fill`: at a rank's first words there are too few others, and the English of those to come does as well)
+    if (fill && others.length < 3) others.push(...[...ctx.wordByCode.values()].filter((k) => k.code !== w.code && !others.some((x) => x.code === k.code) && !sameMeaning(k, w)).slice(0, 3 - others.length));
     const near = new Map(others.map((k) => [k.meaning, wordNear(w, k)] as const));
     const o = options(w.meaning, others.map((k) => k.meaning), 3, (m) => near.get(m) ?? 0);
     return { kind: "choice", label: "What does this mean?", prompt: w.label, promptJa: true, say: wordSpeechText(w.label), options: o.options, optionsJa: false, answer: o.answer, ...readingsOf([w]) };

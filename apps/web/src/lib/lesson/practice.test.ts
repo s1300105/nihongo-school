@@ -246,7 +246,8 @@ describe("the content's practice", () => {
     const { errors } = await rebuild((f) => ({ ...f, practice: 7, sentences: f.sentences!.slice(0, 12) }));
     expect(errors.some((e) => e.includes("practice 7 に"))).toBe(true);
     expect((await rebuild((f) => ({ ...f, practice: 9 }))).errors.some((e) => e.includes("1〜7"))).toBe(true);
+    // (without it, what its town's shape takes: lib/lesson/rules.ts)
     const plain = (await rebuild((f) => ({ ...f, practice: undefined }))) as { built: BuiltPlace };
-    expect(plain.built.practice).toBeUndefined();
+    expect(plain.built.practice).toBe(7);
   }, 30000);
 });

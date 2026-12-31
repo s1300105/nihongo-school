@@ -1,9 +1,11 @@
 /**
  * Builds one lesson of a syllabus place (docs/教材の構成.md), in the same exercise types as set lessons.
  * Every lesson has the same shape: new words (each shown, then asked) → grammar tip → match → sentences → review of
- * what came before; the last one: this place's words → sentences → earlier places' words → the place's dialogue. So a
- * lesson opens with what it is about (the user, 2026-12-25). Sentences come from this place and recent places and are picked
- * by how much the student still needs to meet their words: this place's words weigh most, the last few places'
+ * what came before; the last one: this place's words and sentences → earlier places' words → the place's dialogue. The
+ * kinds of question take turns, and something to make (a sentence, a word written) comes among the new words already,
+ * not after all of them (the user, 2026-12-31). A lesson opens with what it is about (the user, 2026-12-25). Sentences
+ * come from this place and recent places and are picked by how much the student still needs to meet their words: this
+ * place's words weigh most, the last few places'
  * next, older ones least. The first time through, only the review is made for the student (what they have met and what
  * waits): all the rest is the same for everyone, so that checking a lesson once checks it for every student (the user,
  * 2026-12-24). Played again, the whole lesson follows the student. Pure and seeded.
@@ -163,6 +165,13 @@ const STANDARD = 0.75;
 /** Meetings with a grammar point in the lessons of its own place, to aim for. */
 const POINT_MET = 6;
 
+/** The fewest pieces of a new word's sentence for it to be put in order right away. */
+const BUILD_FROM = 3;
+/** The screens the new words may go on with nothing for the student to make, before something is asked. */
+const MADE_WITHIN = 6;
+/** The questions whose answer the student makes. */
+const MAKES = new Set<Exercise["kind"]>(["build", "type", "say", "recall"]);
+
 /** Questions a place's new word is tested by in its three lessons, to aim for. */
 const ASKED_AT_LEAST = 4;
 
@@ -226,8 +235,35 @@ function settle(before: Asked | undefined, block: readonly Asked[], after: Asked
   return out;
 }
 
+/** How a question looks to the student: its kind, heard or read, and for a choice what it asks. */
+const formOf = (x: Exercise) => (x.kind === "choice" ? x.label : x.kind === "build" ? `build ${!!x.say}` : x.kind === "type" ? `type ${!!x.listen}` : x.kind);
+
+/** Two rows of questions as one, neither done before the other: `line` stays in its order, those of `others` come evenly
+ * among it, each where it neither looks like the question before it nor gives its answer away (the user, 2026-12-31).
+ * The end of `line` that says its sentences aloud, or their words, stays the end. */
+function mingle(line: readonly Asked[], others: readonly Asked[], before?: Asked): Asked[] {
+  const end = line.findIndex((q) => q.x.kind === "say");
+  const rest = end < 0 ? [] : line.slice(end);
+  const a = end < 0 ? [...line] : line.slice(0, end);
+  const b = [...others];
+  const total = [a.length, b.length];
+  const out: Asked[] = [];
+  while (a.length || b.length) {
+    const last = out.at(-1) ?? before;
+    const cost = (q: Asked) => (tooClose(last, q) ? 10 : 0) + (last && formOf(last.x) === formOf(q.x) ? 5 : 0);
+    // (how far each row is, to keep them side by side; the review opens, as it did)
+    const far = (left: readonly Asked[], of: number) => (of ? (of - left.length) / of : 1);
+    const lag = far(a, total[0]) - far(b, total[1]);
+    let best: { from: Asked[]; i: number; at: number } | null = null;
+    for (const c of [...b.map((q, i) => ({ from: b, i, at: cost(q) + 0.1 * i - 3 * lag })), ...a.slice(0, 1).map((q) => ({ from: a, i: 0, at: cost(q) + 3 * lag + 0.05 }))]) if (!best || c.at < best.at) best = c;
+    out.push(...best!.from.splice(best!.i, 1));
+  }
+  return [...out, ...rest];
+}
+
 /** The order a lesson is played in: what is new first, then the review (the last lesson, with nothing new: this place's
- * words first, and earlier places' before the scene). `mine` has the student's own parts, `all` those everyone gets. */
+ * words and sentences by turns, and earlier places' words before the scene). `mine` has the student's own parts, `all`
+ * those everyone gets. */
 function inOrder(lesson: 1 | 2 | 3, mine: Pieces, all: Pieces): Omit<BuiltLesson, "items"> {
   const of = (p: Pieces, shared: boolean) => (from: number, to?: number): Asked[] => p.exercises.slice(from, to).map((x, i) => ({ x, tested: p.tested[from + i], shared }));
   const [m, a] = [mine.marks, all.marks];
@@ -235,20 +271,18 @@ function inOrder(lesson: 1 | 2 | 3, mine: Pieces, all: Pieces): Omit<BuiltLesson
   const everyones = of(all, mine !== all);
   const review = own(m.caught, m.review);
   // (each with whether it is review, which may move)
+  const caught = own(m.kana, m.caught);
   const blocks: [Asked[], boolean][] =
     lesson === 3
       ? [
-          [own(0, m.oldKana), true],
-          [everyones(a.oldKana, a.kana), false],
-          [own(m.kana, m.caught), false],
-          [review.filter((q) => m.own.has(q.x)), true],
-          [everyones(a.review, a.scene), false],
+          [caught, false],
+          [mingle(mingle(everyones(a.review, a.scene), everyones(a.oldKana, a.kana)), [...own(0, m.oldKana), ...review.filter((q) => m.own.has(q.x))], caught.at(-1)), false],
           [review.filter((q) => !m.own.has(q.x)), true],
           [everyones(a.scene), false],
         ]
       : [
           [everyones(a.oldKana, a.kana), false],
-          [own(m.kana, m.caught), false],
+          [caught, false],
           [everyones(a.review), false],
           [own(0, m.oldKana), true],
           [review, true],
@@ -378,8 +412,8 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   });
   const { options, meaningOf, wordFor, hear, pictureOf, wordOfPicture, readingOf, typeOf, listenTypeOf, fillOf, trueFalseOf, spotOf, sentenceForPicture, build: order } = kit;
 
-  /** Harder the more often the word has been met: recognise it, then pick it from its meaning or sound, then
-   * write it. Words to know only are never asked to be written. */
+  /** Harder the more often the word has been met: recognise it, then pick it from its meaning or sound (and one in
+   * four written), then write it. Words to know only are never asked to be written. */
   const askWord = (w: BuiltWord, turn: number): Exercise => {
     const m = seen.get(w.code) ?? 0;
     if (m < 4) return (turn % 2 === 0 ? pictureOf(w) : null) ?? meaningOf(w);
@@ -388,7 +422,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
         () => wordOfPicture(w) ?? wordFor(w),
         () => hear(w),
         () => trueFalseOf(w) ?? readingOf(w) ?? meaningOf(w),
-        () => readingOf(w) ?? trueFalseOf(w) ?? hear(w),
+        () => (w.tier === "know" ? null : typeOf(w)) ?? readingOf(w) ?? trueFalseOf(w) ?? hear(w),
       ][turn % 4];
       return pick();
     }
@@ -450,6 +484,8 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const last = out.at(-1);
     return (last?.kind === "fill" && last.en === s.en) || (last?.kind === "listen" && last.say === s.ja);
   };
+  /** Whether the last question, or a card, had this sentence on the screen: it would be put in order from memory. */
+  const justSaid = (ja: string): boolean => !!out.length && sentencesIn(out.at(-1)!).includes(plain(ja));
   /** The same, and the item it is about counts as met once more, if it is really shown. */
   const show = (x: Exercise, code: string, codes: string[] = [code]): boolean => {
     if (!add(x, codes)) return false;
@@ -463,6 +499,9 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   // 0. Kana (Kappa's Pond): review earlier kana, then each new kana shown and heard, matched with its romaji, and
   // words read with the kana known so far.
   const read = new Set<string>();
+  // The words to read in kana: not in one row, but one or two after each new word (or among the last lesson's sentences).
+  const toReadNext: (() => void)[] = [];
+  const readSome = (n: number) => toReadNext.splice(0, n).forEach((ask) => ask());
   let oldKana = 0;
   if (gated) {
     const all = [...earlier.flatMap((p) => p.content.kana ?? []), ...(here.kana ?? [])];
@@ -532,16 +571,22 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const groupSize = Math.ceil(freshKana.length / Math.max(1, Math.ceil(freshKana.length / KANA_GROUP)));
     for (let from = 0; part !== "review" && from < freshKana.length; from += groupSize) {
       const group = freshKana.slice(from, from + groupSize);
-      for (const k of group) {
-        if (firstTime) show({ kind: "kana", char: k.label, romaji: k.romaji, rule: k.rule, ...(k.note ? { note: k.note } : {}), examples: k.examples ?? [] }, k.code, []);
-        if (!k.rule) show(hearKana(k), k.code);
-      }
+      // (which sound a letter is: asked while the next ones come, never right after its own card)
       const own = group.filter((k) => !k.rule);
-      for (const k of shuffle(own, rand)) {
+      const waiting: typeof own = [];
+      const askSound = (k: (typeof own)[number]) => {
         const o = options(k.romaji, letters.filter((x) => x.script === k.script).map((x) => x.romaji), 3, kanaNearBy(k, letters));
         if (o.options.length >= 3)
           show({ kind: "choice", label: "Which sound is this?", prompt: k.label, promptJa: true, sayAfter: k.label, options: o.options, optionsJa: false, answer: o.answer, correct: `${k.label} = ${k.romaji}` }, k.code);
+      };
+      for (const k of group) {
+        if (firstTime) show({ kind: "kana", char: k.label, romaji: k.romaji, rule: k.rule, ...(k.note ? { note: k.note } : {}), examples: k.examples ?? [] }, k.code, []);
+        if (k.rule) continue;
+        show(hearKana(k), k.code);
+        if (waiting.length) askSound(waiting.splice(Math.floor(rand() * waiting.length), 1)[0]);
+        waiting.push(k);
       }
+      for (const k of waiting) askSound(k);
       matchKana(own);
     }
     if (part !== "review" && newLetters.length < 2) matchKana(shuffle(letters, rand));
@@ -552,7 +597,7 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
       if (o.options.length < 3) continue;
       // (it tests the letters it is written with)
       const letterCodes = lettersIn(r).map((k) => k.code);
-      add({ kind: "choice", label: "How do you read this?", prompt: r.kana, promptJa: true, sayAfter: r.kana, options: o.options, optionsJa: false, answer: o.answer, correct: `${r.kana} = ${r.romaji} (${r.en})` }, letterCodes);
+      toReadNext.push(() => void add({ kind: "choice", label: "How do you read this?", prompt: r.kana, promptJa: true, sayAfter: r.kana, options: o.options, optionsJa: false, answer: o.answer, correct: `${r.kana} = ${r.romaji} (${r.en})` }, letterCodes));
     }
   }
   const kana = out.length;
@@ -599,7 +644,6 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const again = part === "review" ? toReview.filter((w) => ASKED_AT_LEAST - fewAsked(w.code) <= 1) : [];
   const enough = toReview.filter((w) => !fewAsked(w.code)).slice(1);
   const makeWay = new Set(again.length ? enough.slice(-again.length) : []);
-  const formOf = (x: Exercise) => (x.kind === "choice" ? x.label : x.kind);
   const askedAs = new Map<string, string>();
   const ownAsked = new Set<Exercise>(); // (the last lesson plays these first, and the others before its scene)
   if (part !== "shared") [...toReview.filter((w) => !makeWay.has(w)), ...again].forEach((w, i) => {
@@ -620,7 +664,8 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
     const old = [...earlier, ...input.back.places].flatMap((p) => p.content.sentences).filter((x) => readsSentence(x, knownNow) && !asked.has(x.ja));
     const waiting = new Map([...input.back.waiting].filter(([c]) => !met.has(c)));
     pickWaiting(old, waiting, new Set([...here.words, ...here.grammar].map((x) => x.code)), BRING_BACK, rand, (s) => codesOf(s, knownNow)).forEach(({ s }, i) => {
-      const x = i % 2 === 0 ? kit.sentenceMeaning(s) : (fillOf(s, "particle") ?? order(s, false));
+      // (read, built, a gap, built from hearing: something to make every other time)
+      const x = [() => kit.sentenceMeaning(s), () => order(s, false), () => fillOf(s, "particle") ?? kit.sentenceMeaning(s), () => order(s, true)][i % 4]();
       if (add(x, codesOf(s, knownNow))) meet(codesOf(s, knownNow));
     });
   }
@@ -635,6 +680,25 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   const meaningIn = (s: BuiltSentence): Exercise => {
     const o = kit.meanings(s, others);
     return { kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer };
+  };
+  const from = out.length;
+  /** The screens since the student last made an answer (or since the first new word). */
+  const sinceMade = () => out.length - out.reduce((at, x, i) => (i >= from && MAKES.has(x.kind) ? i + 1 : at), from);
+  const sameThrice = () => out.length > 2 && new Set(out.slice(-3).map(formOf)).size === 1;
+  const written = new Set<string>();
+  /** One of the new words before the last one written, or else a sentence of what is known by now put in order. */
+  const makeOne = (i: number) => {
+    for (const b of fresh.slice(0, i)) {
+      const x = b.tier === "know" || written.has(b.code) ? null : typeOf(b);
+      if (x?.kind !== "type" || justSaid(x.say)) continue;
+      written.add(b.code);
+      if (show(x, b.code)) return;
+    }
+    const can = pool.map((p) => p.s).filter((x) => !inContext.includes(x) && x.tiles.length >= BUILD_FROM && readsSentence(x, knownNow) && !justSaid(x.ja) && !justTold(x));
+    const s = can.find((x) => fresh.slice(0, i + 1).some((f) => x.words.includes(f.code))) ?? can[0];
+    if (!s) return;
+    inContext.push(s);
+    if (add(order(s, false), codesOf(s, knownNow))) meet(codesOf(s, knownNow));
   };
   fresh.forEach((w, i) => {
     knownNow.add(w.code);
@@ -672,14 +736,24 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
       askBefore();
       if (justTold(s!)) s = undefined;
     }
-    if (s) {
+    // (every other word's sentence is not only read but built, from its English or from hearing it)
+    const longer = i % 2 === 1 && !(many && w.tier === "know") ? readable.find((x) => x.tiles.length >= BUILD_FROM && !justTold(x) && !justSaid(x.ja)) : undefined;
+    if (longer) {
+      inContext.push(longer);
+      if (add(order(longer, i % 4 === 3), codesOf(longer, knownNow))) meet(codesOf(longer, knownNow));
+    } else if (s) {
       inContext.push(s);
       const line = s;
       if (add(vary(meaningIn(line), [() => fillOf(line, "particle"), () => order(line, false)]), codesOf(s, knownNow)))
         meet(codesOf(s, knownNow));
     }
     askBefore();
+    // Something harder before the next word comes, on the words before it: after the third one, and whenever the student
+    // has made nothing for a while.
+    if (i < fresh.length - 1 && !full && (i === 2 || sinceMade() >= MADE_WITHIN || sameThrice())) makeOne(i);
+    readSome(Math.ceil(toReadNext.length / (fresh.length - i)));
   });
+  readSome(toReadNext.length);
   kit.only(null);
 
   // 3. Grammar introduced in this lesson.
@@ -732,16 +806,21 @@ function build(input: PlaceLessonInput, part: Part, everyones?: Pieces): Pieces 
   }
   // A different task for each sentence: read it, build it, fill its particle, build it from hearing, find the
   // wrong particle, fill a word.
+  // (where a sentence can only be built, from its English and from hearing it by turns)
+  const orderVaried = (s: BuiltSentence) => {
+    const last = out.at(-1);
+    return order(s, last?.kind === "build" && !last.say);
+  };
   chosen.forEach((s, i) => {
     const turn = (i + lesson - 1) % 6;
     if (turn === 0) {
       const o = kit.meanings(s, others);
       add({ kind: "choice", label: "What does this mean?", prompt: s.ja, promptJa: true, say: s.ja, options: o.options, optionsJa: false, answer: o.answer }, codesOf(s));
-    } else if (turn === 2) add(fillOf(s, "particle") ?? order(s, false), codesOf(s));
+    } else if (turn === 2) add(fillOf(s, "particle") ?? orderVaried(s), codesOf(s));
     else if (turn === 3) add(order(s, true), codesOf(s));
-    else if (turn === 4) add(spotOf(s) ?? fillOf(s, "particle") ?? order(s, false), codesOf(s));
-    else if (turn === 5) add(fillOf(s, "word") ?? spotOf(s) ?? order(s, false), codesOf(s));
-    else add(order(s, false), codesOf(s));
+    else if (turn === 4) add(spotOf(s) ?? fillOf(s, "particle") ?? orderVaried(s), codesOf(s));
+    else if (turn === 5) add(fillOf(s, "word") ?? spotOf(s) ?? orderVaried(s), codesOf(s));
+    else add(orderVaried(s), codesOf(s));
   });
   // Words said from their English alone, from the place's second lesson on: its own that need meeting most, then one or
   // two of the places before.

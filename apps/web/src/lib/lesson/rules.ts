@@ -20,8 +20,8 @@ export const NEW_POINTS = 1;
 /** The lessons that may bring new words, by their numbers (./order.ts), in the order they are played: the first two of
  * square 1 and of square 2. So each square ends with a lesson of nothing new, and the last has nothing new at all. */
 export const NEW_LESSONS: readonly number[] = [1, 2, 5, 6];
-/** The most questions of one kind in a row. */
-export const SAME_KIND = 4;
+/** The most questions of one kind in a row (the user, 2026-12-31: four before, and it felt like one kind after another). */
+export const SAME_KIND = 2;
 /** The most screens of a lesson with new words. */
 export const NEW_SCREENS = 30;
 /** Of the questions of a lesson with nothing new, those on earlier places' words, by square (in 100). */

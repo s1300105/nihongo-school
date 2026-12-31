@@ -123,7 +123,7 @@ export const NAME_GROUPS: NameGroup[] = [
       { name: "出番率", what: "わき役で出た回数を、習ってからの Chapter の数で割った数。低い語から使う", code: "supportRates" },
       { name: "例文の下書き", what: "最終点検を待つ例文。通った文だけを教材に入れる", code: "content/drafts/" },
       { name: "自分で作る問題", what: "選ぶだけでなく、並べる・打つ・声で言う問題", was: "アウトプット" },
-      { name: "返事を作る問題", what: "場面・相手のせりふ・ヒントを見て、返事として文を作る問題。1 つの会話で続けて 2 回返事をする。8 Lesson の型の 3・6・7・8 回目だけに出る（会話は 3・3・4・3 本）", code: "talks・cue", example: "たぬき「牛乳は一杯百円です。」→「牛乳を一杯おねがいします。」" },
+      { name: "返事を作る問題", what: "場面・相手のせりふ・ヒントを見て、返事として文を作る問題。1 つの会話で続けて 2 回返事をする。8 Lesson の型の 3・6・7・8 回目（会話は 3・3・4・3 本）と、3〜5 Lesson の型の最後の 2 回（2・3 本）だけに出る", code: "talks・cue", example: "たぬき「牛乳は一杯百円です。」→「牛乳を一杯おねがいします。」" },
       { name: "相手のせりふ", what: "返事を作る問題で、相手が言う文。会話 1 本に 3 つ（返事の前に 1 つずつと、終わりに 1 つ）。最終点検を待つ物は content/drafts/talks/", code: "talks" },
       { name: "別解", what: "正解として認める、別の並べ方や言い方", code: "accepted" },
       { name: SCOPE_LABEL.shared, what: "どの生徒でも中身と順番が同じ Screen。1 度確認すればよい", code: "scope: shared" },

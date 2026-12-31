@@ -267,7 +267,7 @@ describe("the rules of a place's lessons", () => {
       });
   });
 
-  it("asks no more than four questions of one kind in a row, in no more than thirty screens", () => {
+  it("asks no more than two questions of one kind in a row, in no more than thirty screens", () => {
     for (const p of ruled())
       p.lessons.forEach((l, i) => {
         let run = 0;

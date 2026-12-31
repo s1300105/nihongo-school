@@ -54,12 +54,15 @@ describe("the market town's fixed shape", { timeout: 60_000 }, () => {
       const last = same[same.length - 1];
       for (const waits of [() => 0, (i: number) => i % 3]) plainOnes(last, lessonsOf(last, { waits })).forEach((x, i) => x && expect(x).toEqual(first[i]));
     }
-    // (those that bring the words: the same four steps for each word)
+    // (those that bring the words: the same four steps for each word, and one harder question between two words)
     for (const p of market())
       lessonsOf(p).forEach((l, i) => {
         const words = p.content.words.filter((w) => w.lesson === ORDER[i]).length;
-        const steps = shape(l).slice(0, 4 * words);
-        expect(steps).toEqual(Array.from({ length: words }, () => ["intro", "meaning", "heard build", "build"]).flat());
+        const cards = shape(l).flatMap((x, k) => (x === "intro" ? [k] : []));
+        expect(cards).toHaveLength(words);
+        for (const k of cards) expect(shape(l).slice(k, k + 4)).toEqual(["intro", "meaning", "heard build", "build"]);
+        // (これ alone, and a word that brings a new point, may take another)
+        for (const [k, at] of cards.entries()) if (k) expect(at - cards[k - 1]).toBeLessThanOrEqual(5);
       });
   });
 

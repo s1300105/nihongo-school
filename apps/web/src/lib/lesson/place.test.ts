@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildPlace, type BuiltPlace } from "@/lib/syllabus/content";
 import { earlierPlaces, kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
-import { answers, buildPlaceLesson, shownWrong, SPEAKER, type PlaceLessonInput } from "./place";
+import type { Exercise } from "./build";
+import { answers, buildPlaceLesson, shownWrong, SPEAKER, standardSeen, type PlaceLessonInput } from "./place";
 
 // The first market place (content/syllabus/n5/places/2-1.json), built as the database stores it.
 let built: BuiltPlace;
@@ -130,9 +131,10 @@ describe("buildPlaceLesson", () => {
   };
 
   it("asks harder about words met more often: written from memory once well known", () => {
-    const kinds = (meets: number) => [1, 2, 3, 4, 5].flatMap((seed) => ([1, 2, 3] as const).flatMap((l) => late(l, meets, seed))).map((e) => e.kind);
-    expect(kinds(0)).not.toContain("type");
-    expect(kinds(12)).toContain("type");
+    const written = (meets: number) => [1, 2, 3, 4, 5].flatMap((seed) => ([1, 2, 3] as const).flatMap((l) => late(l, meets, seed))).filter((e) => e.kind === "type").length;
+    // (a new word is written once in its lesson, however little the others were met)
+    expect(written(0)).toBeLessThanOrEqual(10);
+    expect(written(12)).toBeGreaterThan(written(0));
   });
 
   it("never asks to fill a gap in the sentence just read (review-38)", () => {
@@ -746,4 +748,43 @@ describe("words gone past without meeting them", () => {
       expect(intros(exercises).map((x) => x.code)).toEqual(fresh);
     }
   });
+});
+
+// The user, 2026-12-31: one kind of question went on for long, and nothing was made until all the reading was done.
+describe("the order of the kinds of question", () => {
+  it.each(["n5", "n4"] as const)("takes turns, with something to make early and all through (%s)", async (rank) => {
+    const { tag, places } = await offlineTagger(rank);
+    const below = rank === "n4" ? earlierPlaces("n4").places.flatMap((p) => p.items.map((i) => i.code)) : [];
+    const all: { town: number; name: string; seq: number; content: BuiltPlace }[] = [];
+    for (const [town, n, f] of placeFiles(rank).filter(([t]) => t !== 2 || rank === "n4")) {
+      const p = places.find((x) => x.town === town && x.number === n)!;
+      all.push({ town, name: `${rank}-${town}-${n}`, seq: p.seq, content: (await buildPlace(p, f, tag, { pictures: pictureCodes(), categories: wordCategories(rank), ...notesFor(rank), kanaBefore: kanaBefore(places, p.seq) })).built });
+    }
+    const made = (x: Exercise) => ["build", "type", "say", "recall"].includes(x.kind);
+    const form = (x: Exercise) => (x.kind === "choice" ? x.label : x.kind === "build" ? `build ${!!x.say}` : x.kind);
+    const [firsts, dull]: [number[], string[]] = [[], []];
+    all.forEach((place, i) => {
+      const earlier = all.slice(Math.max(0, i - 8), i);
+      const known = new Set([...below, ...places.filter((p) => p.seq < place.seq).flatMap((p) => p.items.map((x) => x.code))]);
+      const waiting = new Map(earlier.flatMap((p) => p.content.words.map((w) => [w.code, 1] as const)));
+      for (const lesson of [1, 2, 3] as const) {
+        const { exercises: xs } = buildPlaceLesson({ place, earlier, before: known, seen: standardSeen(earlier, place.seq), lesson, firstTime: true, seed: 1, back: { places: [], waiting } });
+        const at = `${place.name}-${lesson}`;
+        const again = buildPlaceLesson({ place, earlier, before: known, seen: standardSeen([...earlier, place], place.seq + 1), lesson, firstTime: false, seed: 2, back: { places: [], waiting } }).exercises;
+        again.forEach((x, k) => k > 2 && [1, 2, 3].every((n) => form(again[k - n]) === form(x)) && dull.push(`${at} again`));
+        xs.forEach((x, k) => k > 2 && [1, 2, 3].every((n) => form(xs[k - n]) === form(x)) && dull.push(at));
+        if (place.content.kana?.length) continue; // (letters are shown and heard before anything can be made)
+        firsts.push(xs.findIndex(made) + 1);
+        let still = 0;
+        for (const x of xs) {
+          still = made(x) ? 0 : still + 1;
+          expect(still, at).toBeLessThanOrEqual(14);
+        }
+      }
+    });
+    expect(dull).toEqual([]);
+    expect(firsts.length).toBeGreaterThan(100);
+    // (17 screens on the average before)
+    expect(firsts.reduce((a, b) => a + b, 0) / firsts.length).toBeLessThan(8);
+  }, 60_000);
 });

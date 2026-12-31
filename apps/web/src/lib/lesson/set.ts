@@ -1,7 +1,7 @@
 /**
- * The eight lessons of a place (three squares) in one fixed shape (docs/教材の構成.md, 3.5; the user, 2026-12-25): every
+ * The lessons of a place, eight on three squares or three to five on one, in one fixed shape (docs/教材の構成.md, 3.5; the user, 2026-12-25): every
  * place asks the same kinds of question in the same order, and the student makes more of the answers
- * on each square — about 70, 70 and 85 in 100. For now only at the market town (./rules.ts, with the numbers). Where a question cannot be
+ * on each square — about 70, 70 and 85 in 100. Every town but the first (./rules.ts, with the numbers). Where a question cannot be
  * made from one sentence, another sentence is taken, not another kind of question. The first time through, a few
  * questions on earlier places' words are the student's own; the rest is the same for everyone. Pure and seeded.
  */
@@ -15,7 +15,7 @@ import { aimsOf, type BuiltLesson, cardOf, shownWrong, SPEAKER } from "./place";
 import { partsOf, passedBy, type PracticeInput, unmetIn, usedIn } from "./practice";
 import { practised, readsSentence } from "./readable";
 import { recallRun } from "./recall";
-import { RECENT, SET_PRACTICE } from "./rules";
+import { RECENT } from "./rules";
 import { plain } from "./tiles";
 
 /** The kinds of question made from one sentence. */
@@ -42,6 +42,10 @@ export const ROWS: Record<number, readonly Row[]> = {
   7: row("mbYHq BybhsY MBGy Hb YB s"),
   8: row("qBhyBs HB GY bHBs Bq"), // (then the scene)
 };
+
+/** The lesson that ends a place of three to five lessons: the kinds of the eighth, with fewer questions of the student's own
+ * (five in sixteen), as the place's words have had no other lesson of practice. */
+const SHORT_LAST = row("qbhyBs hb GY bHbs Bq"); // (then the scene)
 
 /** The same lessons at a place with talks: a talk is two questions, put in order like the ones it stands for (the user,
  * 2026-12-29: 3, 3, 4 and 3 talks). As many questions as above: 20, 19 with the scene. As many of them are the student's
@@ -73,12 +77,13 @@ const TURNS = 5;
 
 export type SetInput = Omit<PracticeInput, "index" | "practice" | "upTo"> & { lesson: number };
 
-/** Where a lesson stands among its place's, from 1 to 8. */
-export const placeInSet = (lesson: number) => lessonOrder(SET_PRACTICE).indexOf(lesson) + 1;
+type Here = { place: { content: Pick<PracticeInput["place"]["content"], "practice"> } };
+/** A place's lessons in the order they are played: eight, or three to five (./rules.ts, shareOut). */
+const orderOf = ({ place }: Here) => lessonOrder(place.content.practice);
 
 export function buildSetLesson(input: SetInput): BuiltLesson {
-  const n = placeInSet(input.lesson);
-  const base: PracticeInput = { ...input, index: 0, practice: SET_PRACTICE, ...(input.lesson === 3 ? {} : { upTo: input.lesson }) };
+  const n = orderOf(input).indexOf(input.lesson) + 1;
+  const base: PracticeInput = { ...input, index: 0, practice: input.place.content.practice ?? 0, ...(input.lesson === 3 ? {} : { upTo: input.lesson }) };
   // (everyone's part is made without looking at the student, but for one who never met a word of an earlier place, having
   // skipped it: a lesson of practice brings no word, so they get other sentences there. The user, 2026-12-27)
   const avoid = without(base, n);
@@ -108,7 +113,7 @@ export function replyForms(accepted: readonly string[]): string[] {
 }
 /** What the student can read in lesson `n`: the earlier places' items, and those the lessons before it brought. */
 const readBy = (base: Pick<PracticeInput, "before" | "place">, n: number): ReadonlySet<string> => {
-  const done = lessonOrder(SET_PRACTICE).slice(0, n);
+  const done = orderOf(base).slice(0, n);
   const { words, grammar } = base.place.content;
   return new Set([...base.before, ...[...words, ...grammar].filter((x) => done.includes(x.lesson)).map((x) => x.code)]);
 };
@@ -138,7 +143,7 @@ const CHOICE = 3;
  * (gonePast), while enough sentences are left without them. A word the place's scene has is shown first all the same (passedBy). */
 function without(base: PracticeInput, n: number): { place: PracticeInput["place"]; words: ReadonlySet<string> } | null {
   const { place } = base;
-  const lesson = lessonOrder(SET_PRACTICE)[n - 1];
+  const lesson = orderOf(base)[n - 1];
   if (place.content.words.some((w) => w.lesson === lesson)) return null;
   const own = new Set(place.content.words.map((w) => w.code));
   const leftBy = (words: ReadonlySet<string>) => place.content.sentences.filter((s) => !s.words.some((c) => words.has(c)));
@@ -158,7 +163,7 @@ const history = new WeakMap<object, Map<string, Before>>();
 
 /** Everyone's part of lesson `n` (from 1), after what the lessons before it asked. */
 function everyones(base: PracticeInput, n: number, avoid?: ReadonlySet<string>): Slot[] {
-  const lesson = lessonOrder(SET_PRACTICE)[n - 1];
+  const lesson = orderOf(base)[n - 1];
   // (played again, the sentences the student has had least come first; the first time through, everyone's are the same, and
   // none of them has been asked but in the lessons before)
   const past = askedBefore(base, n);
@@ -296,7 +301,7 @@ const wordSteps =
     const pool = [...parts.mine, ...parts.old]
       .filter((s) => s.words.includes(w.code) && readsSentence(s, known))
       .sort((a, b) => Number(inLesson.has(plain(a.ja))) - Number(inLesson.has(plain(b.ja))) || a.tiles.length - b.tiles.length);
-    const out: Made[] = [{ x: parts.kit.meaningAlone(w), items: [w.code], tests: [w.code] }];
+    const out: Made[] = [{ x: parts.kit.meaningAlone(w, true), items: [w.code], tests: [w.code] }];
     const taken = new Set<string>();
     for (const kind of ["heardBuild", "build"] as const)
       for (const s of pool) {
@@ -412,7 +417,7 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
     if (withPoint) {
       use(withPoint);
       bring(withPoint.items);
-    } else use({ x: kit.meaningAlone(w), items: [w.code], tests: [w.code] });
+    } else use({ x: kit.meaningAlone(w, true), items: [w.code], tests: [w.code] });
     const withWord = readable(mine).some((s) => s.tiles.length >= PIECES) ? readable(mine) : [...readable(mine), ...readable(old)];
     // (heard and put in order; but where its only such sentence was just read, chosen by its meaning)
     const last = justShown();
@@ -575,7 +580,8 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
   };
   let said = 0;
   // (a place with too few words for lessons 4 and 5 has the practice of its square there)
-  const rows = (here.talks?.length ? TALK_ROWS[n] : null) ?? ROWS[n] ?? ROWS[6];
+  const last = n === orderOf(input).length;
+  const rows = last && n < 8 ? SHORT_LAST : ((here.talks?.length ? TALK_ROWS[n] : null) ?? ROWS[n] ?? ROWS[6]);
   const recalls = sum(rows.map(([kind, count]) => (kind === "recall" ? count : 0)));
   let recalled = 0;
   const saidWords = new Set<string>();
@@ -590,7 +596,7 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
         // earlier ones, and those said before come last)
         const ws = shuffle(here.words.filter((w) => taught.has(w.code)), rng(input.seed * 31 + input.place.seq));
         const half = ws.filter((_, i) => i % recalls === recalled);
-        const all = [...half, ...shuffle(known.filter((w) => !parts.own.has(w.code)), rand)];
+        const all = [...half, ...shuffle(known.filter((w) => !parts.own.has(w.code)), rand), ...ws.filter((w) => !half.includes(w))];
         const run = recallRun([...all.filter((w) => !saidWords.has(w.code)), ...all.filter((w) => saidWords.has(w.code))], known);
         recalled++;
         for (const c of run?.codes ?? []) saidWords.add(c);
@@ -608,10 +614,10 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
           run.push(s);
         }
         if (run.length >= 2) put(sayOf(run, codesOf));
-      } else put(mark.has(k) ? { own: kind } : next(kind));
+      } else put(mark.has(k) && parts.old.length ? { own: kind } : next(kind)); // (a rank's first place has no earlier ones)
     }
   }
-  if (n === lessonOrder(SET_PRACTICE).length) out.push(...sceneOf(parts, rand));
+  if (last) out.push(...sceneOf(parts, rand));
   return out;
 }
 

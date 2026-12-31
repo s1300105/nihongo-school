@@ -36,12 +36,6 @@ const nameOf = (x: Exercise) => (x.kind === "choice" ? (x.asksReading ? "reading
 const made = (x: Exercise) => ["build", "type", "say", "recall"].includes(x.kind);
 
 describe("the market town's fixed shape", { timeout: 60_000 }, () => {
-  it("is the market town's alone", () => {
-    for (const p of places) expect(inSetShape("n5", p.town, practiceOf(p.content.practice))).toBe(p.town === 2);
-    expect(inSetShape("n5", 3, 7)).toBe(false);
-    expect(inSetShape("n4", 2, 7)).toBe(false);
-  });
-
   it("asks the same kinds in the same order at every place, whoever the student is", () => {
     const shape = (l: BuiltLesson) => l.exercises.map(nameOf);
     // (those with nothing new; the first place has them all)

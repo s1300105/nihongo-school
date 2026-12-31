@@ -120,7 +120,7 @@ async function main() {
   for (const [town, number, file] of placeFiles(RANK)) {
     const place = places.find((p) => p.town === town && p.number === number)!;
     const { built: b } = await buildPlace(place, file, tag, { pictures, categories, ...notes, kanaBefore: kanaBefore(places, place.seq) });
-    built.push({ seq: place.seq, content: inSetShape(RANK, town, everyPractice ? MAX_PRACTICE : (b.practice ?? 0)) ? shareOut(b) : b, town, number });
+    built.push({ seq: place.seq, content: inSetShape(RANK, town, b.practice) ? shareOut(b) : b, town, number });
   }
   const labelOf = new Map(syllabus.items.map((i) => [i.code, `${i.label}`]));
   // The rank before this one (N5, for N4) is taught in full before its first place, all with lessons.
@@ -139,7 +139,7 @@ async function main() {
     if (TOWN !== null && p.town !== TOWN) continue;
     const before = new Set([...lower, ...places].filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((it) => it.code)));
     const earlier = built.slice(Math.max(0, i - 8), i);
-    const practice = everyPractice && !p.content.kana?.length && !inSetShape(RANK, p.town, p.content.practice ?? 0) ? MAX_PRACTICE : (p.content.practice ?? 0);
+    const practice = everyPractice && !p.content.kana?.length && !inSetShape(RANK, p.town, p.content.practice) ? MAX_PRACTICE : (p.content.practice ?? 0);
     // (words of earlier places come back too: all wait alike)
     const waiting = new Map(earlier.flatMap((q) => q.content.words.map((w) => [w.code, 1] as const)));
     const back = { places: [] as PlaceData[], waiting };
@@ -156,7 +156,7 @@ async function main() {
             const seen = new Map<string, number>();
             for (const q of [...earlier, p]) for (const w of q.content.words) seen.set(w.code, q === p ? Math.floor(meets / 2) : meets);
             if (index && meets) continue; // (practice does not depend on them)
-            const set = inSetShape(RANK, p.town, practice);
+            const set = inSetShape(RANK, p.town, p.content.practice);
             const { exercises } = set
               ? buildSetLesson({ place: p, earlier, before, seen, waiting, lesson, firstTime, seed })
               : index
@@ -181,7 +181,7 @@ async function main() {
           }
       // Word cards a student can open by tapping: their example and more examples.
       // (in the fixed shape, as they are explained in this lesson)
-      const explained = inSetShape(RANK, p.town, practice) ? explainedAt(p.content, lesson, built.slice(0, i).flatMap((q) => q.content.words.map((w) => w.label))) : null;
+      const explained = inSetShape(RANK, p.town, p.content.practice) ? explainedAt(p.content, lesson, built.slice(0, i).flatMap((q) => q.content.words.map((w) => w.label))) : null;
       for (const g of explained?.grammar ?? [])
         if (taught.has(g.code)) for (const e of [...g.examples, ...(g.detail?.examples ?? [])]) shown.push({ text: e.ja, where: `grammar ${g.label}: example` });
       for (const e of glossaryOf([...earlier, p], RANK, new Map())) {

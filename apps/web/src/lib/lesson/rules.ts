@@ -1,18 +1,39 @@
 /**
  * The rules a place's lessons are made by (docs/教材の構成.md, 3.6; the user, 2026-12-27): how many new words a lesson
  * brings and where, how much of it goes back over earlier places, how long one kind of question may go on. The numbers
- * stand here alone; rules.test.ts builds every lesson they hold for and checks it. For now the market town's.
+ * stand here alone; rules.test.ts builds every lesson they hold for and checks it. For every town but the first (the
+ * user, 2026-12-31).
  */
 import type { BuiltPlace } from "@/lib/syllabus/content";
-import { MAX_PRACTICE } from "./order";
+import { lessonOrder, MAX_PRACTICE } from "./order";
 
 /** The practice lessons of a place in the fixed shape: eight lessons in all, two on the last square (the user,
  * 2026-12-27; ten before). The content still says MAX_PRACTICE, and shareOut makes it this. */
 export const SET_PRACTICE = 5;
 
-/** Whether a place is taught by these rules, in the fixed shape of eight lessons (./set.ts): the market town alone,
- * until the user has tried it there. `practice`: as its content says, before or after shareOut. */
-export const inSetShape = (rank: string, town: number, practice: number) => rank === "n5" && town === 2 && (practice === MAX_PRACTICE || practice === SET_PRACTICE);
+/** The two shapes a place's lessons can have by these rules (./set.ts): `full`, eight lessons on three squares, where
+ * each word has sentences enough for them; `short`, three to five on one square, as many as its new words need and one
+ * that ends the place. None at the first town, which teaches kana. */
+export type Shape = "full" | "short";
+const FULL_TOWNS = [2, 3]; // (of N5: their places have 95 sentences or more, the others about 45)
+export const shapeOf = (rank: string, town: number): Shape | null => (rank === "n5" && town === 1 ? null : rank === "n5" && FULL_TOWNS.includes(town) ? "full" : "short");
+
+/** The practice a place's content is stored with, for its lessons to be made by these rules (lib/syllabus/content.ts):
+ * 0 to 2 where it is short, for the lessons with new words after the first two. */
+export const practiceFor = (shape: Shape, words: number) => (shape === "full" ? MAX_PRACTICE : Math.min(NEW_LESSONS.length, Math.max(2, Math.ceil(words / NEW_WORDS))) - 2);
+
+/** Whether a place is taught by these rules: where its content, as it is stored, says so (`practice`, before or after
+ * shareOut; a place stored before the rules has none, and keeps its three lessons). */
+export function inSetShape(rank: string, town: number, practice: unknown): boolean {
+  const shape = shapeOf(rank, town);
+  if (shape === "full") return practice === MAX_PRACTICE || practice === SET_PRACTICE;
+  return shape === "short" && typeof practice === "number" && practice >= 0 && practice <= NEW_LESSONS.length - 2;
+}
+
+/** The practice of a place in one of the shapes as its lessons are made: eight lessons, or as many as it is stored with. */
+export const madePractice = (practice: number) => (practice === MAX_PRACTICE ? SET_PRACTICE : practice);
+/** The lessons that bring its new words, in the order they are played. */
+export const newLessonsOf = (practice: number): readonly number[] => (madePractice(practice) === SET_PRACTICE ? NEW_LESSONS : lessonOrder(practice).slice(0, -1));
 
 /** The most new words, and new grammar points, of one lesson. */
 export const NEW_WORDS = 4;
@@ -47,11 +68,12 @@ const PIECES = 3;
  * Its content is made for two such lessons (lib/syllabus/content.ts), which is what every other place keeps. */
 export function shareOut<T extends BuiltPlace>(content: T): T {
   const plain = shared(content, content.words);
-  if (plain.n < NEW_LESSONS.length) return plain.content;
+  const bring = newLessonsOf(content.practice ?? MAX_PRACTICE);
+  if (plain.n < bring.length) return plain.content;
   const ours = new Set(content.words.map((w) => w.code));
   const buildable = (known: readonly { code: string }[]) =>
     content.sentences.filter((s) => s.tiles?.length >= PIECES && s.words.every((c) => !ours.has(c) || known.some((w) => w.code === c))).length;
-  const first = plain.content.words.filter((w) => w.lesson === NEW_LESSONS[0]);
+  const first = plain.content.words.filter((w) => w.lesson === bring[0]);
   if (buildable(first) >= EACH * first.length) return plain.content;
   // (これ, それ, あれ, どれ have hardly a sentence among themselves: each comes with the later word that gives it most)
   const half = Math.ceil(content.words.length / 2);
@@ -67,8 +89,9 @@ export function shareOut<T extends BuiltPlace>(content: T): T {
 
 /** The same with the words in this order. */
 function shared<T extends BuiltPlace>(source: T, inOrder: T["words"]): { content: T; n: number } {
-  const content = { ...source, words: inOrder, practice: SET_PRACTICE };
-  const n = newLessons(content.words.length);
+  const content = { ...source, words: inOrder, practice: madePractice(source.practice ?? MAX_PRACTICE) };
+  const bring = newLessonsOf(content.practice);
+  const n = Math.min(bring.length, newLessons(content.words.length));
   const least = Math.floor(content.words.length / n);
   const more = content.words.length % n;
   const words = new Map<string, number>();
@@ -85,9 +108,12 @@ function shared<T extends BuiltPlace>(source: T, inOrder: T["words"]): { content
       const fresh = content.words.filter((w) => words.get(w.code) === at);
       if (fresh.every((w) => content.sentences.filter((s) => s.words.includes(w.code) && readable(s, at, g.code)).length >= WITHOUT)) points.set(g.code, at + 1);
     }
+  // (a sentence that may be of several points counts for the first the student knows: ./readable.ts practised)
+  const shows = (s: BuiltPlace["sentences"][number], g: string, at: number) =>
+    s.grammar.some((alts) => alts.includes(g) && alts.slice(0, alts.indexOf(g)).every((c) => (points.get(c) ?? -1) > at));
   // (a point is met in a sentence of its lesson: one that has none readable yet waits for the words it needs)
   for (const g of content.grammar)
-    while (points.get(g.code)! < n - 1 && !content.sentences.some((s) => s.grammar.some((alts) => alts.includes(g.code)) && readable(s, points.get(g.code)!))) points.set(g.code, points.get(g.code)! + 1);
+    while (points.get(g.code)! < n - 1 && !content.sentences.some((s) => shows(s, g.code, points.get(g.code)!) && readable(s, points.get(g.code)!))) points.set(g.code, points.get(g.code)! + 1);
   // (a word's card can be opened as soon as it is shown: its other sentences have nothing of a later card or lesson)
   const place = new Map(content.words.map((w, i) => [w.code, i]));
   const moreOf = (w: BuiltPlace["words"][number]) => {
@@ -97,8 +123,8 @@ function shared<T extends BuiltPlace>(source: T, inOrder: T["words"]): { content
   };
   const out = {
     ...content,
-    words: content.words.map((w) => ({ ...w, lesson: NEW_LESSONS[words.get(w.code)!], ...(w.more ? { more: moreOf(w) } : {}) })),
-    grammar: content.grammar.map((g) => ({ ...g, lesson: NEW_LESSONS[points.get(g.code)!] })),
+    words: content.words.map((w) => ({ ...w, lesson: bring[words.get(w.code)!], ...(w.more ? { more: moreOf(w) } : {}) })),
+    grammar: content.grammar.map((g) => ({ ...g, lesson: bring[points.get(g.code)!] })),
   };
   return { content: out, n };
 }

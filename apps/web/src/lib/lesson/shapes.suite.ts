@@ -117,4 +117,34 @@ export const shapesOf = (rank: "n5" | "n4") => describe(`the lessons of ${rank},
     }
     expect(bad).toEqual([]);
   });
+
+  // (talks made up of the place's own sentences: those of these towns are not written yet)
+  it("have two talks in the lesson before the last and three in the last where it is short, and are as long as without", () => {
+    for (const p of ruled().filter((x) => x.order.length <= 5)) {
+      const known = (words: string[]) => words.every((c) => p.content.words.some((w) => w.code === c) || p.before.has(c));
+      // (first those whose words have many others: a talk takes its sentences from the rest of its lesson)
+      const others = (s: BuiltPlace["sentences"][number]) => Math.min(99, ...s.words.filter((c) => p.content.words.some((w) => w.code === c)).map((c) => p.content.sentences.filter((x) => x.words.includes(c)).length));
+      const said = p.content.sentences.filter((s) => s.tiles.length >= 3 && known(s.words)).sort((a, b) => others(b) - others(a)).slice(0, 10);
+      const talks = [0, 2, 4, 6, 8].map((i) => {
+        const [a, b] = [said[i], said[i + 1]];
+        const turn = (s: typeof a) => ({ ja: "はい。", en: "Yes.", reply: s.ja, hint: s.en });
+        return { who: "kappa", scene: `Talk ${i}`, turns: [turn(a), turn(b)], end: { ja: "はい。", en: "Yes." }, words: [...a.words, ...b.words], grammar: [...a.grammar, ...b.grammar] };
+      });
+      const place = { ...p, content: { ...p.content, sentences: [...p.content.sentences], talks } };
+      const waiting = new Map(p.earlier.flatMap((q) => q.content.words).map((x) => [x.code, 1] as const));
+      const lessons = p.order.map((lesson) => buildSetLesson({ place, earlier: p.earlier, back: [], before: p.before, seen: standardSeen(p.earlier, p.seq), waiting, lesson, firstTime: true, seed: 1 }));
+      const cues = lessons.map((l) => l.exercises.flatMap((x) => (x.kind === "build" && x.cue ? [x] : [])));
+      expect(cues.map((c) => c.length), p.name).toEqual(p.order.map((_, i) => (i === p.order.length - 1 ? 6 : i === p.order.length - 2 ? 4 : 0)));
+      lessons.forEach((l, i) => {
+        const at = `${p.name}-${i + 1}`;
+        expect(Math.abs(l.exercises.length - p.lessons[i].exercises.length), at).toBeLessThanOrEqual(p.earlier.length ? 1 : 2); // (the rank's first has no earlier words' questions to give up)
+        expect(l.exercises.some((x) => x.kind === "say"), at).toBe(true);
+        expect(l.exercises.some((x) => x.kind === "type"), at).toBe(true);
+        for (const [j, x] of l.exercises.entries()) if (x.kind === "build" && x.cue?.goesOn) expect(l.exercises[j + 1], at).toMatchObject({ cue: { end: { ja: "はい。" } } });
+        // (a new word with no other sentence is shown in one of theirs: these talks are made up without looking at that)
+        const twice = l.exercises.filter((x) => x.kind === "build" && !x.cue && cues[i].some((c) => c.answer === x.answer));
+        expect(twice.length, at).toBeLessThanOrEqual(i === p.order.length - 1 ? 0 : 1);
+      });
+    }
+  });
 });

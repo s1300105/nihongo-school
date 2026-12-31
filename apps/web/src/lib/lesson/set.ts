@@ -59,6 +59,14 @@ const TALK_ROWS: Record<number, readonly Row[]> = {
 /** How many talks each of them has, in the order they are played. */
 export const TALKS = [3, 6, 7, 8].map((n) => [n, TALK_ROWS[n].filter(([kind]) => kind === "talk").length] as const);
 
+/** SHORT_LAST with talks: three, and two in the lesson before it (the user, 2026-12-31). As many questions as without: in
+ * the lesson before, which brings the last new words, they stand for two of its sentences built and two earlier words'. */
+const SHORT_TALKS = row("qthyBs tGY tHsq");
+const TALKS_BEFORE_LAST = 2;
+/** The lessons of a place that have talks, and how many. */
+export const talksOf = (lessons: number): readonly (readonly [n: number, count: number])[] =>
+  lessons >= 8 ? TALKS : [[lessons - 1, TALKS_BEFORE_LAST], [lessons, SHORT_TALKS.filter(([kind]) => kind === "talk").length]];
+
 /** Sentences said aloud in one question, and words in one match. */
 const SAY_EACH = 3;
 const PAIRS = 4;
@@ -118,12 +126,12 @@ const readBy = (base: Pick<PracticeInput, "before" | "place">, n: number): Reado
   return new Set([...base.before, ...[...words, ...grammar].filter((x) => done.includes(x.lesson)).map((x) => x.code)]);
 };
 
-/** The place's talks each lesson with nothing new has (TALKS of them), as many as the student can read by then: a talk is
+/** The place's talks lesson `n` has (talksOf), as many as the student can read by then: a talk is
  * in one lesson only, in lesson 6 first one with a word of square 2 (docs/教材の構成.md, 3.8). */
 function talksIn(input: Pick<PracticeInput, "before" | "place">, n: number, avoid: ReadonlySet<string>): BuiltTalk[] {
   let left = input.place.content.talks ?? [];
   const square1 = readBy(input, 3);
-  for (const [at, count] of TALKS) {
+  for (const [at, count] of talksOf(orderOf(input).length)) {
     const known = readBy(input, at);
     const can = left.filter((t) => readsSentence(t, known)).sort((a, b) => (at === 6 ? Number(readsSentence(a, square1)) - Number(readsSentence(b, square1)) : 0));
     const mine = can.slice(0, count);
@@ -329,6 +337,20 @@ const matchOf = (ws: readonly BuiltWord[], rand: () => number): Made | null => {
   return { x: { kind: "match", pairs }, items: pick.map((w) => w.code), tests: [] };
 };
 
+/** A talk as its two questions, or null where they cannot be asked. */
+function talkOf(parts: Parts, t: BuiltTalk): Made[] | null {
+  const name = SPEAKER[t.who] ?? t.who;
+  const made = t.turns.flatMap((x, i) => {
+    const s = parts.mine.find((m) => m.ja === x.reply);
+    const m = s && ask(parts, "build", s, undefined, x.hint);
+    if (!m || m.x.kind !== "build") return [];
+    const before = t.turns.slice(0, i).flatMap((b) => [{ name, ja: b.ja }, { name: "You", ja: b.reply }]);
+    const scene = i ? x.scene : t.scene;
+    return [{ ...m, x: { ...m.x, accepted: replyForms(m.x.accepted), cue: { name, ja: x.ja, en: x.en, hint: x.hint, before, ...(scene ? { scene } : {}), ...(i + 1 < t.turns.length ? { goesOn: true } : { end: t.end }) } } }];
+  });
+  return made.length === 2 ? made : null;
+}
+
 /** A lesson with new words (its number). Each new word: its card, its meaning, a sentence with it heard, a sentence with it built — of words
  * known by then alone. The cards come each time the lesson is played: it is the lesson of these words, and without them
  * it would not look so (the user, 2026-12-26). Then the new grammar, each point in a sentence whose meaning is asked; its words said from their English, a gap, sentences
@@ -337,6 +359,10 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
   const rand = diceOf(input, n);
   const parts = partsOf(input, rand);
   const { here, taught, words, mine, old, kit, codesOf } = parts;
+  // (what is said in its talks is kept for them, but for a new word with no other sentence)
+  const talks = talksIn(input, orderOf(input).indexOf(n) + 1, new Set());
+  const inTalk = new Set(talks.flatMap((t) => t.turns.map((x) => x.reply)));
+  const kept = (s: BuiltSentence) => (inTalk.has(s.ja) ? 10 : 0);
   const fresh = here.words.filter((w) => w.lesson === n);
   const points = here.grammar.filter((g) => g.lesson === n);
   const known = new Set([...taught].filter((c) => !fresh.some((w) => w.code === c) && !points.some((g) => g.code === c)));
@@ -362,7 +388,7 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
   const from = (pool: readonly BuiltSentence[], kind: Ask, codes: (s: BuiltSentence) => string[] = codesOf, best = 0): Made | null => {
     const last = justShown();
     const order = pool
-      .map((s) => ({ s, again: Number(last.includes(plain(s.ja))), at: 100 * (used.get(s.ja) ?? 0) + 5 * (alike.get(frameOf(s, words)) ?? 0) + Math.abs(s.tiles.length - best) + 4 * WEAR * wear(s) + 2 * rand() }))
+      .map((s) => ({ s, again: Number(last.includes(plain(s.ja))), at: 100 * ((used.get(s.ja) ?? 0) + kept(s)) + 5 * (alike.get(frameOf(s, words)) ?? 0) + Math.abs(s.tiles.length - best) + 4 * WEAR * wear(s) + 2 * rand() }))
       .sort((a, b) => a.again - b.again || a.at - b.at);
     for (const { s } of order) {
       const m = ask(parts, kind, s);
@@ -393,7 +419,7 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
     const last = mine.filter((s) => justShown().includes(plain(s.ja))).map((s) => frameOf(s, words));
     const again = (s: BuiltSentence) => Number(last.includes(frameOf(s, words)));
     for (const w of ws.filter(canWrite))
-      for (const s of mine.filter((x) => x.words.includes(w.code) && (!now || readsSentence(x, known))).sort((a, b) => again(a) - again(b) || (used.get(a.ja) ?? 0) - (used.get(b.ja) ?? 0))) {
+      for (const s of mine.filter((x) => x.words.includes(w.code) && (!now || readsSentence(x, known))).sort((a, b) => again(a) - again(b) || kept(a) - kept(b) || (used.get(a.ja) ?? 0) - (used.get(b.ja) ?? 0))) {
         const m = justShown().includes(plain(s.ja)) ? null : ask(parts, "type", s, w);
         if (m) return m;
       }
@@ -468,7 +494,8 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
     const last = out.at(-1);
     return !!last && "x" in last && last.x.kind === "build" && !last.x.say;
   };
-  for (let k = Math.max(2, Math.round(fresh.length - 2 + (2 * points.length) / 3)); k > 0; k--) {
+  const told = talks.flatMap((t) => talkOf(parts, t) ?? []);
+  for (let k = Math.max(2, Math.round(fresh.length - 2 + (2 * points.length) / 3)) - Math.floor(told.length / 2); k > 0; k--) {
     if (isBuild() && between.length) put(between.shift()!());
     const kind = isBuild() ? "heardBuild" : "build";
     const m = from(behind(2), kind, codesOf, BEST) ?? from(behind(), kind, codesOf, BEST) ?? from(pool, kind, codesOf, BEST);
@@ -477,8 +504,12 @@ function newWords(input: PracticeInput, n: number, before: Before): Slot[] {
     built.push(mine.find((s) => s.ja === sentenceOf(m.x))!);
   }
   for (const make of between) put(make());
-  if (built.length) use(sayOf(built.slice(0, SAY_EACH), codesOf));
-  return [...out, ...REVIEW.map((own) => ({ own }))];
+  // (its talks, with what is said aloud between them; with none built, some of the replies are)
+  told.slice(0, 2).forEach(use);
+  const aloud = [...built, ...mine.filter((s) => told.some((m) => sentenceOf(m.x) === s.ja))].slice(0, built.length > 1 ? Math.min(built.length, SAY_EACH) : told.length ? 2 : 1);
+  if (aloud.length) use(sayOf(aloud, codesOf));
+  told.slice(2).forEach(use);
+  return [...out, ...REVIEW.slice(Math.floor(told.length / 2)).map((own) => ({ own }))];
 }
 
 /** The lessons with nothing new, by their rows. */
@@ -532,16 +563,7 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
   for (const t of talks) for (const x of t.turns) taken.add(x.reply);
   /** A talk as its two questions, or as two sentences put in order where there is none left to have. */
   const talk = (t: BuiltTalk | undefined): (Slot | null)[] => {
-    const name = t && (SPEAKER[t.who] ?? t.who);
-    const made = (t?.turns ?? []).flatMap((x, i) => {
-      const s = mine.find((m) => m.ja === x.reply);
-      const m = s && ask(parts, "build", s, undefined, x.hint);
-      if (!t || !name || !m || m.x.kind !== "build") return [];
-      const before = t.turns.slice(0, i).flatMap((b) => [{ name, ja: b.ja }, { name: "You", ja: b.reply }]);
-      const scene = i ? x.scene : t.scene;
-      return [{ ...m, x: { ...m.x, accepted: replyForms(m.x.accepted), cue: { name, ja: x.ja, en: x.en, hint: x.hint, before, ...(scene ? { scene } : {}), ...(i + 1 < t.turns.length ? { goesOn: true } : { end: t.end }) } } }];
-    });
-    return made.length === 2 ? made : [next("build"), next("build")];
+    return (t && talkOf(parts, t)) ?? [next("build"), next("build")];
   };
   const next = (kind: Ask): Made | null => {
     const free = queue.filter((s) => !taken.has(s.ja)).sort((a, b) => Number(inTalk.has(a.ja)) - Number(inTalk.has(b.ja)));
@@ -581,7 +603,7 @@ function practice(input: PracticeInput, n: number, before: Before, avoid: Readon
   let said = 0;
   // (a place with too few words for lessons 4 and 5 has the practice of its square there)
   const last = n === orderOf(input).length;
-  const rows = last && n < 8 ? SHORT_LAST : ((here.talks?.length ? TALK_ROWS[n] : null) ?? ROWS[n] ?? ROWS[6]);
+  const rows = last && n < 8 ? (here.talks?.length ? SHORT_TALKS : SHORT_LAST) : ((here.talks?.length ? TALK_ROWS[n] : null) ?? ROWS[n] ?? ROWS[6]);
   const recalls = sum(rows.map(([kind, count]) => (kind === "recall" ? count : 0)));
   let recalled = 0;
   const saidWords = new Set<string>();

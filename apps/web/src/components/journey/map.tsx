@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, Check, Lock, LogOut, Map as MapIcon, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ComponentProps, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type ComponentProps, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LessonCode } from "@/components/lesson-code";
 import { btn } from "@/components/game/ui";
 import { Mascot, prefetchMascot } from "@/components/mascot";
@@ -12,7 +12,6 @@ import type { ScriptGateData } from "@/components/play/script";
 import type { Reward } from "@/lib/game";
 import type { GlossEntry } from "@/lib/glossary";
 import type { BuiltCall } from "@/lib/syllabus/content";
-import type { Introduction as Introduced } from "@/lib/friends";
 import { GATES, TOWNS, type BuiltRank, type Stop, townOfMap } from "@/lib/journey";
 import { CHARACTERS, type CharacterId, KAPPA_JOY_KEY, type YokaiAction, type YokaiId } from "@/lib/mascot";
 import { YOKAI_MODELS } from "@/lib/yokai";
@@ -23,10 +22,9 @@ import { beginTrip, endTrip, TownMovie, tripInto, tripOver } from "./town-movie"
 import { ArrivalGreeting } from "./arrival";
 import { MapCover } from "./cover";
 import { WASHI_QUIET } from "./washi";
-import { Introduction } from "./introduction";
 import type { Quality } from "./look";
-import { pageHeld, whenFree } from "./hold";
-import { KAPPA_W, loadRegion, type Region, rememberedPlace, rememberPlace, SKY, YOKAI_W } from "./region";
+import { letGo, pageHeld, whenFree } from "./hold";
+import { hasBeenIn, KAPPA_W, loadRegion, type Region, rememberedPlace, rememberPlace, rememberTown, SKY, YOKAI_W } from "./region";
 import { SquareMark } from "./square-mark";
 import { placeColor, squaresPerPlace, withSquares } from "./squares";
 
@@ -47,6 +45,8 @@ const CARD_WAIT = 3000;
 export type MeetOnRoad = {
   who: YokaiId;
   call: BuiltCall;
+  /** Never talked with yet: it is introduced in a line before the talk. */
+  first?: boolean;
   /** The same talk on a page of its own, for a device that cannot draw the map. */
   href: string;
   gate: ScriptGateData | null;
@@ -63,9 +63,6 @@ type State = Stop["state"];
  * (`done` places finished, the next one current).
  */
 
-/** Set once the town's yokai has been introduced on this device. */
-const introKey = (regionId: string) => `yokai-intro:${regionId}`;
-
 export function JourneyMap({
   region: regionId,
   done = 4,
@@ -77,19 +74,27 @@ export function JourneyMap({
   openAll = false,
   linkBase = "/home?town=",
   meet,
-  intro = null,
   passed = [],
   showJourney = false,
   walkingRank,
   walkingAt,
   openRanks,
+  who = "",
+  begun,
+  aside,
 }: {
+  /** On a wide screen, above the lessons in the column beside the map (not shown on narrower ones). */
+  aside?: ReactNode;
   /** The region the student walks now (lib/journey.ts walkingRank); left out, this town's. */
   walkingRank?: BuiltRank;
   /** The town reached in that region (for the overview, when this town is not there). */
   walkingAt?: number;
   /** The built regions with lessons in (the journey's overview opens their towns); left out, this town's. */
   openRanks?: readonly string[];
+  /** The student (this device remembers the towns each one has been in). */
+  who?: string;
+  /** The maps of the towns where the student has done a lesson: they have been there. */
+  begun?: readonly string[];
   /** The ranks whose gate the student has passed (the journey's overview). */
   passed?: readonly string[];
   /** Open on the whole journey (the overview's Journey view): after passing a gate. */
@@ -113,8 +118,6 @@ export function JourneyMap({
   quality?: Quality;
   /** A yokai waiting on the road: the next walk to a place stops halfway for it. */
   meet?: MeetOnRoad | null;
-  /** The yokai to introduce, the first time this town is opened on this device (lib/friends.ts introductionOf). */
-  intro?: Introduced | null;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null); // (holds the canvas, which outlives a visit: ./stay)
@@ -233,26 +236,11 @@ export function JourneyMap({
   const greet = useRef(() => {});
   greet.current = () => {
     if (welcome) setGreeting(true);
-    else introduce();
   };
-  // Then the town's yokai is introduced, once (a town opened without the trip there: at once, before the map is in).
-  const [introducing, setIntroducing] = useState(false);
-  const introduce = () => {
-    if (intro && !window.localStorage.getItem(introKey(regionId))) setIntroducing(true);
-  };
-  const introduceRef = useRef(introduce);
-  introduceRef.current = introduce;
-  useLayoutEffect(() => {
-    if (!arrive) introduceRef.current();
-  }, [regionId, arrive]);
-  const introDone = () => {
-    window.localStorage.setItem(introKey(regionId), "1");
-    setIntroducing(false);
-  };
-  // Where the keyboard goes when an introduction or a walk is over (what it was on is gone): the lesson to start here.
+  // Where the keyboard goes when a welcome or a walk is over (what it was on is gone): the lesson to start here.
   const adrift = useRef(false);
   useEffect(() => {
-    if (journey || introducing || greeting) {
+    if (journey || greeting) {
       adrift.current = true;
       return;
     }
@@ -260,7 +248,7 @@ export function JourneyMap({
     adrift.current = false;
     if (document.activeElement !== document.body) return;
     (canvas.current?.parentElement?.querySelector<HTMLElement>("[data-start]") ?? markerEls.current[selected])?.focus({ preventScroll: true });
-  }, [journey, introducing, greeting, walking, ready, selected]);
+  }, [journey, greeting, walking, ready, selected]);
   const closeOverview = () => {
     setOverview(false);
     const url = new URL(window.location.href);
@@ -278,6 +266,9 @@ export function JourneyMap({
     window.history.replaceState(window.history.state, "", url);
     arrived.current?.();
   };
+
+  // (gone to another page: a quick way back finds the map free to be made)
+  useEffect(() => letGo, []);
 
   useEffect(() => {
     let live = true;
@@ -316,6 +307,7 @@ export function JourneyMap({
       if (!arrive) return;
       arrived.current = () => {
         arrived.current = null;
+        rememberTown(who, regionId);
         endTrip();
         kappaMove.current("wave");
         greet.current();
@@ -370,6 +362,10 @@ export function JourneyMap({
     setSelected(i);
     goTo.current(i);
   };
+  // In a town that is shown without the trip there, the student has been from then on.
+  useEffect(() => {
+    if (ready && !arrive) rememberTown(who, regionId);
+  }, [ready, arrive, who, regionId]);
   // Back from a lesson just finished, the kappa is glad. It stays at the square it was at, done or not: going on to the
   // next one is the student's to choose (the user, 2026-12-27).
   useEffect(() => {
@@ -399,7 +395,9 @@ export function JourneyMap({
   // once, here, while the next town's page loads behind it; that page carries it on and puts the kappa at its first
   // place (no walk to the way out, nor in from the entrance).
   const townDone = region ? (stops ? stops.length > 0 && stops.every((x) => x.state === "done") : done >= region.places.length) : false;
-  const nextHref = nextTown?.map ? `${linkBase}${nextTown.map}${stops ? "" : "&done=0"}&arrive=1` : null;
+  // The trip is for the first time there. (nextTown is known once the map's description is in, so never on the server.)
+  const nextIsNew = !!nextTown?.map && !hasBeenIn(who, nextTown.map, begun);
+  const nextHref = nextTown?.map ? `${linkBase}${nextTown.map}${stops ? "" : "&done=0"}${nextIsNew ? "&arrive=1" : ""}` : null;
   const router = useRouter();
   const [departing, setDeparting] = useState<"movie" | "cover" | null>(null);
   const departMovie = nextTown?.map ? townMovie(rank, nextTown.number) : undefined;
@@ -410,7 +408,7 @@ export function JourneyMap({
     if (!allDone || departing) return;
     if (atGate) return gate.built ? router.push(`/gate/${rank}`) : undefined;
     if (!nextHref || !nextTown?.map) return;
-    if (departMovie && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (nextIsNew && departMovie && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       beginTrip(nextTown.map);
       setDeparting("movie");
     }
@@ -421,11 +419,12 @@ export function JourneyMap({
   const town = region?.towns.find((t) => t.id === place?.town);
 
   return (
-    <div className="space-y-4">
+    // (on a wide screen the map takes the room there is, and the lessons stand beside it: both are seen without scrolling)
+    <div className="space-y-4 xl:grid xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-start xl:gap-6 xl:space-y-0">
       <div
         ref={wrap}
         className={`${noMap ? "" : "touch-none"} overflow-hidden select-none ${
-          journey ? "fixed inset-0 z-50 m-0! bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-stone-200 sm:h-[560px] flat:h-[calc(100dvh-9.5rem)]! flat:min-h-[13rem]"
+          journey ? "fixed inset-0 z-50 m-0! bg-black" : "relative h-[62vh] min-h-[420px] rounded-3xl border-2 border-stone-200 sm:h-[560px] xl:h-[calc(100dvh-10rem)] xl:max-h-[72rem] xl:min-h-[30rem] flat:h-[calc(100dvh-9.5rem)]! flat:min-h-[13rem]"
         }`}
         style={journey ? undefined : { background: SKY }}
       >
@@ -441,10 +440,10 @@ export function JourneyMap({
             onChoose={choose}
             meet={meet}
             exit={region.exit && !townDone ? { name: region.exit.name, open: allDone, onGo: leave } : null}
-            inert={introducing || greeting || playingMovie}
+            inert={greeting || playingMovie}
           />
         ) : null}
-        <div className={journey || noMap ? "hidden" : ready ? "" : "opacity-0"} inert={!ready || introducing || greeting || playingMovie}>
+        <div className={journey || noMap ? "hidden" : ready ? "" : "opacity-0"} inert={!ready || greeting || playingMovie}>
         {region && nextPlace >= 0 && !journey ? (
           <button
             ref={nextHint}
@@ -537,6 +536,7 @@ export function JourneyMap({
             {met && (meeting === "out" || meeting === "talk") ? (
               <RoadTalk
                 call={met.call}
+                first={met.first}
                 gate={met.gate}
                 glossary={met.glossary}
                 finish={met.finish}
@@ -547,7 +547,7 @@ export function JourneyMap({
                 onDone={() => walkOn.current()}
               />
             ) : null}
-            {met && meeting === "out" ? (
+            {met && !met.first && meeting === "out" ? (
               <button type="button" onClick={() => walkOn.current()} className="absolute right-5 bottom-[calc(9vh+16px)] rounded-xl bg-white/20 px-4 py-2 text-sm font-extrabold text-white backdrop-blur hover:bg-white/30">
                 Walk on
               </button>
@@ -568,7 +568,7 @@ export function JourneyMap({
         <div ref={fadeEl} aria-hidden className="pointer-events-none absolute inset-0 bg-[#fffaf2]" style={{ opacity: 0 }} />
 
         <p role="status" className="sr-only">{ready ? "" : "Loading the map"}</p>
-        {journey ? null : <MapCover region={regionId} open={ready} alone={introducing || greeting} />}
+        {journey ? null : <MapCover region={regionId} open={ready} alone={greeting} />}
         {movie && playingMovie ? (
           <TownMovie movie={movie} label={`On the way to ${arrivalTown?.name ?? "the next town"}`} from={carried?.seconds} onDone={endMovie} />
         ) : null}
@@ -578,14 +578,10 @@ export function JourneyMap({
           <ArrivalGreeting
             rank={welcome.rank}
             town={welcome.number}
-            onDone={() => {
-              setGreeting(false);
-              introduce();
-            }}
+            onDone={() => setGreeting(false)}
           />
         ) : null}
-        {introducing && intro && !journey ? <Introduction who={intro} onDone={introDone} /> : null}
-        {stops && ready && !journey && !walking && !greeting && !introducing && !playingMovie && townDone && region?.exit ? (
+        {stops && ready && !journey && !walking && !greeting && !playingMovie && townDone && region?.exit ? (
           <NextTownCard
             gate={atGate}
             gateHref={`/gate/${rank}`}
@@ -600,7 +596,7 @@ export function JourneyMap({
               setOverview(true);
             }}
           />
-        ) : stops && ready && !journey && !walking && !greeting && !introducing && !playingMovie && stops[selected]?.next ? (
+        ) : stops && ready && !journey && !walking && !greeting && !playingMovie && stops[selected]?.next ? (
           <StartButton stop={stops[selected]} onOpen={opened} />
         ) : null}
         {departing === "movie" && departMovie ? (
@@ -652,6 +648,7 @@ export function JourneyMap({
             openAll={openAll}
             linkBase={linkBase}
             passed={passed}
+            isNew={(map) => !hasBeenIn(who, map, begun)}
             startOn={overviewOn}
             onClose={closeOverview}
           />
@@ -659,16 +656,20 @@ export function JourneyMap({
 
       </div>
 
+      <div className="space-y-4">
+      {aside ? <div className="hidden xl:block">{aside}</div> : null}
       {place && town ? (
-        <div className="flex flex-col gap-4 rounded-3xl border-2 border-stone-200 bg-white p-5 sm:flex-row sm:items-center">
-          {greeting || introducing || !ready ? (
+        <div className="flex flex-col gap-4 rounded-3xl border-2 border-stone-200 bg-white p-5 sm:flex-row sm:items-center xl:relative xl:block">
+          {greeting || !ready ? (
             // the host, or the kappa on the map's cover, is over the map already: one of them on the screen
-            <div className="size-24 shrink-0" aria-hidden />
+            <div className="size-24 shrink-0 xl:hidden" aria-hidden />
           ) : (
-            <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />
+            <div className="shrink-0 xl:absolute xl:top-1 xl:right-4">
+              <Mascot character={town.host === "kappa-side" ? "kappa" : town.host} action="wave" once size={96} />
+            </div>
           )}
           <div className="min-w-0 flex-1">
-            <h2 className="text-2xl font-black">Lessons</h2>
+            <h2 className="text-2xl font-black xl:pt-1 xl:pb-6">Lessons</h2>
             {stops ? (
               <StopDetail stop={stops[selected]} onOpen={opened} />
             ) : (
@@ -701,6 +702,7 @@ export function JourneyMap({
           )}
         </div>
       ) : null}
+      </div>
     </div>
   );
 }

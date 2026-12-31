@@ -33,6 +33,10 @@ export function readingsOf(words: readonly { label: string; reading?: string }[]
   return read.length ? { readings: Object.fromEntries(read) } : {};
 }
 
+/** A line to reply to (docs/教材の構成.md, 3.8): who says it, where you are, what to answer (`hint`), what was said before
+ * it (empty for the first line), whether the talk goes on in the next question, and the line that ends it. */
+export type Cue = { name: string; ja: string; en: string; scene?: string; hint: string; before: { name: string; ja: string }[]; goesOn?: boolean; end?: { ja: string; en: string } };
+
 export type Exercise =
   | { kind: "intro"; phrase: Phrase }
   // A new kana letter (or a rule: ゛, small ゃ…): the letter, its romaji, a note and example words.
@@ -63,7 +67,7 @@ export type Exercise =
   | { kind: "listen"; say: string; options: string[]; answer: number; meaning: string }
   | { kind: "match"; pairs: { ja: string; en: string; code?: string; reading?: string }[] } // code: the syllabus word (none for kana)
   // With `say`, the sentence is heard, not read: the English shows only once answered.
-  | { kind: "build"; en: string; tiles: string[]; answer: string; accepted: string[]; say?: string }
+  | { kind: "build"; en: string; tiles: string[]; answer: string; accepted: string[]; say?: string; cue?: Cue }
   // A sentence with one piece missing (a particle or a word): pick it. The English says what it means.
   | { kind: "fill"; before: string; after: string; en: string; options: string[]; answer: number; say: string; picture?: string }
   // Type the Japanese for a meaning (or a picture); romaji turns into kana. `answers` are the ways to write it.
@@ -152,6 +156,20 @@ export function shuffle<T>(items: readonly T[], rand: () => number): T[] {
 
 /** The sentences a build takes: all the ways to say its English; but heard, only the one that was said (review of #582). */
 export const buildAccepts = (x: Extract<Exercise, { kind: "build" }>): readonly string[] => (x.say ? [x.answer] : x.accepted);
+
+/** A right tile answer as it is written: the way of saying it that the student chose. */
+export const buildSaid = (x: Extract<Exercise, { kind: "build" }>, chosen: readonly string[]): string | undefined => buildAccepts(x).find((a) => buildIsRight(chosen, [a]));
+
+/** The talk before a reply, with what the student said in it where that was right (else the sentence it asked for). */
+export function talkBefore(cue: Cue, earlier: readonly { x: Exercise | undefined; given: unknown }[]): Cue["before"] {
+  let turn = 0;
+  return cue.before.map((l) => {
+    if (l.name !== "You") return l;
+    const { x, given } = earlier[turn++] ?? {};
+    const said = x?.kind === "build" && x.answer === l.ja && Array.isArray(given) ? buildSaid(x, given.map(String)) : undefined;
+    return said ? { ...l, ja: said } : l;
+  });
+}
 
 /** Is this tile answer right? Compared without spaces and punctuation, against every accepted sentence. */
 export function buildIsRight(chosen: readonly string[], accepted: readonly string[]): boolean {

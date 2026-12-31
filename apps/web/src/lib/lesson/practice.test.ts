@@ -32,13 +32,13 @@ const input = (index: number, extra: Partial<PracticeInput> = {}): PracticeInput
 const ALL = [1, 2, 3, 4, 5, 6, 7];
 
 describe("squaresOf", () => {
-  it("puts 3 to 5 lessons on a square, every lesson once and in order", () => {
+  it("puts 3 to 5 lessons on a square (2 on the last of eight), every lesson once and in order", () => {
     expect(squaresOf(0)).toEqual([[1, 2, 3]]);
     expect(squaresOf(7)).toEqual([[1, 2, 4], [5, 6, 7], [8, 9, 10, 3]]);
     for (let practice = 0; practice <= MAX_PRACTICE; practice++) {
       const squares = squaresOf(practice);
       expect(squares.flat()).toEqual(lessonOrder(practice));
-      for (const x of squares) expect(x.length >= 3 && x.length <= 5).toBe(true);
+      for (const [i, x] of squares.entries()) expect(x.length >= (squares.flat().length === 8 && i === 2 ? 2 : 3) && x.length <= 5).toBe(true);
     }
   });
 });
@@ -241,9 +241,9 @@ describe("waitingOf", () => {
 
 describe("the content's practice", () => {
   it("needs enough sentences for every word", async () => {
-    expect(practiceUses(7, "use")).toEqual({ least: 12, aim: 20 });
-    expect(practiceUses(7, "know")).toEqual({ least: 6, aim: 10 });
-    const { errors } = await rebuild((f) => ({ ...f, practice: 7, sentences: f.sentences!.slice(0, 40) }));
+    expect(practiceUses(7, "use")).toEqual({ least: 4, aim: 20 });
+    expect(practiceUses(7, "know")).toEqual({ least: 2, aim: 10 });
+    const { errors } = await rebuild((f) => ({ ...f, practice: 7, sentences: f.sentences!.slice(0, 12) }));
     expect(errors.some((e) => e.includes("practice 7 に"))).toBe(true);
     expect((await rebuild((f) => ({ ...f, practice: 9 }))).errors.some((e) => e.includes("1〜7"))).toBe(true);
     const plain = (await rebuild((f) => ({ ...f, practice: undefined }))) as { built: BuiltPlace };

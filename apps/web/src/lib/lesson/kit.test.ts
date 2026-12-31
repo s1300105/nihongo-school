@@ -32,14 +32,13 @@ function kitFor(known: BuiltWord[], sentences: BuiltSentence[], seed = 1) {
   });
 }
 
-// review-1 (2026-12-18): a heard sentence's wrong options put another known word in the word's place. A word of
-// another kind gave the answer away before it was heard (かっぱさんの一日は七月七日です, 本に日本に来ました).
+// A heard sentence's wrong options: other sentences of the content, near it.
 describe("hear", () => {
   const birthday = w("V0351", "誕生日", "birthday");
   const others = [w("V0058", "一日", "one day"), w("V0376", "六月", "June"), w("V0526", "本", "book", "things for writing and reading (本, 鉛筆…)")];
   const kappa = sentence("かっぱさんの誕生日は七月七日です。", "Kappa's birthday is the seventh of July.", ["V0351"]);
 
-  it("falls back to the sentence's meaning when the word has no kind to swap within", () => {
+  it("asks the sentence's meaning when there are too few others", () => {
     for (const seed of [1, 2, 3, 4, 5]) {
       const x = kitFor([birthday, ...others], [kappa], seed).hear(birthday);
       expect(x.kind).toBe("choice");
@@ -47,68 +46,19 @@ describe("hear", () => {
     }
   });
 
-  it("offers other sentences with the word when too few words can stand in", () => {
-    const more = ["私の誕生日は六月の六日です。", "今日は先生の誕生日です。", "一日は長いです。"].map((ja, i) => sentence(ja, `meaning ${i}`, [i < 2 ? "V0351" : "V0058"]));
+  // The user, 2026-12-27: whatever a student is shown must be natural. A word put into a sentence made ここはお茶の駅です
+  // and これは果物じゃないです。りんごです.
+  it("offers only sentences the content has, nearest first", () => {
+    const more = [
+      sentence("私の誕生日は六月の六日です。", "My birthday is the sixth of June.", ["V0351", "V0376"]),
+      sentence("今日は先生の誕生日です。", "Today is the teacher's birthday.", ["V0351", "V0999"]),
+      sentence("先生の誕生日はいつですか。", "When is the teacher's birthday?", ["V0351", "V0998"]),
+      sentence("この本はいくらですか。", "How much is this book?", ["V0526", "V0997"]),
+    ];
     for (const seed of [1, 2, 3, 4, 5]) {
       const x = kitFor([birthday, ...others], [kappa, ...more], seed).hear(birthday);
       expect(x.kind).toBe("listen");
-      if (x.kind === "listen") expect([...x.options].sort()).toEqual([kappa.ja, more[0].ja, more[1].ja].sort());
-    }
-  });
-
-  it("puts in only words of the same kind", () => {
-    const clothes = "clothes (服, シャツ…)";
-    const hat = w("V0100", "帽子", "hat", clothes);
-    const known = [hat, w("V0101", "シャツ", "shirt", clothes), w("V0102", "靴下", "socks", clothes), w("V0103", "セーター", "sweater", clothes), ...others];
-    const s = sentence("かっぱさんの帽子は青いです。", "Kappa's hat is blue.", ["V0100"]);
-    for (const seed of [1, 2, 3, 4, 5]) {
-      const x = kitFor(known, [s], seed).hear(hat);
-      expect(x.kind).toBe("listen");
-      if (x.kind !== "listen") continue;
-      expect(x.options).toContain(s.ja);
-      for (const o of x.options) expect(o).toMatch(/^かっぱさんの(帽子|シャツ|靴下|セーター)は青いです。$/);
-    }
-  });
-
-  // review (2026-12-23, 2-2): パンは果物です is known to be wrong before anything is heard.
-  it("says what kind a thing is only as the content does", () => {
-    const food = "food (りんご, パン…)";
-    const apple = w("V0200", "りんご", "apple", food);
-    const known = [apple, w("V0201", "みかん", "mandarin", food), w("V0202", "パン", "bread", food), w("V0203", "野菜", "vegetable", food)];
-    const fruit = sentence("りんごは果物です。", "Apples are fruit.", ["V0200"]);
-    const more = ["りんごは百円です。", "りんごをください。"].map((ja, i) => sentence(ja, `meaning ${i}`, ["V0200"]));
-    for (const seed of [1, 2, 3, 4, 5]) {
-      const kit = kitFor(known, [fruit, ...more], seed);
-      kit.focus(fruit.ja);
-      const x = kit.hear(apple);
-      expect(x.kind).toBe("listen");
-      if (x.kind === "listen") expect([...x.options].sort()).toEqual([fruit.ja, ...more.map((m) => m.ja)].sort());
-      const asked = kitFor(known, [more[1]], seed).hear(apple); // (what can be swapped still is)
-      if (asked.kind === "listen") expect(asked.options).toHaveLength(4);
-      expect(asked.kind).toBe("listen");
-    }
-  });
-});
-
-// review (2026-12-18, 5-2): a verb of the same kind may still not fit the sentence's subject (春に花が話します).
-describe("hear a verb", () => {
-  const v = (code: string, label: string, reading: string, meaning: string): BuiltWord => ({ ...w(code, label, meaning, "actions"), reading, pos: "verb" });
-  const bloom = v("V0900", "咲く", "さく", "to bloom");
-  const verbs = [bloom, v("V0901", "話す", "はなす", "to talk"), v("V0902", "会う", "あう", "to meet"), v("V0903", "聞く", "きく", "to listen")];
-  const spring = sentence("春に花が咲きます。", "Flowers bloom in spring.", ["V0900"]);
-
-  it("asks the meaning when no other sentence with another verb is in the content", () => {
-    for (const seed of [1, 2, 3, 4, 5]) {
-      const x = kitFor(verbs, [spring], seed).hear(bloom);
-      expect(x.kind).toBe("choice");
-    }
-  });
-
-  it("uses other verbs only in sentences the content has", () => {
-    const more = [sentence("春に花が咲きます。", "Flowers bloom in spring.", ["V0900"]), sentence("春に花が聞きます。", "x", ["V0903"]), sentence("春に花が会います。", "y", ["V0902"])];
-    for (const seed of [1, 2, 3]) {
-      const x = kitFor(verbs, more, seed).hear(bloom);
-      if (x.kind === "listen") for (const o of x.options) expect(more.map((s) => s.ja)).toContain(o);
+      if (x.kind === "listen") expect([...x.options].sort()).toEqual([kappa.ja, ...more.slice(0, 3).map((m) => m.ja)].sort());
     }
   });
 });

@@ -1957,7 +1957,7 @@
      "label": "お茶",
      "reading": "おちゃ",
      "tier": "use",
-     "meaning": "green tea",
+     "meaning": "tea, green tea",
      "pos": "noun"
     },
     {
@@ -1977,6 +1977,15 @@
      "tier": "use",
      "meaning": "Coffee",
      "pos": "noun"
+    },
+    {
+     "kind": "word",
+     "code": "V0721",
+     "label": "〜杯",
+     "reading": "はい",
+     "tier": "use",
+     "meaning": "(counter for cups and glasses)",
+     "pos": "suffix"
     },
     {
      "kind": "word",
@@ -8493,6 +8502,11 @@
   "提灯",
   "お化け",
   "妖怪",
-  "稲荷"
+  "稲荷",
+  "田中",
+  "山田",
+  "佐藤",
+  "鈴木",
+  "中村"
  ]
 }

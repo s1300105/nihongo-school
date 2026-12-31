@@ -218,6 +218,8 @@ export function toldApart(right: string, other: string, en: string): boolean {
   if (right === "行く" && other === "来る") return /\b(?:go|goes|going|went|gone)\b/i.test(en) && !/\b(?:come|coming|came)\b/i.test(en);
   if (right === "来る" && (other === "行く" || other === "帰る")) return /\b(?:come|comes|coming|came)\b/i.test(en) && !/\b(?:back|home|return\w*)\b/i.test(en);
   if (right === "帰る" && other === "来る") return !/\b(?:come|comes|coming|came)\b/i.test(en);
+  // (I drink tea: 紅茶 is tea too, unless the English says green tea; お茶 is no black tea)
+  if (right === "お茶" && other === "紅茶") return /\bgreen tea\b/i.test(en);
   return true;
 }
 

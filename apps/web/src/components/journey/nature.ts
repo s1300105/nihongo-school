@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { bake, fbm, noise, smooth, type Surface, UV_SPAN } from "./surfaces";
+import { SURFACES, UV_SPAN } from "./paint";
+import { bake } from "./surfaces";
 
 /**
  * The living parts of the world: foliage and grass stirring in the wind, water with ripples and the sky in
@@ -39,71 +40,7 @@ const GRASS_TONE_FROM = 15;
 const GRASS_TONE_TO = 35;
 const GRASS_FAR_TONE = 0.6;
 
-/** Ripples: soft swells crossed by finer wavelets. */
-const ripples: Surface = {
-  size: [2.4, 2.4],
-  px: [256, 256],
-  relief: 1.1,
-  painter() {
-    const swell = fbm(4, 4, 201, 3);
-    const fine = fbm(12, 12, 202, 3);
-    return (_x, _y, u, v) => {
-      const a = swell(u, v);
-      const b = 1 - Math.abs(fine(u, v) - 0.5) * 2; // ridged: sharp crests
-      const h = a * 0.6 + b * b * 0.4;
-      return { h, a: 0.78 + h * 0.3 }; // troughs a little deeper in colour
-    };
-  },
-};
-
-/** Foam: clusters of bubbles, thick at the bank and fraying out into the water. */
-const foam: Surface = {
-  size: [2.4, 1],
-  px: [256, 64],
-  relief: 0,
-  painter() {
-    const clumps = fbm(6, 2, 211, 3);
-    const bubbles = noise(96, 24, 212);
-    return (_x, _y, u, v) => {
-      const edge = smooth(0.25, 0.95, v); // v: 0 in the water, 1 at the bank
-      const c = clumps(u, v);
-      const b = bubbles(u, v);
-      const a = edge * smooth(0.35, 0.65, c * 0.7 + edge * 0.35) * (0.65 + 0.35 * b);
-      return { h: 0, a: Math.min(1, a * 1.15) };
-    };
-  },
-};
-
-/** The waterfall: white streaks of falling water. */
-const falling: Surface = {
-  size: [0.6, 2.4],
-  px: [64, 256],
-  relief: 0,
-  painter() {
-    const streaks = noise(24, 3, 221);
-    const fleck = noise(48, 24, 222);
-    return (_x, _y, u, v) => {
-      const s = streaks(u, v);
-      return { h: 0, a: 0.72 + s * 0.22 + (fleck(u, v) > 0.8 ? 0.06 : 0) };
-    };
-  },
-};
-
-/** A fall's sheet of water: streaks running down it, bunched into ropes, flecked with white. */
-const sheet: Surface = {
-  size: [0.8, 3.2],
-  px: [64, 256],
-  relief: 0,
-  painter() {
-    const lanes = noise(24, 3, 231);
-    const ropes = noise(9, 2, 232);
-    const fleck = noise(40, 48, 233);
-    return (_x, _y, u, v) => {
-      const a = smooth(0.25, 0.85, lanes(u, v) * 0.55 + ropes(u, v) * 0.45) * 0.8 + smooth(0.62, 0.9, fleck(u, v)) * 0.35;
-      return { h: 0, a: Math.min(1, a) };
-    };
-  },
-};
+const { ripples, foam, falling, sheet } = SURFACES;
 
 function copy(t: THREE.Texture, size: [number, number], anisotropy: number) {
   const c = t.clone();

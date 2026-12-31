@@ -238,19 +238,30 @@ def bulbs(x, z, th, y, w=1.8, n=3, lf=0.62):
         box("bulb", "bulb", (0.1, 0.1, 0.12), (*local(x, z, th, -w / 2 + (k + 0.5) * w / n, lf), y), th)
 
 
+def stall_frame(x, z, th, y, stripe):
+    for lx in (-0.95, 0.95):
+        for lf in (-0.5, 0.5):
+            cylinder("yatai_post", "wood", 0.05, 2.1, (*local(x, z, th, lx, lf), y), segs=4, smooth=False)
+    gable_roof("yatai_roof", "tile", 2.0, 1.1, 0.42, (x, z, y + 2.1), th, overhang=0.2)
+    for k in range(6):
+        box("yatai_curtain", stripe[k % 2], (0.34, 0.02, 0.32), (*local(x, z, th, -0.85 + k * 0.34, 0.68), y + 1.92), th)
+    bulbs(x, z, th, y + 1.68, 2.0, 4, 0.66)
+
+
+@kit("festival_frame", 1)
+def festival_frame(x, z, s=1.0):
+    stall_frame(x, z, 0.0, 0.0, ("kohaku_red", "nobori_white"))
+
+
 def fest_stall(x, z, th, kind, cloth=None):
     """A festival stall, lit for the night: posts, a counter, a roof with a striped curtain, bare bulbs along the
     eave and lanterns at its corners, and what it sells: goldfish to scoop, yo-yo balloons, candy apples,
     takoyaki, shaved ice, masks, a shooting gallery, cotton candy or yakisoba."""
     y = height(x, z)
-    for lx in (-0.95, 0.95):
-        for lf in (-0.5, 0.5):
-            cylinder("yatai_post", "wood", 0.05, 2.1, (*local(x, z, th, lx, lf), y), segs=4, smooth=False)
-    gable_roof("yatai_roof", "tile", 2.0, 1.1, 0.42, (x, z, y + 2.1), th, overhang=0.2)
-    stripe = cloth or ("kohaku_red", "nobori_white")
-    for k in range(6):
-        box("yatai_curtain", stripe[k % 2], (0.34, 0.02, 0.32), (*local(x, z, th, -0.85 + k * 0.34, 0.68), y + 1.92), th)
-    bulbs(x, z, th, y + 1.68, 2.0, 4, 0.66)
+    if cloth:
+        stall_frame(x, z, th, y, cloth)
+    else:
+        PLACED.append(("festival_frame", 0, x, y, z, th, 1.0))
     hang(*local(x, z, th, -1.05, 0.7), y + 1.55, "chochin")
     hang(*local(x, z, th, 1.05, 0.7), y + 1.55, "chochin")
     fx, fz = local(x, z, th, 0, 0.32)
@@ -372,6 +383,12 @@ def lantern_shop(x, z, th):
                 hang(*local(rx, rz, th, -0.35 + k * 0.35, 0), y + hy, LAMP_COLOURS[(k * 2 + r + (side > 0) * 3) % len(LAMP_COLOURS)])
     box("shop_sign", "kanban", (1.4, 0.06, 0.4), (*local(x, z, th, 0, d / 2 + 0.25), y + 2.75), th)
     box("shop_sign_text", "black", (1.0, 0.07, 0.12), (*local(x, z, th, 0, d / 2 + 0.25), y + 2.75), th)
+
+
+@kit("upper_windows", 1)
+def upper_windows(x, z, s=1.0):
+    for k in (-1, 0, 1):
+        box("mado", "timber", (0.45, 0.04, 0.22), (k * 0.7, 0, 0))
 
 
 def lit_machiya(x, z, th, w=2.6, d=2.2, shop=True, lamps=True):
@@ -726,7 +743,7 @@ def slabs_along(pts, half=3, every=4, keys=("slab", "slab_dark")):
             sx, sz = x0 + nx * j * 0.97 + random.uniform(-0.03, 0.03), z0 + nz * j * 0.97
             if water_dist(sx, sz) < RIVER_W + 1.0:
                 continue
-            box("slab", keys[0] if (i // every + j) % 3 else keys[1], (0.95 + random.uniform(-0.04, 0.03), 0.92, 0.06),
+            box("slab", keys[0] if (i // every + j) % 3 else keys[1], (round(0.95 + random.uniform(-0.04, 0.03), 2), 0.92, 0.06),
                 (sx, sz, height(sx, sz) + random.uniform(0.0, 0.025)), -hd)
 
 

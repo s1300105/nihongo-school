@@ -9,7 +9,8 @@ import { buildAir, dressForAtmos, sunOffset } from "./atmos";
 import { clearing, opening, openOver } from "./clearing";
 import { buildEffects } from "./effects";
 import { leaving, pageHeld, whenFree } from "./hold";
-import { adapt, createLook, drawsOnProcessor, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
+import { createLand } from "./land";
+import { adapt, createLook, drawsOnProcessor, pixelRatio, type Quality, savedQuality, skyEnvironment, startUp } from "./look";
 import type { MeetOnRoad } from "./map";
 import { clearKappa, glide, overHead } from "./marker";
 import { easeAir, groundDetail, moodAt, newAir } from "./mood";
@@ -18,13 +19,17 @@ import { KAPPA_W, type Region, rememberedPlace, rememberPlace, SKY, YOKAI_W } fr
 import { buildScenery, HORIZON } from "./scenery";
 import { dropRenderer, freeScene, keepRenderer, takeRenderer } from "./stay";
 import { placeStart } from "./squares";
-import { bakeAhead, bakeFor, dressMaterial } from "./surfaces";
+import { bakeAhead, bakeFor, dressMaterial, paintBy, paintFor } from "./surfaces";
 import { createWorld } from "./world";
 
 const WALK_SPEED = 1.5; // metres a second
 const ARRIVE_SPEED = 2.6; // the kappa's walk on the map after the journey: a little brisker
 const EYE = 1.5; // eye height on the journey, in metres
 const FADE = 0.45; // seconds to fade through white between the map and the journey
+/** A journey starts without what has not come of its way after this long (seconds), and how much of that is kept for
+ * putting it together (and painting what the worker has not). */
+const LEAVE_BY = 6;
+const TO_BUILD = 1.5;
 // How far around where you look the region's tiles are loaded (metres from a tile's edge): on the map, a
 // little more than the view; on the journey, far into the haze.
 const REACH_MAP = 50;
@@ -211,7 +216,6 @@ export function startScene({
   const cardBack = () => setCard("back");
   renderer.domElement.addEventListener("webglcontextlost", cardTaken);
   renderer.domElement.addEventListener("webglcontextrestored", cardBack);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; // soft, slightly muted colours
@@ -251,7 +255,9 @@ export function startScene({
   const townAir = buildAir(atmos, region.size);
   scene.add(townAir.group);
   airy.push(townAir.group);
-  const finish = createLook(renderer, scene, camera, airy);
+  const finish = createLook(renderer, scene, camera, airy, [townAir.soft]);
+  // Where clouds drift through the town: how high the land lies under them, for them to fade into it.
+  const land = townAir.soft.children.length ? createLand(renderer, scene, region.size) : null;
   finish.look(atmos?.contrast ?? 1, atmos?.vignette ?? 0.28);
   const first = forced ?? (drawsOnProcessor(renderer) ? "low" : savedQuality());
   finish.quality = first;
@@ -306,12 +312,14 @@ export function startScene({
     free,
     showing: () => open,
     awaited: () => !around && moved(),
+    paint: paintFor,
     prepare: (m) => (dressed.has(m as THREE.MeshStandardMaterial) ? [] : bakeFor(m.name)),
     base: `/world/${regionId}`,
     tiles: region.tiles,
     kit: region.kit,
     scene,
     dress: (mesh) => {
+      land?.changed(last);
       const mats = [mesh.material].flat() as THREE.MeshStandardMaterial[];
       mesh.receiveShadow = true; // (water and grass cast none: see nature)
       if (mats.some((m) => m.name === "soil")) {
@@ -334,6 +342,7 @@ export function startScene({
       for (const m of [mesh.material].flat()) openOver(m);
     },
     release: (mesh) => {
+      land?.changed(last);
       drop(airy, mesh);
       drop(sides, mesh);
     },
@@ -742,7 +751,11 @@ export function startScene({
     const along: THREE.Vector3[] = [];
     const steps = Math.max(2, Math.ceil((Math.abs(trip.to - trip.from) * length) / 8));
     for (let k = 0; k <= steps; k++) along.push(road.getPointAt(trip.from + ((trip.to - trip.from) * k) / steps));
-    const go = () => (routeReady = true); // (if some fail to load, the journey goes on without them)
+    const inTime = paintBy((LEAVE_BY - TO_BUILD) * 1000);
+    const go = () => {
+      routeReady = true; // (if some fail to load, the journey goes on without them)
+      inTime();
+    };
     world.want(along, 40).then(go, go);
   };
   skip.current = () => {
@@ -820,6 +833,7 @@ export function startScene({
   const resize = () => {
     size.w = box.clientWidth;
     size.h = box.clientHeight;
+    renderer.setPixelRatio(pixelRatio(window.devicePixelRatio, size.w, size.h, onJourney));
     renderer.setSize(size.w, size.h, false);
     finish.setSize(size.w, size.h);
     camera.aspect = size.w / size.h;
@@ -908,6 +922,7 @@ export function startScene({
     if (!ready3d || held() || resting()) return;
     drew = true;
     if (finish.whole) settled = true;
+    if (!finish.fades) land?.update(last, [...airy, kappa, yokai].filter((o) => o !== null));
     const scale = MIRROR[finish.quality];
     const open = opening.value;
     opening.value = 0; // (the water shows things whole)
@@ -957,7 +972,7 @@ export function startScene({
       if (fadeEl.current) fadeEl.current.style.opacity = String(phase.kind === "back" ? 1 - f : f);
       if (f >= 1) {
         if (phase.kind === "to-journey") {
-          if (routeReady || phase.t > 6) enterJourney(); // (a slow network: go anyway after a while)
+          if (routeReady || phase.t > LEAVE_BY) enterJourney(); // (a slow network: go anyway after a while)
         } else if (phase.kind === "to-map") leaveJourney();
         else phase = { kind: "map" };
       }
@@ -1268,6 +1283,7 @@ export function startScene({
       freeScene(scene);
       world.dispose();
       finish.dispose();
+      land?.dispose();
       nature.dispose();
       sky.dispose();
       sun.dispose();

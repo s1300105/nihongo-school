@@ -29,6 +29,10 @@ describe("what is mixed up with what", () => {
     // (何か選びましょう, どれか選びましょう; review of #1089)
     expect(toldApart("何", "どれ", "Let's choose something.")).toBe(false);
     expect(toldApart("何", "どれ", "What is this?")).toBe(true);
+    // (the user, 2026-12-29: お茶 is "tea, green tea")
+    expect(toldApart("お茶", "紅茶", "I drink tea.")).toBe(false);
+    expect(toldApart("お茶", "紅茶", "Is this green tea or black tea?")).toBe(true);
+    expect(toldApart("紅茶", "お茶", "I drink black tea.") && toldApart("お茶", "コーヒー", "I drink tea.")).toBe(true);
   });
   it("offers another form of a verb only when the English shows which", () => {
     expect(otherForm("行きます", "行きました", "I go to the station.", false)).toBe(true);
@@ -94,7 +98,8 @@ describe("the wrong answers of a lesson", () => {
         const x = kit.build(s, heard);
         const spare = spares(s, x.kind === "build" ? x.tiles : []);
         expect(spare.length).toBe(3);
-        expect(spare.some((t) => ["それ", "あれ", "どれ"].includes(t)), `${s.ja} ${spare.join(" ")}`).toBe(true);
+        // (これじゃないです。それをおねがいします。 has それ beside これ already, as one of its own tiles)
+        expect([...s.tiles, ...spare].some((t) => ["それ", "あれ", "どれ"].includes(t)), `${s.ja} ${spare.join(" ")}`).toBe(true);
       }
   });
 

@@ -15,6 +15,16 @@ import { inTurns } from "./turns";
  * held up (a town's batches take some 70 ms together). Each piece in a batch (a tile's part, a copy of a tree) is left out when it is off screen.
  */
 
+/** How far a tile's ground runs over its edges (metres). */
+const LAP = 0.02;
+
+/** Makes a tile's ground a little wider than the tile. Each file rounds its own points, so the edges of two tiles are
+ * some millimetres apart, and the bright sky showed between them as a thin line along the ground. */
+export function widened([x0, z0, x1, z1]: TileInfo["rect"]) {
+  const [w, d] = [1 + (2 * LAP) / (x1 - x0), 1 + (2 * LAP) / (z1 - z0)];
+  return new THREE.Matrix4().makeScale(w, 1, d).setPosition(((x0 + x1) / 2) * (1 - w), 0, ((z0 + z1) / 2) * (1 - d));
+}
+
 export type TileInfo = { id: string; file: string; rect: [number, number, number, number]; bytes?: number };
 /** Where one copy stands: x, y, z, turn about the vertical, scale, variant. */
 type Copy = [number, number, number, number, number, number];
@@ -44,6 +54,8 @@ export type WorldOptions = {
   showing: () => boolean;
   /** Whether what is asked of the map waits for its tiles (a drag): the batches are then made in fewer frames. */
   awaited: () => boolean;
+  /** Gets ready what the materials (by name) of a file that has come in need, before the file is put on the map. */
+  paint?: (materials: Set<string>) => Promise<void>;
   /** What is slow in dressing a material for the first time, in steps, done before its batch is made. */
   prepare: (material: THREE.Material) => Iterable<unknown>;
   /** Prepares a drawn mesh (its material, shadows); called again for each new batch of the same material. */
@@ -98,11 +110,21 @@ export function createWorld(o: WorldOptions) {
     return parts;
   };
 
+  const painted = async (gltf: GLTF) => {
+    const names = new Set<string>();
+    gltf.scene.traverse((m) => {
+      if ((m as THREE.Mesh).isMesh) names.add(((m as THREE.Mesh).material as THREE.Material).name);
+    });
+    await o.paint?.(names);
+    return gltf;
+  };
+
   // ---- the kit: kind__variant → its parts
   const kit = new Map<string, Part[]>();
   let kitReady: Promise<void> | undefined;
   const getKit = () =>
     (kitReady ??= load(o.kit)
+      .then(painted)
       .then((gltf) => {
         for (const node of gltf.scene.children) kit.set(node.name, partsOf(node));
         dirty = true;
@@ -314,12 +336,14 @@ export function createWorld(o: WorldOptions) {
   // ---- the tiles
   function start(t: Tile) {
     t.ready = load(t.info.file)
+      .then(painted)
       .then((gltf) => {
         bytes += t.info.bytes ?? 0;
         gltf.scene.traverse((m) => {
           if (typeof m.userData.kit === "string") t.copies = JSON.parse(m.userData.kit);
         });
         t.parts = partsOf(gltf.scene);
+        for (const p of t.parts) if (p.material.name === "ground") p.matrix.premultiply(widened(t.info.rect));
         dirty = true;
       })
       .catch((e) => {

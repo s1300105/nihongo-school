@@ -10,7 +10,13 @@ const { chromium } = require("playwright-core"),
   const walk = process.argv.includes("--walk");
   const fine = process.argv.includes("--fine");
   if (fine && !walk) throw Error("--fine requires --walk");
-  const quality = process.argv.includes("--low") ? "low" : "high";
+  if (process.argv.includes("--medium") && process.argv.includes("--low"))
+    throw new Error("Choose one quality");
+  const quality = process.argv.includes("--low")
+    ? "low"
+    : process.argv.includes("--medium")
+      ? "medium"
+      : "high";
   const harbor = process.argv.includes("--harbor");
   const summer = [
     "harbor",
@@ -116,6 +122,7 @@ const { chromium } = require("playwright-core"),
               "--market-27",
               "--resume",
               "--low",
+              "--medium",
               "--vulkan",
               "--mobile",
               "--markers",
@@ -125,7 +132,7 @@ const { chromium } = require("playwright-core"),
         ))
   )
     throw Error(
-      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low] [--first-load=metres [--stop=1..9] | --resume] [--towns=name,name] [--markers [--phone=orientation-percent]] [--walk [--fine]]",
+      "Expected --n4-scan or --n5-scan world out [--vulkan] [--mobile] [--low | --medium] [--first-load=metres [--stop=1..9] | --resume] [--towns=name,name] [--markers [--phone=orientation-percent]] [--walk [--fine]]",
     );
   if (!out || out.startsWith("--"))
     throw Error(
@@ -319,7 +326,7 @@ const { chromium } = require("playwright-core"),
             );
             b.onLoad({ filter: /.*/, namespace: "ui" }, () => ({
               contents:
-                "const f=()=>null;export default f;export const useRouter=()=>({prefetch:()=>{}});export {f as KappaShow,f as prefetchShow,f as prepareSpeech,f as Furigana,f as Users,f as Volume2,f as speak,f as stopSpeaking,f as ArrowLeft,f as ArrowRight,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
+                "const f=()=>null;export default f;export const useRouter=()=>({prefetch:()=>{}});export {f as LessonCode,f as KappaShow,f as prefetchShow,f as prepareSpeech,f as Furigana,f as Users,f as Volume2,f as speak,f as stopSpeaking,f as ArrowLeft,f as ArrowRight,f as beginTrip,f as endTrip,f as tripInto,f as tripOver,f as ArrivalGreeting,f as Check,f as Lock,f as LogOut,f as Map,f as MoreHorizontal,f as Play,f as Star,f as btn,f as Mascot,f as prefetchMascot,f as RoadTalk,f as RegionOverview,f as TownMovie}",
             }));
             b.onResolve({ filter: /^@\/lib/ }, (a) => ({
               path: base + a.path.slice(1) + ".ts",

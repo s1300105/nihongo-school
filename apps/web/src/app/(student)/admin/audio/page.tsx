@@ -7,7 +7,7 @@ import { BUILT_RANKS, isBuiltRank, TOWNS } from "@/lib/journey";
 import { loadDoubtCounts, loadRecordings, loadWordRecordings, searchRecordings, type Show, SHOWS } from "@/lib/server/admin-audio";
 import { ListenPlayer } from "./player";
 
-const SHOW_LABEL: Record<Show, string> = { doubt: "怪しい録音だけ", all: "Town の全部", made: "Lesson が組み立てる文", words: "辞書の単語" };
+const SHOW_LABEL: Record<Show, string> = { doubt: "怪しい録音だけ", all: "Town の全部", made: "読みの問題の選択肢", words: "辞書の単語" };
 const SHOW_NOTE: Record<Show, string> = {
   doubt: "AI の点検で、読みや声の高低が怪しいと出た録音です。",
   all: "Town の Lesson・電話・出会い・単語カードで鳴る録音の全部です。かな1文字の録音も入っています。",

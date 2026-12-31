@@ -135,9 +135,9 @@ for n in range(540):
             pill(510, 1480, 266, 90, gold)
             label(510, 1470, "¥300", 63, ink)
     else:
-        label(510, 1165, "Try the next call in", 78, ink, 788)
-        pill(510, 1370, 752, 142, ink)
-        label(510, 1359, "Nihongo School", 77, mint, 680)
+        label(510, 1155, "Try the next call in", 65, ink, 788)
+        label(510, 1305, "Kappily", 130, ink, 680)
+        label(510, 1460, "Learn Japanese", 55, "#087158", 680)
     enc.stdin.write(im.tobytes())
 enc.stdin.close()
 actor.stdout.close()

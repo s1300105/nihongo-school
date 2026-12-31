@@ -7,7 +7,7 @@
     "たくさん": ["a lot, many, much", "お弁当にご飯がたくさんあります。", "There's a lot of rice in the bento."],
     "半分": ["half; halfway", "りんごを半分に切ります。", "I'll cut the apple in half."],
     "切る": ["to cut", "たぬきさんはりんごを切ります。", "Tanuki cuts the apple."],
-    "後": ["after; later", "ご飯の後で、お茶を飲みます。", "After the meal, we drink green tea."],
+    "後": ["after; later", "ご飯の後で、お茶を飲みます。", "After the meal, we drink tea."],
     "グラム": ["gram", "このお菓子は五百グラムです。", "These sweets weigh 500 grams."],
     "キログラム": ["kilogram", "たぬきさんの荷物は十キログラムです。", "Tanuki's luggage weighs 10 kilograms."]
   },
@@ -25,7 +25,7 @@
     ["十二時にお弁当を食べます。", "We eat our bento at 12:00.", ["お弁当を十二時に食べます。"]],
     ["今日のお弁当は何ですか。", "What is today's bento?"],
     ["はい、いただきます。", "Yes, I'll have some, thank you."],
-    ["お茶ですか。いただきます。", "Green tea? I'll have some, thank you."],
+    ["お茶ですか。いただきます。", "Tea? I'll have some, thank you."],
     ["お弁当です。いただきます。", "Here's the bento. Let's eat!"],
     ["ごちそうさまでした。おいしかったです。", "Thank you for the meal. It was delicious."],
     ["きつねさん、お弁当、ごちそうさまでした。", "Kitsune, thank you for the bento meal."],
@@ -48,7 +48,7 @@
     ["ナイフで切ってください。", "Please cut it with a knife."],
     ["パンを切りましょうか。", "Shall I cut the bread?"],
     ["かっぱさんはナイフで手を切りました。", "Kappa cut his hand with a knife.", ["かっぱさんは手をナイフで切りました。"]],
-    ["ご飯の後で、お茶を飲みます。", "After the meal, we drink green tea.", ["お茶をご飯の後で飲みます。"]],
+    ["ご飯の後で、お茶を飲みます。", "After the meal, we drink tea.", ["お茶をご飯の後で飲みます。"]],
     ["お弁当を食べたあとで、少し休みます。", "After eating our bento, we rest a little.", ["お弁当を食べたあとで、ちょっと休みます。"]],
     ["食べたあとで、神社に行きましょう。", "Let's go to the shrine after we eat."],
     ["りんごを切ったあとで、手を洗いました。", "After cutting the apple, I washed my hands."],
@@ -57,7 +57,7 @@
     ["山に登ったあとで、温泉に入りたいです。", "After climbing the mountain, I want to get in a hot spring."],
     ["朝ご飯を食べたあとで、村を出ました。", "We left the village after eating breakfast."],
     ["あとで電話をかけてください。", "Please call me later.", ["電話をあとでかけてください。"]],
-    ["お茶の後で、少し歩きましょう。", "After the green tea, let's walk a little.", ["お茶の後で、ちょっと歩きましょう。"]],
+    ["お茶の後で、少し歩きましょう。", "After the tea, let's walk a little.", ["お茶の後で、ちょっと歩きましょう。"]],
     ["きつねさん、ありがとうございます。いただきます。", "Thank you, Kitsune. Let's eat!"],
     ["ごちそうさまでした。魚がおいしかったです。", "Thank you for the meal. The fish was delicious."],
     ["たぬきさんの荷物は十キログラムです。", "Tanuki's luggage weighs 10 kilograms."],
@@ -65,7 +65,7 @@
     ["このお菓子は五百グラムです。", "These sweets weigh 500 grams."],
     ["肉を三百グラムください。", "300 grams of meat, please."],
     ["魚を五百グラム買いました。", "I bought 500 grams of fish."],
-    ["お弁当を食べたあとで、熱いお茶を飲みました。", "After eating my bento, I drank hot green tea."],
+    ["お弁当を食べたあとで、熱いお茶を飲みました。", "After eating my bento, I drank hot tea."],
     ["お弁当を冷蔵庫に入れました。", "I put the bento in the refrigerator.", ["冷蔵庫にお弁当を入れました。"]]
   ],
   "dialogue": [
@@ -84,7 +84,7 @@
   "homework": [
     ["お弁当を[食べる]あとで、休みます。", "食べた", "食べて", "After eating our bento, we rest.", "Before あとで the verb is always in the ta-form: 食べたあとで."],
     ["たぬきさんはりんごを[切ます]。", "切ります", "切るます", "Tanuki cuts the apple.", "切る looks like a る-verb, but it is a う-verb: 切ります, 切った."],
-    ["ご飯[を]後で、お茶を飲みます。", "の", "に", "After the meal, we drink green tea.", "A noun joins 後 with の: ご飯の後で."],
+    ["ご飯[を]後で、お茶を飲みます。", "の", "に", "After the meal, we drink tea.", "A noun joins 後 with の: ご飯の後で."],
     ["ごちそうさまでした。[おいしいです]。", "おいしかったです", "おいしくないです", "Thank you for the meal. It was delicious.", "The meal is over, so it is past: おいしかったです."],
     ["お弁当ですね。[ごちそうさまでした]。食べましょう。", "いただきます", "おやすみなさい", "It's the bento. Let's eat!", "いただきます is said before you eat; ごちそうさまでした is said after."]
   ],
@@ -104,7 +104,7 @@
       ["ごちそうさまでした。とてもおいしかったです。", "Thank you for the meal. It was really delicious."]
     ]},
     {"title": "What we did after lunch at the rest hut", "lines": [
-      ["お弁当を食べたあとで、お茶を飲みました。", "After eating our bento, we drank green tea."],
+      ["お弁当を食べたあとで、お茶を飲みました。", "After eating our bento, we drank tea."],
       ["たぬきさんはりんごを切りました。", "Tanuki cut an apple."],
       ["りんごを食べたあとで、少し休みました。", "After eating the apple, we rested a little."],
       ["一時に、神社に[行きます]。", "行きました", "行きましょう", "At 1:00 we went to the shrine.", "The title is about what we did, so this line is in the past too, like the lines before: 行きました."]

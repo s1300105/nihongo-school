@@ -15,7 +15,7 @@
   "grammar": {
     "G43": {
       "explain": "To invite someone, ask with ませんか: 行きませんか (won't you come? would you like to go?). It is a question in the “not” form, but it is a friendly, polite invitation. 一緒に (together) often goes with it: 一緒に行きませんか.",
-      "examples": [["一緒に散歩に行きませんか。", "Would you like to go for a walk together?"], ["お茶を飲みませんか。", "Won't you have some green tea?"]]
+      "examples": [["一緒に散歩に行きませんか。", "Would you like to go for a walk together?"], ["お茶を飲みませんか。", "Won't you have some tea?"]]
     },
     "G44": {
       "explain": "ましょう means “let's”: 行きましょう (let's go). Put it on the verb in place of ます: 行きます → 行きましょう. It is also the way to say yes to an invitation: 行きませんか。― はい、行きましょう。",
@@ -33,7 +33,7 @@
     ["かっぱさん、昨日はどこで遊びましたか。", "Kappa, where did you play yesterday?"],
     ["かっぱさんは毎日、公園で遊びます。", "Kappa plays in the park every day.", ["毎日、かっぱさんは、公園で遊びます。", "かっぱさんは公園で毎日遊びます。"]],
     ["公園は駅の近くですか。", "Is the park near the station?"],
-    ["公園でお茶を飲みます。", "I drink green tea in the park.", ["お茶を公園で飲みます。"]],
+    ["公園でお茶を飲みます。", "I drink tea in the park.", ["お茶を公園で飲みます。"]],
     ["公園は大きいですね。", "The park is big, isn't it?"],
     ["日本の映画が大好きです。", "I love Japanese movies."],
     ["毎月、友達と映画に行きます。", "I go to a movie with my friend every month.", ["友達と映画に毎月行きます。", "毎月映画に友達と行きます。", "友達と毎月映画に行きます。", "映画に毎月友達と行きます。", "映画に友達と毎月行きます。"]],
@@ -46,7 +46,7 @@
     ["公園に行きませんか。", "Would you like to go to the park?"],
     ["日曜日、映画に行きませんか。", "Would you like to go to a movie on Sunday?", ["映画に日曜日行きませんか。"]],
     ["一緒に音楽を聞きませんか。", "Would you like to listen to music together?", ["音楽を一緒に聞きませんか。"]],
-    ["お茶を飲みませんか。", "Won't you have some green tea?"],
+    ["お茶を飲みませんか。", "Won't you have some tea?"],
     ["公園で遊びませんか。", "Do you want to play in the park?"],
     ["公園に行きましょう。", "Let's go to the park."],
     ["一緒に行きましょう。", "Let's go together."],
@@ -75,13 +75,13 @@
     ["you", "はい、行きましょう。どこに行きますか。", "Yes, let's go. Where are we going?"],
     ["kitsune", "この道をまっすぐ行きます。公園がありますよ。", "We go straight along this path. There's a park."],
     ["kappa", "公園で遊びましょう！", "Let's play in the park!"],
-    ["you", "公園でお茶を飲みませんか。", "Would you like to drink green tea in the park?"],
+    ["you", "公園でお茶を飲みませんか。", "Would you like to drink tea in the park?"],
     ["kitsune", "ええ、飲みましょう。", "Yes, let's."]
   ],
   "questions": [
     ["What does Kitsune invite you to do?", "Go for a walk", "Go to a movie", "Listen to music"],
     ["What does Kappa want to do in the park?", "Play", "Rest", "Drink coffee"],
-    ["What do you suggest doing in the park?", "Drinking green tea", "Eating lunch", "Listening to music"]
+    ["What do you suggest doing in the park?", "Drinking tea", "Eating lunch", "Listening to music"]
   ],
   "homework": [
     ["公園[に]遊びます。", "で", "を", "I play in the park.", "pair: で:place / に:to"],

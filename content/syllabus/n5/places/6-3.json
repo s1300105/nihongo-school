@@ -5,7 +5,7 @@
     "お兄さん": ["older brother (someone else's)", "お兄さんは学生ですか。", "Is your older brother a student?"],
     "お姉さん": ["older sister (someone else's)", "お姉さんはどこに住んでいますか。", "Where does your older sister live?"],
     "おじいさん": ["grandfather; old man", "おじいさんは船が大好きです。", "Grandpa loves boats."],
-    "おばあさん": ["grandmother; old woman", "おばあさんのお茶はおいしいですね。", "Grandma's green tea is delicious, isn't it?"],
+    "おばあさん": ["grandmother; old woman", "おばあさんのお茶はおいしいですね。", "Grandma's tea is delicious, isn't it?"],
     "おじさん": ["uncle; man (middle-aged)", "おじさんは医者です。", "My uncle is a doctor."],
     "おばさん": ["aunt; woman (middle-aged)", "おばさんは町に住んでいます。", "My aunt lives in the town."],
     "洋服": ["Western clothes; clothes", "新しい洋服が欲しいです。", "I want some new clothes."],
@@ -30,12 +30,12 @@
     ["あの家族のお姉さんは店の人です。", "The older sister in that family works at a shop."],
     ["お姉さんにこの写真を見せてください。", "Please show this photo to your older sister.", ["この写真をお姉さんに見せてください。"]],
     ["お姉さんも日本語が上手ですね。", "Your older sister is good at Japanese too, isn't she?"],
-    ["きつねさんは、お姉さんの名前を知っています。", "Kitsune knows your older sister's name."],
+    ["中村さんは、あの家族のお姉さんの名前を知っています。", "Nakamura knows the name of the older sister in that family."],
     ["おじいさんとおばあさんは、ここに住んでいます。", "Grandpa and Grandma live here.", ["おばあさんとおじいさんは、ここに住んでいます。"]],
     ["おじいさんは毎朝、船を洗います。", "Grandpa washes the boat every morning.", ["おじいさんは船を毎朝洗います。", "毎朝、おじいさんは船を洗います。"]],
     ["おじいさんは新聞を読みます。", "Grandpa reads the newspaper."],
     ["おじいさんと一緒に船を待ちました。", "I waited for the boat with Grandpa.", ["船をおじいさんと一緒に待ちました。", "一緒におじいさんと船を待ちました。", "おじいさんと船を一緒に待ちました。"]],
-    ["おばあさんはお茶とお菓子を並べました。", "Grandma set out green tea and sweets.", ["おばあさんはお菓子とお茶を並べました。"]],
+    ["おばあさんはお茶とお菓子を並べました。", "Grandma set out tea and sweets.", ["おばあさんはお菓子とお茶を並べました。"]],
     ["おばあさん、ありがとうございます。", "Thank you, Grandma."],
     ["おばあさんは料理が上手です。", "Grandma is good at cooking."],
     ["雨ですから、おばあさんとここで待ちます。", "It's raining, so I'll wait here with Grandma.", ["雨ですから、ここでおばあさんと待ちます。"]],
@@ -73,7 +73,7 @@
     ["kitsune", "そうです。「私の兄」です。「私のお兄さん」じゃないですよ。", "That's right. It's “my ani”, not “my oniisan”."],
     ["kitsune", "ご両親はどこに住んでいますか。", "Where do your parents live?"],
     ["you", "国に住んでいます。", "They live in my home country."],
-    ["kitsune", "そうですか。おばあさんのお茶を飲みましょう。", "I see. Let's have some of Grandma's green tea."]
+    ["kitsune", "そうですか。おばあさんのお茶を飲みましょう。", "I see. Let's have some of Grandma's tea."]
   ],
   "questions": [
     ["Which word does Kitsune say to use for your own older brother?", "兄", "お兄さん", "弟"],
@@ -99,7 +99,7 @@
     {"title": "The boatman's parents", "lines": [
       ["おじいさんとおばあさんは、ここに住んでいます。", "Grandpa and Grandma live here."],
       ["ふたりは船の人の[兄弟]です。", "両親", "おじさん", "They are the boatman's parents.", "The title says they are the boatman's parents, so it is 両親; 兄弟 are brothers and sisters."],
-      ["おばあさんのお茶はおいしいです。", "Grandma's green tea is delicious."],
+      ["おばあさんのお茶はおいしいです。", "Grandma's tea is delicious."],
       ["おじいさんは船が大好きです。", "Grandpa loves boats."]
     ]},
     {"title": "My friend's brother and sister", "lines": [

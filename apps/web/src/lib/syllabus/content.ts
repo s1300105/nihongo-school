@@ -7,6 +7,9 @@
  *   grammar:   { "<G..>": { "explain": "...", "examples": [[ja, en], [ja, en]], "lesson"?: 1 | 2 } }
  *              every grammar point of the place; "lesson" moves it from its usual lesson (e.g. 〜ます with lesson 1's verbs)
  *   sentences: [[ja, en] | [ja, en, [other accepted ja, ...]]]                                 at least MIN_SENTENCES
+ *   talks:     [{ scene, who, turns: [[line_ja, line_en, reply_ja, hint_en, scene_en?] × 2], end: [ja, en] }]
+ *              (docs/教材の構成.md, 3.8): who says each line and you reply with one of the sentences; scene is one line in
+ *              English on where you are (a turn's own: what happens in between); hint tells what to answer
  *   practice:  1 to 7                                                                           lessons of practice alone between
  *              lessons 2 and 3 (lib/lesson/order.ts): the more there are, the more sentences each word needs (practiceUses)
  *   dialogue:  [[speaker, ja, en, ("turn"|"wrong")?]]                                                          the scene that ends lesson 3
@@ -54,10 +57,11 @@ export const MIN_USES = { use: 3, know: 1, grammar: 3 };
 export const AIM = { otherSentences: { use: 3, know: 2 }, newWords: 4 };
 
 /** The sentences each word needs, besides its card's example, at a place with `practice` lessons of practice alone: the
- * least, and what to aim for (words to know only: half). */
+ * least, and what to aim for (words to know only: half). The least is low, for a natural sentence comes before their
+ * number (docs/教材の構成.md, 3.7; the user, 2026-12-27: 12 before, which トイレ has not at that point of the course). */
 export const practiceUses = (practice: number, tier: "use" | "know") => {
   const half = (n: number) => (tier === "know" ? Math.ceil(n / 2) : n);
-  return { least: half(5 + practice), aim: half(6 + 2 * practice) };
+  return { least: half(4), aim: half(6 + 2 * practice) };
 };
 
 export type PlaceItem = {
@@ -89,6 +93,7 @@ export type PlaceFile = {
   words?: Record<string, [string, string, string]>;
   grammar?: Record<string, { explain: string; examples: [string, string][]; lesson?: 1 | 2 }>;
   sentences?: ([string, string] | [string, string, string[]])[];
+  talks?: { scene: string; who: string; turns: ([string, string, string, string] | [string, string, string, string, string])[]; end: [string, string] }[];
   practice?: number;
   dialogue?: ([string, string, string] | [string, string, string, string])[];
   questions?: [string, string, string, string][];
@@ -113,7 +118,7 @@ export type BuiltCallLine =
   | { who: "you"; ja: string; task: string; answers: string[]; wrong: string[]; /** the wrong answers and their readings, for judging what is said (older content: none) */ wrongSaid?: string[]; /** parts every answer says, with their readings: what leaves one out is not the line (older content: none) */ needs?: [string, string][] };
 export type BuiltCall = { from: Caller; about: string; new: { word: string; meaning: string }[]; lines: BuiltCallLine[] };
 
-export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[] };
+export type Tagged = { problems: Problem[]; words: string[]; grammar: string[][]; tiles: string[]; surfaces?: [string, string][]; readings?: string[]; /** the whole text in kana (六百円 is ろっぴゃくえん, its tiles 六 and 百円 are not) */ reading?: string };
 /** Tags a text for a place: what it uses before the place teaches it, its syllabus words and grammar, its tiles. */
 export type Tagger = (text: string, seq: number) => Promise<Tagged>;
 
@@ -123,7 +128,7 @@ export type BuiltWord = {
   reading: string;
   meaning: string;
   tier: "use" | "know";
-  lesson: 1 | 2;
+  lesson: number; // 1 or 2; shared out over more at a place taught by lib/lesson/rules.ts
   ja: string;
   en: string;
   picture?: string;
@@ -176,6 +181,12 @@ export type GrammarDetail = {
 /** Where a word's picture is served from (apps/web/public/words/<code>.webp), when it has one. */
 export const picturePath = (code: string) => `/words/${code}.webp`;
 export type BuiltSentence = { ja: string; en: string; accepted: string[]; tiles: string[]; words: string[]; grammar: string[][] };
+/** A talk you answer twice: who with, where you are, each line with your reply (one of the sentences) and what to answer
+ * (`hint`), the line that ends it, and all it uses. */
+export type BuiltTalk = { who: string; scene: string; turns: { ja: string; en: string; reply: string; hint: string; scene?: string }[]; end: { ja: string; en: string }; words: string[]; grammar: string[][] };
+/** The longest scene and hint of a reply: two lines each on a phone. */
+export const MAX_SCENE = 80;
+const MAX_HINT = 60;
 /** English as a choice question tells it apart: case, punctuation, articles and Mr./Ms. aside. */
 export const sameEnglish = (en: string) =>
   en
@@ -266,12 +277,13 @@ export type BuiltPlace = {
   grammar: {
     code: string;
     label: string;
-    lesson: 1 | 2;
+    lesson: number;
     explain: string;
     examples: { ja: string; en: string }[];
     detail?: { form: string[]; points: string[]; examples: { ja: string; en: string; note?: string }[]; mistakes: { wrong: string; right: string; why: string }[] };
   }[];
   sentences: BuiltSentence[];
+  talks?: BuiltTalk[];
   practice?: number; // lessons of practice alone (lib/lesson/order.ts)
   dialogue: { who: string; ja: string; en: string; words: string[]; grammar: string[][]; turn?: boolean; wrong?: boolean }[];
   questions?: { question: string; right: string; wrong: string[] }[];
@@ -539,6 +551,41 @@ export async function buildPlace(
     for (const c of mine) uses.set(c, (uses.get(c) ?? 0) + 1);
     if (t.tiles.length < 2) errors.push(`${where} 例文「${ja}」が短すぎる（並べ替えにできない）`);
     built.sentences.push({ ja, en, accepted, tiles: t.tiles, words: t.words, grammar: t.grammar });
+  }
+  // Talks: two lines of someone's and your reply to each (docs/教材の構成.md, 3.8).
+  const replied = new Set<string>();
+  for (const [k, t] of (file.talks ?? []).entries()) {
+    const bad = (why: string) => errors.push(`${where} 会話 ${k + 1}：${why}`);
+    const sceneOk = (x: string | undefined) => !!x?.trim() && x.length <= MAX_SCENE;
+    if (!(CALLERS as readonly string[]).includes(t.who)) bad(`話し手「${t.who}」がいない`);
+    if (!sceneOk(t.scene)) bad(`場面は英語 1 行（${MAX_SCENE} 字まで）`);
+    if (t.turns?.length !== 2) bad("やり取りは 2 回");
+    const words = new Set<string>();
+    const grammar: string[][] = [];
+    const uses = async (ja: string) => {
+      const x = await checked(ja, `会話 ${k + 1} の相手のせりふ`);
+      x.words.forEach((w) => words.add(w));
+      grammar.push(...x.grammar);
+    };
+    for (const [ja, en, reply, hint, scene] of t.turns ?? []) {
+      const s = built.sentences.find((x) => x.ja === reply);
+      if (!s) bad(`返事「${reply}」が例文にない`);
+      else {
+        s.words.forEach((w) => words.add(w));
+        grammar.push(...s.grammar);
+        if (s.tiles.length < 3) bad(`返事「${reply}」が短すぎる（並べ替えにできない）`);
+      }
+      if (replied.has(reply)) bad(`返事「${reply}」が 2 回ある`);
+      replied.add(reply);
+      if (!hint?.trim() || hint.length > MAX_HINT) bad(`返事「${reply}」のヒントは英語 1 行（${MAX_HINT} 字まで）`);
+      if (reply.startsWith("すみません、") && !/excuse me/i.test(hint ?? "")) bad(`返事「${reply}」：「すみません」から始まる返事は、ヒントに Excuse me と書く`);
+      if (scene !== undefined && !sceneOk(scene)) bad(`2 回目の場面は英語 1 行（${MAX_SCENE} 字まで）`);
+      if (!en?.trim()) bad(`せりふ「${ja}」の英語がない`);
+      await uses(ja);
+    }
+    if (!t.end?.[0]?.trim() || !t.end[1]?.trim()) bad("終わりのせりふと英語がない");
+    else await uses(t.end[0]);
+    (built.talks ??= []).push({ who: t.who, scene: t.scene, turns: (t.turns ?? []).map(([ja, en, reply, hint, scene]) => ({ ja, en, reply, hint, ...(scene ? { scene } : {}) })), end: { ja: t.end?.[0] ?? "", en: t.end?.[1] ?? "" }, words: [...words], grammar });
   }
   const minSentences = teachesKana ? MIN_SENTENCES_KANA : MIN_SENTENCES;
   if ((file.sentences ?? []).length < minSentences) errors.push(`${where} 例文が ${(file.sentences ?? []).length} 文（${minSentences} 文以上必要）`);
@@ -835,19 +882,19 @@ async function buildCall(
       const readings: string[] = [];
       for (const a of answers) {
         const t = await checked(a, kind === "call" ? "電話の答え" : "出会いの答え", allow);
-        if (t.readings?.length) readings.push(t.readings.join(""));
+        if (t.readings?.length) readings.push((t.reading ?? t.readings.join("")));
       }
       const wrongReadings: string[] = [];
       for (const w of wrong) {
         const t = await checked(w, kind === "call" ? "電話の違う答え" : "出会いの違う答え", allow);
-        if (t.readings?.length) wrongReadings.push(t.readings.join(""));
+        if (t.readings?.length) wrongReadings.push((t.reading ?? t.readings.join("")));
       }
       // a part of the line that every answer says (見てみます of ありがとう。見てみます。): saying the rest is not enough
       const parts = (s: string) => s.split(/[。、！？!?]/).map((p) => p.trim()).filter(Boolean);
       const needs: [string, string][] = [];
       for (const part of parts(ja).filter((p) => p.length >= 3 && answers.every((a) => parts(a).includes(p)))) {
         const t = await read(part);
-        needs.push([part, t.readings?.length ? t.readings.join("") : part]);
+        needs.push([part, t.readings?.length ? (t.reading ?? t.readings.join("")) : part]);
       }
       lines.push({ who: "you", ja, task, answers: [...new Set([...answers, ...readings])], wrong, wrongSaid: [...new Set([...wrong, ...wrongReadings])], ...(needs.length ? { needs } : {}) });
     } else {

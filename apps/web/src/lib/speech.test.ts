@@ -47,6 +47,16 @@ describe("speechLines", () => {
   });
 });
 
+describe("speechLines for Kappa's notebook", () => {
+  it("has the right sentence of each homework and translation page, which has a Listen button", () => {
+    const said = speechLines([
+      { words: [], grammar: [], sentences: [], dialogue: [], homework: [{ ja: "あそこの店は安いです。" }], translate: [{ ja: "これは百円です。" }] },
+    ]).map((l) => `${l.voice}|${l.text}`);
+    expect(said).toContain("nanami|あそこの店は安いです。");
+    expect(said).toContain("nanami|これは百円です。");
+  });
+});
+
 describe("speechLines under a picture", () => {
   it("says これは X です only for things (as lib/lesson/kit.ts asks it: nouns, or words with no part of speech)", () => {
     const lines = speechLines([

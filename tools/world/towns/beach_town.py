@@ -15,10 +15,11 @@ def ground_colour(x, z, h):
     return c.lerp(Vector(hexcol("#fff0ce")[:3]), 0.76*sand)
 
 
-def canopy(x, z, r=1.48, h=2.25, offset=0):
+def canopy(x, z, r=1.48, h=2.25, offset=0, dz=0):
     # Keep the original beach plot reserved even when the shade moves aside.
     OCC.append((x, z, r))
     x += offset
+    z += dz
     y = height(x, z)
     cylinder("bamboo", "timber", 0.055, h, (x, z, y), segs=8)
     for i in range(12):
@@ -71,14 +72,15 @@ def ice_flag(x, z, reserve=True):
         OCC.append((x+0.7, z, 1.1))
 
 
-def bench(x, z):
+def bench(x, z, dz=0):
+    OCC.append((x, z, 1.45))
+    z += dz
     y = height(x, z)
     for d in (-1, 1):
         box("leg", "wood_dark", (0.16, 0.63, 0.46), (x+d*1.1, z, y+0.2))
     box("engawa", "wood", (2.75, 0.84, 0.15), (x, z, y+0.48), bevel=0.04)
     box("felt", "hibiscus", (2.2, 0.85, 0.06), (x, z, y+0.58), bevel=0.05)
     cylinder("cup", "rice", 0.1, 0.18, (x+0.72, z, y+0.61))
-    OCC.append((x, z, 1.45))
 
 
 def teahouse(x, z):
@@ -118,8 +120,10 @@ def shell(x, z, s):
 def dress_beach_town():
     for x,z in [(-32,-4), (29,-3)]:
         teahouse(x,z)
-        canopy(x-5,z+1, r=1.15, h=1.85)
-        bench(x-5,z+2)
+        # Keep the first bend clear at eye level.
+        dz = 2.7 if x < 0 else 0
+        canopy(x-5,z+1, r=1.15, h=1.85, dz=dz)
+        bench(x-5,z+2, dz=dz)
         ice_flag(x+3.55,z+2)
     for x,z in [(-47,-7),(-41,-8),(-26,0),(-2,-7),(12,-8),(35,-6),(45,-8),(48,2)]:
         offset = {-47: -1, -41: 1.06}.get(x, 0)
@@ -194,4 +198,10 @@ def dress_beach_town():
         cylinder("cup", "rice", 0.13, 0.21, (px, z+0.79, y+0.95), r2=0.23)
         blob("ice", key, 0.21, (px, z+0.79, y+1.18), sub=2)
     ice_flag(-42.53, -6.91, reserve=False)
+    random.setstate(state)
+
+    # A small fan of scallops on the shell beach, away from the path.
+    state = random.getstate()
+    for x, z, size in [(-3.65, 1.9, 0.39), (-2.35, 1.4, 0.32), (-2.8, 2.6, 0.25)]:
+        shell(x, z, size)
     random.setstate(state)

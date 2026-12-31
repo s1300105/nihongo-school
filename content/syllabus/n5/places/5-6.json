@@ -45,7 +45,7 @@
     ["スポーツが好きですか。", "Do you like sports?"],
     ["どのスポーツが好きですか。", "Which sport do you like?"],
     ["テレビでスポーツを見ます。", "I watch sports on TV.", ["スポーツをテレビで見ます。"]],
-    ["日本の料理はおいしいです。", "Japanese food is delicious."],
+    ["日本の料理はおいしいです。", "Japanese food is delicious.", ["日本の食べ物はおいしいです。"]],
     ["晩ご飯の料理を作ります。", "I'll cook dinner."],
     ["料理が好きですか。", "Do you like cooking?"],
     ["毎晩テレビを見ます。", "I watch TV every night.", ["テレビを毎晩見ます。"]],

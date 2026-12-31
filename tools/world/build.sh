@@ -20,10 +20,16 @@ mkdir -p "$out"
 for f in "$raw"/*.glb; do
   ${GLTF_TRANSFORM:-npx --yes @gltf-transform/cli@4.5.1} meshopt --quantize-texcoord 16 "$f" "$out/$(basename "$f")" >/dev/null
 done
-node tools/world/ground/reduce.js "$raw/region.json" "$out"/tile-*.glb
+# The pond has more protected shoreline. Keep the geometric limits identical.
+color_limit=0.01
+if [[ "$region" == n5-pond ]]; then color_limit=0.015; fi
+GROUND_COLOR_LIMIT="$color_limit" node tools/world/ground/reduce.js "$raw/region.json" "$out"/tile-*.glb
 # Preserve the surface while tightening the bounds used by BatchedMesh.
-node tools/world/ground/batches.js "$out"/kit.glb "$out"/tile-*.glb
+WORLD_REGION="$region" node tools/world/ground/batches.js "$out"/kit.glb "$out"/tile-*.glb
 node tools/world/ground/batches.js --trim "$out"/tile-*.glb
+case "$region" in
+  n5-shrine|n5-onsen) node tools/world/ground/batches.js --shade "$out"/tile-*.glb ;;
+esac
 python3 - "$out" "$raw/region.json" <<'PY'
 import hashlib, json, os, sys
 out, src = sys.argv[1], sys.argv[2]
@@ -43,7 +49,5 @@ PY
 dest="apps/web/public/world/${region}"
 mkdir -p "$dest"
 cp "$out"/*.glb "$out/region.json" "$dest/"
-for f in "$dest"/{tile-*,kit.*}.glb; do
-  if [[ -f "$f" && ! -f "$out/${f##*/}" ]]; then rm "$f"; fi
-done
+# Older manifests still reference previous hashes.
 ls -l "$dest"

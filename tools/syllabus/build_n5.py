@@ -94,6 +94,7 @@ FIX = {
 # written_reading (after FIX) -> meaning_en. The source list's meaning is wrong for a learner, mistyped, or carries
 # dictionary marks. The meanings follow the place files (content/syllabus/n5/places/).
 MEANING = {
+    "お茶_おちゃ": "tea, green tea",
     # American spelling, and the meanings the lessons teach (docs/教材の書き方.md, 3 節)
     "八百屋_やおや": "fruit and vegetable shop",
     "よろしくおねがいします_よろしくおねがいします": "I look forward to getting to know you; thank you in advance",
@@ -187,6 +188,7 @@ ADD = [
     ("祭り", "まつり", "noun", "festival", "use", "場面の語"),
     ("花火", "はなび", "noun", "fireworks", "use", "場面の語"),
     ("温泉", "おんせん", "noun", "hot spring", "use", "場面の語"),
+    ("〜杯", "はい", "suffix", "(counter for cups and glasses)", "use", "数え方"),
 ]
 
 # Grammar teaching points: (draft id, pattern, meaning, example, example_en, source pattern in grammar.csv or "").

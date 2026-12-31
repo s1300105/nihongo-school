@@ -18,7 +18,9 @@ import type { Exercise } from "@/lib/lesson/build";
 import { lessonCode, placeCode } from "@/lib/lesson/code";
 import { lessonOrder, MAX_PRACTICE, practiceIndex } from "@/lib/lesson/order";
 import { buildPlaceLesson, type PlaceData } from "@/lib/lesson/place";
-import { buildSetLesson, inSetShape } from "@/lib/lesson/set";
+import { explainedAt } from "@/lib/lesson/explain";
+import { inSetShape, shareOut, taughtBy } from "@/lib/lesson/rules";
+import { buildSetLesson } from "@/lib/lesson/set";
 import { buildPracticeLesson } from "@/lib/lesson/practice";
 import { buildPlace } from "@/lib/syllabus/content";
 import { earlierPlaces, kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCategories } from "@/lib/syllabus/offline";
@@ -61,7 +63,7 @@ function textsOf(x: Exercise): Seen[] {
       // (a kana word to read is a reading drill: its meaning comes with the answer)
       if (x.promptJa && !(x.label === "How do you read this?" && !/[\u4e00-\u9fff]/.test(x.prompt))) add(x.prompt, `choice “${x.label}”: prompt`);
       // (readings are kana spellings of taught words: tagged alone they are misread, so they are left out)
-      if (x.optionsJa && !x.label.startsWith("How do you read")) for (const o of x.options) add(o, `choice “${x.label}”: option`);
+      if (x.optionsJa && !x.asksReading) for (const o of x.options) add(o, `choice “${x.label}”: option`);
       break;
     case "listen":
       for (const o of x.options) add(o, "listen: option");
@@ -118,7 +120,7 @@ async function main() {
   for (const [town, number, file] of placeFiles(RANK)) {
     const place = places.find((p) => p.town === town && p.number === number)!;
     const { built: b } = await buildPlace(place, file, tag, { pictures, categories, ...notes, kanaBefore: kanaBefore(places, place.seq) });
-    built.push({ seq: place.seq, content: b, town, number });
+    built.push({ seq: place.seq, content: inSetShape(RANK, town, everyPractice ? MAX_PRACTICE : (b.practice ?? 0)) ? shareOut(b) : b, town, number });
   }
   const labelOf = new Map(syllabus.items.map((i) => [i.code, `${i.label}`]));
   // The rank before this one (N5, for N4) is taught in full before its first place, all with lessons.
@@ -137,15 +139,15 @@ async function main() {
     if (TOWN !== null && p.town !== TOWN) continue;
     const before = new Set([...lower, ...places].filter((x) => x.seq < p.seq).flatMap((x) => x.items.map((it) => it.code)));
     const earlier = built.slice(Math.max(0, i - 8), i);
-    const practice = everyPractice && !p.content.kana?.length ? MAX_PRACTICE : (p.content.practice ?? 0);
+    const practice = everyPractice && !p.content.kana?.length && !inSetShape(RANK, p.town, p.content.practice ?? 0) ? MAX_PRACTICE : (p.content.practice ?? 0);
     // (words of earlier places come back too: all wait alike)
     const waiting = new Map(earlier.flatMap((q) => q.content.words.map((w) => [w.code, 1] as const)));
     const back = { places: [] as PlaceData[], waiting };
     for (const lesson of lessonOrder(practice)) {
       const index = practiceIndex(lesson);
       const taughtAll = new Set(before);
-      for (const w of p.content.words) if (w.lesson <= lesson) taughtAll.add(w.code);
-      for (const g of p.content.grammar) if (g.lesson <= lesson) taughtAll.add(g.code);
+      for (const w of p.content.words) if (taughtBy(w.lesson, lesson)) taughtAll.add(w.code);
+      for (const g of p.content.grammar) if (taughtBy(g.lesson, lesson)) taughtAll.add(g.code);
       const taught = taughtAll;
       const shown: Seen[] = [];
       for (const meets of [0, 6, 12])
@@ -164,8 +166,8 @@ async function main() {
             // their practice) does not know the lesson's later new words yet, nor (until it is explained, after the
             // new words) the lesson's grammar. A new word's card may show its grammar: its example is written to show
             // it. A replay knows the whole lesson.
-            const later = new Set(lesson >= 3 || !firstTime ? [] : p.content.words.filter((w) => w.lesson === lesson).map((w) => w.code));
-            const unexplained = new Set(lesson >= 3 || !firstTime ? [] : p.content.grammar.filter((g) => g.lesson === lesson).map((g) => g.code));
+            const later = new Set(lesson === 3 || !firstTime ? [] : p.content.words.filter((w) => w.lesson === lesson).map((w) => w.code));
+            const unexplained = new Set(lesson === 3 || !firstTime ? [] : p.content.grammar.filter((g) => g.lesson === lesson).map((g) => g.code));
             for (const x of exercises) {
               if (x.kind === "intro" && x.phrase.code) later.delete(x.phrase.code);
               // (in the market town's shape a point is first met in a sentence whose meaning is asked: lib/lesson/set.ts)
@@ -178,6 +180,10 @@ async function main() {
             }
           }
       // Word cards a student can open by tapping: their example and more examples.
+      // (in the fixed shape, as they are explained in this lesson)
+      const explained = inSetShape(RANK, p.town, practice) ? explainedAt(p.content, lesson, built.slice(0, i).flatMap((q) => q.content.words.map((w) => w.label))) : null;
+      for (const g of explained?.grammar ?? [])
+        if (taught.has(g.code)) for (const e of [...g.examples, ...(g.detail?.examples ?? [])]) shown.push({ text: e.ja, where: `grammar ${g.label}: example` });
       for (const e of glossaryOf([...earlier, p], RANK, new Map())) {
         if (!taught.has(e.code)) continue;
         if (e.example) shown.push({ text: e.example.ja, where: `word card ${e.label}: example` });

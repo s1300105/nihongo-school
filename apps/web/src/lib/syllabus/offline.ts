@@ -11,9 +11,11 @@ import { fileURLToPath } from "node:url";
 import kuromoji, { type IpadicFeatures, type Tokenizer } from "kuromoji";
 import { placeCode } from "@/lib/lesson/code";
 import { analyze, type Level, type Token, type VocabEntry } from "@/lib/levels/analyze";
-import { toTiles, toTileReadings } from "@/lib/lesson/tiles";
+import { HAS_KANJI, readingAt, rubyOf } from "@/lib/furigana";
+import { plain, toTiles, toTileReadings } from "@/lib/lesson/tiles";
 import { checkSyllabus, tagText, type Syllabus, type SyllabusItem } from "./check";
 import type { PlaceFile, SyllabusPlace, Tagger } from "./content";
+import { asWritten, inKanji, mend } from "./mend";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
 
@@ -105,8 +107,28 @@ export async function tokenizer(): Promise<Tokenizer<IpadicFeatures>> {
   return new Promise((ok, fail) => kuromoji.builder({ dicPath: dir }).build((e, t) => (e ? fail(e) : ok(t))));
 }
 
-export const toTokens = (tk: Tokenizer<IpadicFeatures>, text: string): Token[] =>
-  tk.tokenize(text).map((x) => ({ surface: x.surface_form, base: x.basic_form, reading: x.reading ?? "", pos: x.pos, pos1: x.pos_detail_1, cform: x.conjugated_form }));
+/** A text cut into words, with what the dictionary cuts wrong put right (lib/syllabus/mend.ts). */
+export function toTokens(tk: Tokenizer<IpadicFeatures>, text: string): Token[] {
+  const cut = (s: string): Token[] => tk.tokenize(s).map((x) => ({ surface: x.surface_form, base: x.basic_form, reading: x.reading ?? "", pos: x.pos, pos1: x.pos_detail_1, cform: x.conjugated_form }));
+  const kanji = inKanji(text);
+  return mend((kanji.words.length ? asWritten(cut(kanji.text), kanji.words) : null) ?? cut(text));
+}
+
+/** The tiles of a text and how each is read: as the furigana reads it there (十歳 is じゅっさい, 八歳 はっさい), or by the
+ * dictionary where the furigana does not know a word yet. */
+export function tilesOf(text: string, tokens: Token[]): { tiles: string[]; readings: string[]; reading?: string } {
+  const tiles = toTiles(tokens);
+  const byDictionary = toTileReadings(tokens);
+  if (rubyOf(text).some((p) => !p.ruby && HAS_KANJI.test(p.text))) return { tiles, readings: byDictionary };
+  let from = 0;
+  const readings = tiles.map((tile, i) => {
+    const at = text.indexOf(tile, from);
+    if (at < 0) return byDictionary[i]; // (a tile over a stop in the middle of a word)
+    from = at + tile.length;
+    return HAS_KANJI.test(tile) ? readingAt(text, at, from) : byDictionary[i];
+  });
+  return { tiles, readings, reading: plain(readingAt(text, 0, text.length)) };
+}
 
 const RANK_ORDER = ["n5", "n4", "n3", "n2", "n1"];
 
@@ -146,7 +168,7 @@ async function makeTagger(rank: string): Promise<OfflineTagger> {
     if (before) return structuredClone(before);
     const tokens = toTokens(tk, text);
     const analysis = analyze(tokens, vocab, new Map(), rank as Level);
-    const tagged = { problems: checkSyllabus(text, tokens, analysis, syllabus, seq), ...tagText(text, tokens, analysis, syllabus), tiles: toTiles(tokens), readings: toTileReadings(tokens) };
+    const tagged = { problems: checkSyllabus(text, tokens, analysis, syllabus, seq), ...tagText(text, tokens, analysis, syllabus), ...tilesOf(text, tokens) };
     done.set(key, tagged);
     return structuredClone(tagged);
   };

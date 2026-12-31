@@ -25,7 +25,7 @@ export function saysFirst(x: Exercise): { text: string; voice: Voice } | null {
     case "picture":
     case "truefalse":
     case "build":
-      return by(x.say);
+      return x.kind === "build" && x.cue ? by(x.cue.ja, voiceOfSpeaker(x.cue.name)) : by(x.say);
     case "say":
       return by(x.items[0]?.text);
     case "comprehend":
@@ -72,6 +72,9 @@ export function saysOnTap(x: Exercise): { text: string; voice: Voice }[] {
       break;
     case "build":
       for (const t of x.tiles) add(tileSpeech(t, x.answer).text);
+      break;
+    case "say":
+      for (const i of x.items) add(i.text); // (each is read as it comes up)
       break;
     case "fill":
     case "type":

@@ -1,3 +1,4 @@
+import { contactShadows } from "./shade.js";
 // Split static meshes for BatchedMesh frustum culling. Never resample vertices.
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -31,7 +32,7 @@ function trimStatic(points, ids, name) {
   // Keep primitive boundaries and material slots stable.
   return kept.length && kept.length < ids.length ? kept : ids;
 }
-function edit(file, trim) {
+function edit(file, trim, shade, collect) {
   const glb = readFileSync(file),
     end = 20 + glb.readUInt32LE(12);
   const doc = JSON.parse(glb.subarray(20, end)),
@@ -100,7 +101,23 @@ function edit(file, trim) {
   let removed = 0;
   const mesh = meshes[0];
   if (doc.skins) mergeActor(doc, mesh, raw, add);
-  else if (meshes.length > 1) {
+  else if (shade) {
+    const colors = shade(doc, raw, collect);
+    if (collect) return;
+    for (const p of mesh.primitives) {
+      for (const [key, id] of Object.entries({
+        ...p.attributes,
+        indices: p.indices,
+      })) {
+        const a = accessors[id];
+        const data =
+          key === "COLOR_0" && colors.has(p) ? colors.get(p) : raw(a);
+        const next = add(a, data, ext(bufferViews[a.bufferView]).filter);
+        if (key === "indices") p.indices = next;
+        else p.attributes[key] = next;
+      }
+    }
+  } else if (meshes.length > 1) {
     // The kit already culls individual trees. Only pool its storage and identical grass shaders.
     const ids = new Map();
     function copy(i) {
@@ -143,6 +160,8 @@ function edit(file, trim) {
             points,
             indices,
             node.scale,
+            process.env.WORLD_REGION === "n5-festival" &&
+              file.endsWith("/tile-1-0.glb"),
             doc.materials[p.material].name,
             mesh.primitives.some(
               (x) =>
@@ -278,11 +297,13 @@ function edit(file, trim) {
     ]),
   );
 }
-function partition(points, indices, scale, name, hedges) {
+function partition(points, indices, scale, festivalNorth, name, hedges) {
+  // Keep the smaller batches on the northern tile for the fifth walk.
+  const threshold = hedges ? 1250 : festivalNorth ? 350 : 850;
   const result = [];
   function split(ids) {
     if (
-      ids.length < 3 * (hedges ? 1250 : 850) ||
+      ids.length < 3 * threshold ||
       ["water", "shore_foam", "cascade", "falls"].includes(name)
     ) {
       result.push(ids);
@@ -446,4 +467,7 @@ function palette(doc) {
     for (const p of m.primitives) p.material = ids[p.material];
 }
 const trim = process.argv[2] === "--trim";
-for (const file of process.argv.slice(trim ? 3 : 2)) edit(file, trim);
+const shade = process.argv[2] === "--shade" ? contactShadows() : null;
+const files = process.argv.slice(trim || shade ? 3 : 2);
+if (shade) for (const file of files) edit(file, false, shade, true);
+for (const file of files) edit(file, trim, shade, false);

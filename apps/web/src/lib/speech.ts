@@ -5,7 +5,7 @@
  */
 
 import { FRIENDS, N4_GUESTS } from "@/lib/friends";
-import { readingAt } from "@/lib/furigana";
+import { readingAt, wordAt } from "@/lib/furigana";
 import type { CharacterId } from "@/lib/mascot";
 
 /** The voices: who reads what. */
@@ -98,13 +98,13 @@ export const ARRIVAL_LINES: Record<number, Arrival> = {
  * lib/arrival.test.ts). */
 export const ARRIVAL_LINES_N4: Record<number, Arrival> = {
   1: { who: "ittan", lines: [["ようこそ。ここは海の町です。", "Welcome. This is a town by the sea."]] },
-  2: { who: "karakasa", lines: [["こんにちは！ようこそ。", "Hello! Welcome."], ["冷たいお茶はいかがですか。", "How about some cold green tea?"]] },
+  2: { who: "karakasa", lines: [["こんにちは！ようこそ。", "Hello! Welcome."], ["冷たいお茶はいかがですか。", "How about some cold tea?"]] },
   3: { who: "zashiki", lines: [["…こんばんは。", "…Good evening."], ["ここは、古い家が多い町です。", "This town has many old houses."]] },
   4: { who: "amabie", lines: [["こんにちは。", "Hello."], ["今日は、空が暗いですね…。", "The sky is dark today, isn't it…"]] },
   5: { who: "ningyo", lines: [["ようこそ！ここは、みかんがおいしい所ですよ。", "Welcome! The mandarins here are delicious."], ["わたしは、海に住んでいます。", "I live in the sea."]] },
   6: { who: "oni", lines: [["今夜は祭りだよ！", "There's a festival tonight!"], ["僕が太鼓を打つ。でも、ちょっと心配。", "I'm playing the drum. But I'm a little worried."]] },
   7: { who: "nekomata", lines: [["こんばんは。猫又です。", "Good evening. I'm Nekomata."], ["どうぞ、ゆっくり休んでくださいね。", "Please take your time and rest."]] },
-  8: { who: "baku", lines: [["…こんばんは。", "…Good evening."], ["お茶はいかがですか。", "Would you like some green tea?"]] },
+  8: { who: "baku", lines: [["…こんばんは。", "…Good evening."], ["お茶はいかがですか。", "Would you like some tea?"]] },
 };
 
 /** Each rank's welcomes, by town number. */
@@ -169,7 +169,10 @@ export function speechLines(
     words: { label: string; reading: string; ja: string; picture?: string; pos?: string }[];
     grammar: { examples: { ja: string }[]; detail?: { examples: { ja: string }[] } }[];
     sentences: { ja: string; tiles: string[] }[];
+    talks?: { who: string; turns: { ja: string }[]; end: { ja: string } }[];
     dialogue: { who: string; ja: string }[];
+    homework?: { ja: string }[];
+    translate?: { ja: string }[];
     kana?: { label: string; rule: boolean; examples?: { kana: string }[] }[];
     read?: { kana: string }[];
     call?: { from?: string; new?: { word: string }[]; lines: ({ who: string; ja: string } | { who: "you"; ja: string; wrong: string[] })[] };
@@ -203,11 +206,14 @@ export function speechLines(
         for (const { text, say } of [tileSpeech(t, s.ja), tileSpeech(t, "")]) add(text, "nanami", say);
       }
     }
+    // Kappa's homework and translations put right: "Listen" after the answer (an essay page has no such button)
+    for (const h of [...(p.homework ?? []), ...(p.translate ?? [])]) add(h.ja);
     for (const k of p.kana ?? []) {
       if (!k.rule) add(k.label); // a kana letter said on its own
       for (const e of k.examples ?? []) add(e.kana);
     }
     for (const r of p.read ?? []) add(r.kana);
+    for (const t of p.talks ?? []) for (const l of [...t.turns, t.end]) add(l.ja, voiceOfSpeaker(t.who));
     for (const l of p.dialogue) {
       add(l.ja, voiceOfSpeaker(l.who));
       add(l.ja); // also spoken in the default voice where a line is a question's prompt
@@ -232,12 +238,17 @@ export const wordSpeechText = (label: string, reading?: string) =>
 
 /**
  * Sentence tiles written alike but read by their sentence (review, 2026-12-22 and 2026-12-25): 空いて is すいて for a
- * train and あいて for a seat, 十分 is じゅっぷん after a time and じゅうぶん for enough, 何 is なん and なに. Such a tile
- * is said by its own recording, named like a word card's (wordSpeechText), so the two readings never share one; how it
+ * train and あいて for a seat, 十分 is じゅっぷん after a time and じゅうぶん for enough, 何 is なん and なに, 一日です is
+ * ついたちです after a month. Such a tile is said by its own recording, named like a word card's (wordSpeechText), so the two readings never share one; how it
  * is read is what its furigana shows (lib/furigana.ts). Other tiles are said by their writing. (tile-speech.test.ts
  * finds a tile of the content that should be here.)
  */
-export const READ_BY_SENTENCE: ReadonlySet<string> = new Set(["空いて", "開きます", "開きました", "一日", "一月", "十分", "十分です", "何", "方", "降ります", "降りました"]);
+export const READ_BY_SENTENCE: ReadonlySet<string> = new Set(["空いて", "開きます", "開きました", "開く", "一日", "一日です", "一月", "十分", "十分です", "何", "方", "方です", "時", "降り", "降ります", "降りました"]);
+
+/** A tile of one kanji, alone or with です: with nothing beside it the voice may take the kanji's other reading (人です was
+ * read にんです, the 高 of 高すぎます こう; 2026-12-29), so its recording is made from the reading in its sentence. (Not a number: the 六 of
+ * 六つですね。六百円です。 is no reading of its own.) */
+const LONE_KANJI = /^(?![一二三四五六七八九十百千万億])[一-鿿](?:です|でした|だ|な|で)?$/;
 
 /** The recording name and reading of a sentence's tile (a tile not in the sentence, a spare, is read alone). */
 export function tileSpeech(tile: string, sentence: string): { text: string; say?: string } {
@@ -246,10 +257,11 @@ export function tileSpeech(tile: string, sentence: string): { text: string; say?
     const say = PARTICLE_SAY[label] ?? label;
     return { text: wordSpeechText(label, say), say };
   }
-  if (!READ_BY_SENTENCE.has(label)) return { text: tile };
-  const at = sentence.indexOf(label);
+  const bySentence = READ_BY_SENTENCE.has(label);
+  if (!bySentence && !LONE_KANJI.test(label)) return { text: tile };
+  const at = wordAt(sentence, label);
   const say = readingAt(at < 0 ? label : sentence, Math.max(0, at), Math.max(0, at) + label.length);
-  return { text: wordSpeechText(label, say), say };
+  return { text: bySentence ? wordSpeechText(label, say) : tile, say };
 }
 
 /** One recording per word (writing + reading), for word cards and the dictionary. */

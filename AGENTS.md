@@ -50,11 +50,12 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 - GPU が要る仕事（Blender の書き出し、本物のブラウザでの見た目の確認）はデスクトップで。それ以外はクラウドでよい。
 - 同じプロジェクトの中でいくつものチャットを同時に使ってもよい。そのときも、同じファイルを 2 つのチャットで同時に直さない。
 
-## 3. いちばん大事な 3 つ
+## 3. いちばん大事な 4 つ
 
-1. **世界観をそろえる。** 新しい町・キャラクター・絵・文・画面は、[docs/世界観.md](docs/世界観.md) に合わせます（箱庭とおもちゃ、和の田舎町、こわくない妖怪、色は町から取る、N5 ではだれも「です・ます」）。世界観を変えたいときは、先に `docs/世界観.md` を直す PR を出します。
-2. **重くしない。ただし品質を下げすぎない。** [docs/軽さと品質.md](docs/軽さと品質.md) の目安と「下げない線」を守ります。見える物だけを、見える大きさで、必要になってから読み込みます。重さを測った値は PR に書きます。
-3. **依頼の決まりを守る。** 担当の間のやり取りは、チャットではなく、リポジトリの依頼の文書だけで行います。どの担当も、下の決まりを守ります。依頼がなくなったら、待たずに [docs/計画.md](docs/計画.md) の自分の節の次の項目に進みます（下の 9）。
+1. **日本語の自然さと正確さは、絶対に守る。** 生徒に見せる日本語・英語・説明・読み・録音は、自然で、正しい物だけにします。ユーザーの言葉（2026-12-27）：「自然さ、正確性は絶対に守って。そうでないと、学習アプリとして致命的な欠陥となる」。**文の数・語のまんべんなさ・締め切りなど、ほかのどの目標よりも上です。** 目標に届かなくても、少しでも迷う文は入れません。意味が通じるだけでは足りません。書いた側とは別の担当が 1 文ずつ点検します（確かめ方は [docs/教材の構成.md](docs/教材の構成.md) の 3.7 節の 7、[docs/教材の書き方.md](docs/教材の書き方.md) の 7 節）。
+2. **世界観をそろえる。** 新しい町・キャラクター・絵・文・画面は、[docs/世界観.md](docs/世界観.md) に合わせます（箱庭とおもちゃ、和の田舎町、こわくない妖怪、色は町から取る、N5 ではだれも「です・ます」）。世界観を変えたいときは、先に `docs/世界観.md` を直す PR を出します。
+3. **重くしない。ただし品質を下げすぎない。** [docs/軽さと品質.md](docs/軽さと品質.md) の目安と「下げない線」を守ります。見える物だけを、見える大きさで、必要になってから読み込みます。重さを測った値は PR に書きます。
+4. **依頼の決まりを守る。** 担当の間のやり取りは、チャットではなく、リポジトリの依頼の文書だけで行います。どの担当も、下の決まりを守ります。依頼がなくなったら、待たずに [docs/計画.md](docs/計画.md) の自分の節の次の項目に進みます（下の 9）。
 
 ### 依頼の決まり（全員が守る）
 
@@ -92,10 +93,11 @@ Claude Code と Codex に、プロジェクトを 2 つずつ作って分担し�
 | `apps/web/` | 画面と API ルート（Next.js App Router）、3D の町の地図（three.js）、キャラクターの再生 | TypeScript |
 | `apps/ios/` | iOS アプリ（本番の Web を開く Capacitor の殻）。作り方は `apps/ios/README.md` | Swift・TS |
 | `apps/web/public/` | 町の地図（`world/`）、キャラクターの動画（`animations/mascot/`）、動画（`movies/`）、単語の絵（`words/`）、効果音 | — |
-| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、点検で選んだ録音に置きかえる・戻す（`speech-put.ts`）、怪しい録音を聞き取り点検に入れる（`audio-checks.ts`）、教えた語の点検（`audit-taught.ts`）、札を並べる問題の足りない別解の候補（`orders.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
+| `apps/web/scripts/` | 教材の SQL（`syllabus-content.ts`）、録音（`speech.ts`）、点検で選んだ録音に置きかえる・戻す（`speech-put.ts`）、怪しい録音を聞き取り点検に入れる（`audio-checks.ts`）、教えた語の点検（`audit-taught.ts`）、札を並べる問題の足りない別解の候補（`orders.ts`）、例文に使う単語と、書いた文の点検（`support-words.ts`）、ふりがなの読みの一覧（`furigana.ts`） | TypeScript |
 | `supabase/migrations/` | データベースの表・関数・アクセス制限（RLS） | SQL |
 | `supabase/tests/` | アクセス制限と関数のテスト（pgTAP） | SQL |
 | `content/syllabus/` | N5 の語彙と文法（`n5/vocab.csv`・`grammar.csv`）、Town と Chapter への割り当て（`n5/places.txt`）、Chapter ごとの教材 | CSV・JSON |
+| `content/drafts/` | ユーザーの最終点検を待つ例文の下書き（[教材の構成.md](docs/教材の構成.md) の 3.7 節）。どの担当も書いてよい | JSON |
 | `content/animations/` | 受け取ったがアプリが読まないアニメーション（保管用） | — |
 | `data/levels/` | N5〜N1 の語彙の一覧（辞書と単語クイズ）。出典は `SOURCES.md` | CSV |
 | `worker/` | 裏の仕事（通知のメール、個人データの書き出しと削除）と語彙の取り込み。**今は本番で動かしていない** | Python（uv） |
@@ -125,7 +127,7 @@ python3 -I tools/syllabus/check_n5.py --write   # Town と Chapter への割り�
 python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し、docs/依頼/ の一覧を作り直す（--check で確かめるだけ）
 ```
 
-- `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（`/dev`）が出て、右下の切り替えで生徒と管理者の画面を行き来できる。試行期間中は本番でもオン。**実際にビジネスを始める前に、コードごと消す**（Vercel の `DEV_SWITCH` を外し、`app/dev/`、`components/dev-switch*.tsx`、`lib/dev-switch*.ts`、`lib/server/dev-switch.ts`、2 つの layout の `DevSwitchSlot`、`proxy.ts` の `DEV_SWITCH` の分岐、`.env.example` の行を削除）。
+- `DEV_SWITCH=1` で動かすと、ログインの代わりにアカウントを選ぶ画面（`/dev`）が出て、右下の切り替えで生徒と管理者の画面を行き来できる。試行期間中は本番でもオン。**実際にビジネスを始める前に、コードごと消す**（Vercel の `DEV_SWITCH` を外し、`app/dev/`、`components/dev-switch*.tsx`、`lib/dev-switch*.ts`、`lib/server/dev-switch*.ts`、2 つの layout の `DevSwitchSlot`、`proxy.ts` の `DEV_SWITCH` の分岐、`.env.example` の行を削除）。
 
 ## 6. 画面の場所（apps/web/src/app）
 
@@ -141,7 +143,9 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 | `/admin`・`/admin/students/[id]` | 管理者 | 生徒の一覧と進み具合（Rank・権限・リセット） |
 | `/admin/content`・`/admin/content/issues` | 管理者 | 教材を生徒が見る順に確認し、問題を記録する |
 | `/admin/content/search` | 管理者 | 教材のキーワード検索（見つかった録音は `/admin/audio?q=` で続けて聞く） |
+| `/admin/sentences` | 管理者 | 例文の最終点検：Chapter の例文を単語ごとに並べ、おかしい文にチェックを入れる（新しい例文は `content/drafts/`） |
 | `/admin/audio` | 管理者 | 録音の聞き取り点検（怪しい録音だけ、または町の全部を続けて聞く） |
+| `/admin/names` | 管理者 | 開発と保守運用のために付けた呼び名の一覧（中身は `apps/web/src/lib/admin-names.ts`） |
 | `/api/webhooks/paddle` | Paddle | 支払いの通知 |
 
 ## 7. 決まりごと
@@ -169,8 +173,9 @@ python3 -I tools/requests/requests.py           # 依頼の記録欄を検査し
 - 素材の名前は変えず、消さず、増やすだけ（`docs/世界観.md` の 6 節）。
 
 ### 進め方
-- **教材の単位は、Rank → Town → Chapter → Square → Lesson → Screen の 6 つの英語の名前で呼ぶ**：Chapter は教材のファイル 1 つ分（1〜3 Square）、Square は地図の丸い印 1 つ（3〜5 Lesson）。日本語の文の中でも英語のまま書き、「章」「場所」「セット」「マス」「レッスン」とは書かない（表は `docs/やり取りの決まり.md` の 7 節）。
+- **教材の単位は、Rank → Town → Chapter → Square → Lesson → Screen の 6 つの英語の名前で呼ぶ**：Chapter は教材のファイル 1 つ分（1〜3 Square）、Square は地図の丸い印 1 つ（2〜5 Lesson）。日本語の文の中でも英語のまま書き、「章」「場所」「セット」「マス」「レッスン」とは書かない（表は `docs/やり取りの決まり.md` の 7 節）。
 - **Town・Chapter・Lesson は短い記号で指す**：`n5-2`（Town）、`n5-2-1`（Chapter）、`n5-2-1-2`（その Chapter で遊ぶ順の 2 回目の Lesson）。画面・道具・文書・依頼・チャットのどこでも同じ形にする（決まりは `docs/やり取りの決まり.md` の 7 節、コードは `apps/web/src/lib/lesson/code.ts`）。
+- **新しい呼び名を付けたら、管理者の「呼び名」の画面にも足す。** 教材の単位・画面の部品・仕組みなどに名前を付けた、または変えたときは、同じ PR で `apps/web/src/lib/admin-names.ts` を直す（前の言い方は `was` に残す）。持ち場の外の担当は、nihongo-app に依頼を出す。
 - テストでは本物の外部 API を呼ばない。
 - 秘密の値はリポジトリに入れない。`.env.example` に名前だけ書く。
 - `main` に直接コミットしない。作業用ブランチで作業し、PR で入れる。コミットは小さく。

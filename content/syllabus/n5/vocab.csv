@@ -118,7 +118,7 @@ V0116,おじいさん,おじいさん,noun,"grandfather,  male senior citizen",u
 V0117,おじさん,おじさん,noun,"uncle,  middle aged gentleman",use,jlpt5,,2261490
 V0118,押す,おす,verb,"to push,  to stamp something",use,jlpt5,,1180470
 V0119,遅い,おそい,i-adjective,"late,  slow",use,jlpt5,,1421970
-V0120,お茶,おちゃ,noun,green tea,use,jlpt5,,1002430
+V0120,お茶,おちゃ,noun,"tea, green tea",use,jlpt5,,1002430
 V0121,お手洗い,おてあらい,noun,bathroom,use,jlpt5,,1002100
 V0122,お父さん,おとうさん,noun,"father (someone else's, or what you call your own)",use,jlpt5,,1002590
 V0123,弟,おとうと,noun,younger brother,use,jlpt5,,1581930
@@ -719,3 +719,4 @@ V0717,お寺,おてら,noun,temple,know,added,場面の語,
 V0718,祭り,まつり,noun,festival,use,added,場面の語,
 V0719,花火,はなび,noun,fireworks,use,added,場面の語,
 V0720,温泉,おんせん,noun,hot spring,use,added,場面の語,
+V0721,〜杯,はい,suffix,(counter for cups and glasses),use,added,数え方,

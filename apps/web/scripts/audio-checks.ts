@@ -14,6 +14,7 @@
  * Env: SUPABASE_URL (default the production project). The secret key (apikey) is added by the session's network
  * proxy; set SUPABASE_SECRET_KEY to send it yourself elsewhere.
  */
+import { scriptArgs } from "@/lib/script-args";
 import { speechPath, type Voice, VOICES } from "@/lib/speech";
 import type { Pitch } from "@/lib/town-audio";
 
@@ -21,12 +22,11 @@ import { readFileSync } from "node:fs";
 
 type Item = Pitch & { text: string; voice: Voice; label: string; why: string; same?: string[]; alt?: string };
 
-const argv = process.argv.slice(2);
-const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
-const rank = flag("--rank");
-const town = Number(flag("--town"));
-const file = argv.find((a) => a.endsWith(".json"));
-if ((rank !== "n5" && rank !== "n4") || !Number.isInteger(town) || town < 1 || !file) throw new Error("--rank n5|n4 --town <number> <items.json>");
+const args = scriptArgs(process.argv.slice(2), { switches: ["--write", "--again"], values: ["--rank", "--town"], word: (w) => w.endsWith(".json") });
+const rank = args.value("--rank");
+const town = Number(args.value("--town"));
+const [file, ...more] = args.words;
+if (more.length || (rank !== "n5" && rank !== "n4") || !Number.isInteger(town) || town < 1 || !file) throw new Error("--rank n5|n4 --town <number> <items.json>");
 const supabase = (process.env.SUPABASE_URL ?? "https://juisviyadgpcpqgxukog.supabase.co").replace(/\/$/, "");
 const secret = process.env.SUPABASE_SECRET_KEY;
 const auth: Record<string, string> = secret ? { apikey: secret, Authorization: `Bearer ${secret}` } : {};
@@ -46,12 +46,12 @@ async function main() {
       alt_path: x.alt ? `check/${path.replace("/", "-")}` : null,
       pitch: { m: x.m, st: x.st, hi: x.hi, hot: x.hot },
       same: x.same ?? [],
-      ...(argv.includes("--again") ? { verdict: null, issues: [], comment: "", answered_by: null, answered_at: null } : {}),
+      ...(args.has("--again") ? { verdict: null, issues: [], comment: "", answered_by: null, answered_at: null } : {}),
     };
   });
   for (const r of rows) console.log(`${r.path}  ${r.text}  ${r.label}${r.alt_path ? "  ＋直した案" : ""}`);
   console.log(`${rows.length} recordings, ${rows.filter((r) => r.alt_path).length} with a corrected one`);
-  if (!argv.includes("--write")) return;
+  if (!args.has("--write")) return;
   for (const [i, r] of rows.entries()) {
     if (!r.alt_path) continue;
     await send(`/storage/v1/object/speech/${r.alt_path}`, { "Content-Type": "audio/mpeg", "x-upsert": "true" }, new Uint8Array(Buffer.from(items[i].alt!, "base64")));

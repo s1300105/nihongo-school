@@ -37,19 +37,37 @@ describe("a sentence's tile, said aloud", () => {
     expect(tileSpeech("降りました", "雨が降ると思いましたが、やっぱり降りました。").say).toBe("ふりました");
   });
 
+  // (N5-2-1-1, 2026-12-29: 人です was read にんです, as the voice was given the kanji alone)
+  it("gives the voice the reading of a tile of one kanji", () => {
+    expect(tileSpeech("人です", "かっぱさんは日本の人です。")).toEqual({ text: "人です", say: "ひとです" });
+    expect(tileSpeech("高", "高すぎますから、買いません。")).toEqual({ text: "高", say: "たか" });
+    expect(tileSpeech("話", "友達と電話で話をしました。").say).toBe("はなし");
+    expect(tileSpeech("一日です", "姉の誕生日は四月一日です。").say).toBe("ついたちです");
+    expect(tileSpeech("開く", "一年に二回、お祭りを開くことにしました。").say).toBe("ひらく");
+    expect(tileSpeech("降り", "夜、雨が降りだしました。").say).toBe("ふり");
+  });
+
   it("covers every tile of the content that is read in two ways", async () => {
     const readings = new Map<string, Set<string>>();
+    const wrong = new Set<string>();
     for (const rank of ["n5", "n4"]) {
       const { tag, places } = await offlineTagger(rank);
       for (const [t, n, f] of placeFiles(rank)) {
         const { built } = await buildPlace(places.find((x) => x.town === t && x.number === n)!, f, tag);
         for (const s of built.sentences)
-          for (const { tile, at } of tileSpots(s) ?? []) readings.set(tile, (readings.get(tile) ?? new Set()).add(readingAt(s.ja, at, at + tile.length)));
+          for (const { tile, at } of tileSpots(s) ?? []) {
+            const read = readingAt(s.ja, at, at + tile.length);
+            // (and as it is read alone, when it is a spare tile in another sentence)
+            readings.set(tile, (readings.get(tile) ?? new Set([readingAt(tile, 0, tile.length)])).add(read));
+            const { say } = tileSpeech(tile, s.ja);
+            if (say && say !== read && !/^[はへ]$/.test(tile)) wrong.add(`${tile} ${say}（${s.ja}）`);
+          }
       }
     }
     // (the rest of a number, 三｜百円です, is said as it stands alone)
     const two = [...readings].filter(([tile, r]) => r.size > 1 && !/^[百千]/.test(tile) && !READ_BY_SENTENCE.has(tile));
     expect(two.map(([tile, r]) => `${tile} ${[...r].join("・")}`)).toEqual([]);
+    expect([...wrong]).toEqual([]);
   }, 120_000);
 
   it("has a recording for a spare tile, read alone", () => {
@@ -59,7 +77,7 @@ describe("a sentence's tile, said aloud", () => {
     expect(names).toContain(tileSpeech("十分です", "水がありません。").text);
     // (each of them is a reading of the word, not of its kanji: 空いて is never そらいて)
     expect([...READ_BY_SENTENCE].map((t) => `${t} ${tileSpeech(t, "").say}`)).toEqual([
-      "空いて すいて", "開きます あきます", "開きました あきました", "一日 いちにち", "一月 ひとつき", "十分 じゅうぶん", "十分です じゅうぶんです", "何 なに", "方 ほう", "降ります おります", "降りました ふりました",
+      "空いて すいて", "開きます あきます", "開きました あきました", "開く あく", "一日 いちにち", "一日です いちにちです", "一月 ひとつき", "十分 じゅうぶん", "十分です じゅうぶんです", "何 なに", "方 ほう", "方です ほうです", "時 じ", "降り おり", "降ります おります", "降りました ふりました",
     ]);
   });
 

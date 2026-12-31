@@ -13,7 +13,7 @@
   "grammar": {
     "G50": {
       "explain": "To say two things you do one after the other, put the first verb in the て-form, then a comma: 傘を借りて、出かけます (I borrow an umbrella and go out). Only the last verb says when: 借りて、出かけました is all in the past.",
-      "examples": [["傘を借りて、出かけます。", "I'll borrow an umbrella and go out."], ["中に入って、お茶を飲みます。", "I'll go inside and have some green tea."]]
+      "examples": [["傘を借りて、出かけます。", "I'll borrow an umbrella and go out."], ["中に入って、お茶を飲みます。", "I'll go inside and have some tea."]]
     }
   },
   "sentences": [
@@ -30,7 +30,7 @@
     ["昨日、お皿を返しました。", "I gave back the plate yesterday.", ["お皿を昨日返しました。"]],
     ["お兄さんは私に傘を貸しました。", "The older brother lent me an umbrella.", ["お兄さんは傘を私に貸しました。"]],
     ["この自転車を貸します。", "I'll lend you this bicycle."],
-    ["たぬきさん、お金を貸してください。", "Tanuki, please lend me some money."],
+    ["田中さん、お金を貸してください。", "Tanaka, please lend me some money."],
     ["お兄さん、ちょっと傘を貸してください。", "Excuse me, please lend me an umbrella for a while.", ["お兄さん、傘をちょっと貸してください。"]],
     ["お皿とコップを借ります。", "I'll borrow plates and glasses.", ["コップとお皿を借ります。"]],
     ["友達にカメラを借りました。", "I borrowed a camera from my friend.", ["カメラを友達に借りました。"]],
@@ -44,7 +44,7 @@
     ["かばんを閉めてください。", "Please close your bag."],
     ["たぬきさんは店を閉めて、出かけました。", "Tanuki closed the shop and went out."],
     ["箱を閉めました。", "I closed the box."],
-    ["おばあさんにお茶を頼みました。", "I asked Grandma for some green tea.", ["お茶をおばあさんに頼みました。"]],
+    ["おばあさんにお茶を頼みました。", "I asked Grandma for some tea.", ["お茶をおばあさんに頼みました。"]],
     ["友達に写真を頼みました。", "I asked my friend to take a photo.", ["写真を友達に頼みました。"]],
     ["お兄さんを呼びましょう。", "Let's call the older brother over."],
     ["おばあさんが呼んでいます。", "Grandma is calling us."],

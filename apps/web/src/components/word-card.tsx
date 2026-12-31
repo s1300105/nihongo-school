@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import { Furigana, RubyText } from "@/components/furigana";
 import { useGate, useRuby, useRubyMixed } from "@/components/play/script";
 import { useModal } from "@/components/modal";
-import { prepareTaps, speak, speakWord } from "@/components/play/sound";
+import { afterSpeaking, prepareTaps, speak, speakWord } from "@/components/play/sound";
 import { wordSpeechText } from "@/lib/speech";
 import { gateMarked, romajiOf } from "@/lib/lesson/script";
 import { isSaved, setSaved } from "@/app/actions/words";
@@ -154,10 +154,11 @@ function FormsTable({ entry }: { entry: GlossEntry }) {
 /** A sheet from the bottom of the screen (a dialog on wide screens) with a word card. */
 export function WordSheet({ entry, onClose }: { entry: GlossEntry | null; onClose: () => void }) {
   const box = useModal<HTMLDivElement>(!!entry, onClose);
-  // Read the word once when its card opens (not again when the page around it re-renders).
+  // Read the word once when its card opens (not again when the page around it re-renders), after the sentence it was
+  // tapped in when that is still being read.
   useEffect(() => {
     if (!entry) return;
-    speakWord(entry.label, entry.reading);
+    return afterSpeaking(() => speakWord(entry.label, entry.reading));
   }, [entry]);
   // Whether the word is in the student's list (null while it is being looked up or saved).
   const [saved, setSavedState] = useState<boolean | null>(null);

@@ -116,6 +116,10 @@ export function placeEntries(c: BuiltPlace): SearchEntry[] {
       ...(g.detail?.mistakes ?? []).map((m) => ({ kind: "文法のよくある間違い", ja: m.right, en: m.why, more: [`間違い：${m.wrong}`] })),
     ]),
     ...c.sentences.map((x) => ({ kind: "例文", ja: x.ja, en: x.en, more: x.accepted.map((a) => `ほかの正解：${a}`) })),
+    ...(c.talks ?? []).flatMap((t) => [
+      ...t.turns.map((x) => ({ kind: "相手のせりふ", ja: x.ja, en: x.en, more: [x.scene ?? t.scene, x.hint, `返事：${x.reply}`] })),
+      { kind: "相手のせりふ", ja: t.end.ja, en: t.end.en, more: [t.scene] },
+    ]),
     ...c.dialogue.map((l) => ({ kind: "会話", ja: l.ja, en: l.en })),
     ...(c.questions ?? []).map((q) => ({ kind: "会話の質問", ja: "", en: q.question, more: [q.right, ...q.wrong] })),
     ...callEntries("電話", c.call),

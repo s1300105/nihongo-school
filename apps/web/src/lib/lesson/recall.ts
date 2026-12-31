@@ -7,6 +7,7 @@ import { wordForms } from "@/lib/glossary";
 import { rubyOf } from "@/lib/furigana";
 import type { Exercise } from "./build";
 import { bySound, closeness, numbersAsDigits, withNumbersRead } from "./kana";
+import { respell } from "./respell";
 
 export type RecallItem = Extract<Exercise, { kind: "recall" }>["items"][number];
 
@@ -91,13 +92,13 @@ const bare = (s: string) => s.replace(/^(えーっと|えーと|えっと|ええ
  * Whether the word was said. `heard` is the recognizer's candidates. Lenient, but stricter than for a sentence read aloud
  * (saidRight): nothing is on the screen to read, so another word (いす for いぬ) must not pass. A word heard in kana,
  * in other kanji of the same sound that the content reads, or with its number in digits is the same word, and so is one
- * heard inside a longer phrase.
+ * heard inside a longer phrase. So is one heard in kanji the content does not have (面白い for おもしろい: respell.ts).
  */
 export function saidWord(heard: readonly string[], item: Pick<RecallItem, "answers" | "near">): boolean {
   const sounds = (h: string) => [h, bare(h)].flatMap((x) => [...withNumbersRead(x), read(x), numbersAsDigits(x)].map(bySound)).filter(Boolean);
   const right = new Set(item.answers.flatMap((a) => [bySound(a), bySound(numbersAsDigits(a))]));
   const near = new Set(item.near.flatMap((a) => [bySound(a), bySound(numbersAsDigits(a))]));
-  const said = heard.map(sounds);
+  const said = heard.map((h) => sounds(respell(h, [...item.answers, ...item.near])));
   if (said.some((g) => g.some((h) => right.has(h)))) return true;
   // (compared in kana only: one kanji off is another word)
   const kana = [...right].filter((r) => /^[ぁ-ゖ]+$/.test(r));

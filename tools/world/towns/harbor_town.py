@@ -143,3 +143,7 @@ def dress_harbor_town():
     cargo(-35.76, -16.03, 0.16)
     cargo(-34.25, -15.13, 0.16, "persimmon")
     cargo(-39.14, -17.57, 0.16)
+
+    # Parcel stacks at the cart stop, clear of the wheels and the footpath.
+    cargo(-10.8, 7.78, height(-10.8, 7.78))
+    cargo(-10.18, 8.57, height(-10.18, 8.57), "persimmon")

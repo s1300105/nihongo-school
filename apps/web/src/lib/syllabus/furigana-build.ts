@@ -67,6 +67,15 @@ function readNumeral(kanji: string): string {
   return /^[万億]/.test(kanji) ? n.replace(/^いち/, "") : n;
 }
 
+/** A number before a unit written in katakana, whose sound it takes too: 十キロ is じゅっキロ, 二十ページ にじゅっページ,
+ * 六キロ ろっキロ, 百キロ ひゃっキロ (but 一キロ, 八キロ as they are). */
+function readBefore(kanji: string, unit: string): string {
+  const read = readNumeral(kanji);
+  if (/十$/.test(kanji) && /^[カキクケコサシスセソタチツテトパピプペポ]/.test(unit)) return read.replace(/う$/, "っ");
+  if (/[六百]$/.test(kanji) && /^[カキクケコ]/.test(unit)) return read.replace(/く$/, "っ");
+  return read;
+}
+
 const DAYS: Record<number, string> = { 1: "ついたち", 2: "ふつか", 3: "みっか", 4: "よっか", 5: "いつか", 6: "むいか", 7: "なのか", 8: "ようか", 9: "ここのか", 10: "とおか", 14: "じゅうよっか", 17: "じゅうしちにち", 19: "じゅうくにち", 20: "はつか", 24: "にじゅうよっか", 27: "にじゅうしちにち", 29: "にじゅうくにち" };
 const THINGS = ["", "ひと", "ふた", "みっ", "よっ", "いつ", "むっ", "なな", "やっ", "ここの"];
 /** Counters whose sound changes the number before it: the counter after 1, 6, 8, 10 (っ), after 3 and 何, and else. */
@@ -108,9 +117,9 @@ const COUNTED = new RegExp(`(${NUMBER}|何)(${COUNTERS.map((c) => (c === "年生
 export function countedTexts(): string[] {
   const NUMBERS = [..."一二三四五六七八九十", ...[..."一二三四五六七八九"].map((n) => `十${n}`), "二十", ...[..."一二三四五六七八九"].map((n) => `二十${n}`), "三十", "三十一"];
   const dates = NUMBERS.slice(0, 12).flatMap((m) => NUMBERS.map((d) => `${m}月${d}日`));
-  const counts = ["分", "本", "杯", "匹", "回", "階", "個", "歳", "冊", "枚"].flatMap((c) => NUMBERS.slice(0, 10).map((n) => n + c));
-  // (and a tile shown on its own in a sentence it is not from: 空いて, not そらいて)
-  return [...dates, ...counts, "空いて"].filter((t) => t !== "十分");
+  const counts = ["分", "本", "杯", "匹", "回", "階", "個", "歳", "冊", "枚", "点", "キロ"].flatMap((c) => NUMBERS.slice(0, 10).map((n) => n + c));
+  // (and a tile shown on its own in a sentence it is not from: 空いて, not そらいて; 万人です, not まんひとです)
+  return [...dates, ...counts, "空いて", "建てた", "万人です", "億人", "億人です", "出して", "出しましょうか", "出した", "出します", "分かります", "分かりました", "分かりません"].filter((t) => t !== "十分");
 }
 
 function readCounted(number: string, counter: string, before: string): string | null {
@@ -210,6 +219,7 @@ const WORDS: [RegExp, string][] = [
   [/君/y, "きみ"],
   // て形, 辞書形: a form of a verb
   [/(?<=^(?:て|た|ない)|辞書|意向|可能|使役|受け身|否定)形/y, "けい"],
+  [/分(?=か[らりるれろっ])/y, "わ"],
   [/分/y, "ふん"],
   [/時(?<=[のたるい]時)/y, "とき"],
   [/時/y, "じ"],
@@ -232,6 +242,7 @@ const WORDS: [RegExp, string][] = [
   [/方/y, "ほう"],
   [/後(?=ろ)/y, "うし"],
   [/後/y, "あと"],
+  [/来(?=なさ[いら])/y, "き"], // また来なさい (来ない is こない)
   [/来(?=[なよらさ])/y, "こ"],
   [/来(?=[るれ])/y, "く"],
   [/来(?=[たてまっ])/y, "き"],
@@ -309,7 +320,7 @@ export function readUnits(tk: Tokenizer<IpadicFeatures>, text: string): Unit[] {
     const number = alone.exec(text)?.[0];
     if (counted) i += take(i, m[0], counted);
     // (a word that begins with a number, 一緒, is the dictionary's)
-    else if (number && !HAS_KANJI.test(text[i + number.length] ?? "")) i += take(i, number, readNumeral(number));
+    else if (number && !HAS_KANJI.test(text[i + number.length] ?? "")) i += take(i, number, readBefore(number, text.slice(i + number.length)));
     else i++;
   }
   /** A token by the rules for single words, else by the dictionary. */

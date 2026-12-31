@@ -6,7 +6,6 @@ import { btn, Tile } from "@/components/game/ui";
 import { Mascot, MascotSays } from "@/components/mascot";
 import { requireSession } from "@/lib/auth";
 import { BUILT_RANKS, currentPlace, placeStops, reachedTown, townOfMap, TOWNS, walkingRank } from "@/lib/journey";
-import { introductionOf } from "@/lib/friends";
 import { loadGame } from "@/lib/server/game";
 import { isAdmin } from "@/lib/roles";
 import { openAllFor } from "@/lib/server/path";
@@ -94,52 +93,47 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ t
     progress.filter((p) => p.town === town.number).map((p) => p.id),
     { any: openAll && meetParam === "1" },
   );
-  // The town's yokai is introduced before its first lesson (an admin: in any town, to check it); the map shows it once.
-  const fresh = !all.some((p) => p.rank === "n5" && p.done.length);
-  const begun = progress.some((p) => p.town === town.number && p.done.length);
-  const intro = openAll || !begun ? introductionOf(rank, town.number, fresh) : null;
   const talk = waiting ? await loadCall(s, waiting.placeId, "meet", { open: true }) : null;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
-      <div className="w-full min-w-0 space-y-6 flat:space-y-2">
-        <div className="flex items-center gap-3">
-          <p className={`text-xs font-extrabold tracking-wider uppercase ${rank === "n4" ? "text-[#2f8fc4]" : "text-[#b83b66]"}`}>{rank.toUpperCase()} · Town {town.number} of {towns.length}</p>
-          <h1 className="text-xl font-black">{town.name}</h1>
-        </div>
-        <JourneyMap
-          key={town.map}
-          region={town.map!}
-          stops={stops}
-          exitOpen={openAll || stops.every((x) => x.state === "done")}
-          openAll={openAll}
-          linkBase="/home?town="
-          openRanks={open}
-          walkingRank={walking}
-          walkingAt={reachedIn(walking).number}
-          passed={[...new Set((gates ?? []).map((x) => x.rank))]}
-          arrive={arrive === "1"}
-          showJourney={journey === "1"}
-          intro={intro}
-          meet={
-            waiting && talk
-              ? { who: waiting.from as YokaiId, call: talk.call, href: `/meet/${waiting.placeId}`, gate: talk.gate, glossary: talk.glossary, finish: finishMeet.bind(null, waiting.placeId) }
-              : null
-          }
-        />
+    // (data-wide: the page may be wider than the others, components/app-shell.tsx)
+    <div data-wide className="w-full min-w-0 space-y-6 flat:space-y-2">
+      <div className="flex items-center gap-3">
+        <p className={`text-xs font-extrabold tracking-wider uppercase ${rank === "n4" ? "text-[#2f8fc4]" : "text-[#b83b66]"}`}>{rank.toUpperCase()} · Town {town.number} of {towns.length}</p>
+        <h1 className="text-xl font-black">{town.name}</h1>
       </div>
-
-      <aside className="hidden space-y-4 lg:block">
-        <Tile className="flex items-center gap-3">
-          <Mascot character="chochin" action={g.practiced_today ? "fun" : "sleep"} size={76} />
-          <div>
-            <p className="flex items-center gap-1.5 text-lg font-black text-flame">
-              <Flame className="size-5" fill={g.practiced_today ? "currentColor" : "none"} aria-hidden /> {g.streak} day streak
-            </p>
-            <p className="text-sm font-bold text-stone-500">{g.practiced_today ? "See you tomorrow!" : "One lesson keeps it going."}</p>
-          </div>
-        </Tile>
-      </aside>
+      <JourneyMap
+        key={town.map}
+        region={town.map!}
+        stops={stops}
+        exitOpen={openAll || stops.every((x) => x.state === "done")}
+        openAll={openAll}
+        linkBase="/home?town="
+        openRanks={open}
+        walkingRank={walking}
+        walkingAt={reachedIn(walking).number}
+        passed={[...new Set((gates ?? []).map((x) => x.rank))]}
+        who={s.userId}
+        begun={BUILT_RANKS.flatMap((r) => TOWNS[r].flatMap((t) => (t.map && progressOf(r).some((p) => p.town === t.number && p.done.length) ? [t.map] : [])))}
+        arrive={arrive === "1"}
+        showJourney={journey === "1"}
+        meet={
+          waiting && talk
+            ? { who: waiting.from as YokaiId, call: talk.call, first: talk.first || (openAll && meetParam === "1"), href: `/meet/${waiting.placeId}`, gate: talk.gate, glossary: talk.glossary, finish: finishMeet.bind(null, waiting.placeId) }
+            : null
+        }
+        aside={
+          <Tile className="flex items-center gap-3">
+            <Mascot character="chochin" action={g.practiced_today ? "fun" : "sleep"} size={76} />
+            <div>
+              <p className="flex items-center gap-1.5 text-lg font-black text-flame">
+                <Flame className="size-5" fill={g.practiced_today ? "currentColor" : "none"} aria-hidden /> {g.streak} day streak
+              </p>
+              <p className="text-sm font-bold text-stone-500">{g.practiced_today ? "See you tomorrow!" : "One lesson keeps it going."}</p>
+            </div>
+          </Tile>
+        }
+      />
     </div>
   );
 }

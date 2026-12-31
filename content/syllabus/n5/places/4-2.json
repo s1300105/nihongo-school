@@ -2,7 +2,7 @@
   "words": {
     "仕事": ["work, job", "今日の仕事は八時からです。", "Today's work starts at 8:00."],
     "働く": ["to work", "きつねさんは今週、ここで働きます。", "Kitsune is working here this week."],
-    "会社": ["company", "あれはお茶の会社です。", "That over there is a green tea company."],
+    "会社": ["company", "あれはお茶の会社です。", "That over there is a tea company."],
     "休む": ["to rest; to take time off", "十二時から一時まで休みます。", "We rest from 12:00 to 1:00."],
     "忙しい": ["busy", "きつねさんは今週、忙しいです。", "Kitsune is busy this week."],
     "暇": ["free time", "日曜日は暇がありますか。", "Do you have free time on Sunday?"],
@@ -63,7 +63,7 @@
     ["いってきます。今日は仕事です。", "I'm heading out. I have work today."]
   ],
   "dialogue": [
-    ["kitsune", "ここはお茶の会社です。私は今週、ここで働きます。", "This is a green tea company. I'm working here this week."],
+    ["kitsune", "ここはお茶の会社です。私は今週、ここで働きます。", "This is a tea company. I'm working here this week."],
     ["you", "仕事は何時から何時までですか。", "What time does your work start and end?"],
     ["kitsune", "会社は午前八時から午後五時までです。私は十二時まで働きます。", "The company is open from 8:00 a.m. to 5:00 p.m. I work until 12:00."],
     ["you", "午後は休みますか。", "Do you rest in the afternoon?"],
@@ -93,7 +93,7 @@
   ],
   "essay": [
     {"title": "Kitsune works until 12:00", "lines": [
-      ["きつねさんは今週、お茶の会社で働きます。", "Kitsune is working at the green tea company this week."],
+      ["きつねさんは今週、お茶の会社で働きます。", "Kitsune is working at the tea company this week."],
       ["仕事は八時からです。", "Work starts at 8:00."],
       ["[五時]まで働きます。", "十二時", "十二分", "She works until 12:00.", "The title says Kitsune works until 12:00, so it is 十二時; the company itself works until 5:00."],
       ["午後は学校で授業があります。", "In the afternoon she has classes at the school."]

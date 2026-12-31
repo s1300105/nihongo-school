@@ -5,6 +5,7 @@ import type { PlaceData } from "@/lib/lesson/place";
 import type { BuiltCall, BuiltPlace } from "@/lib/syllabus/content";
 import { byRankAndSeq } from "@/lib/journey";
 import { practiceOf } from "@/lib/lesson/order";
+import { inSetShape, NEW_LESSONS, SET_PRACTICE, shareOut } from "@/lib/lesson/rules";
 import { allRows, must } from "./rows";
 
 /**
@@ -60,6 +61,7 @@ export type SyllabusPlace = {
   town: { number: number; map: string | null; name: string };
   hasContent: boolean;
   practice: number; // lessons of practice alone (lib/lesson/order.ts)
+  fresh?: readonly number[]; // the lessons that bring new words, where more than the first two may (lib/lesson/rules.ts)
 };
 
 /** Every place of every rank, in order of seq (without its content: a small read). */
@@ -75,7 +77,7 @@ export function syllabusPlaces(s: Session): Promise<readonly SyllabusPlace[]> {
     const made = new Map(content.map((c) => [c.place_id as string, practiceOf(c.practice)]));
     return (places as unknown as Row[]).map((p) => {
       const town = one(p.syllabus_towns)!;
-      return { id: p.id, seq: p.seq, number: p.number, name: p.scene_en, rank: p.rank, town: { number: town.number, map: town.map, name: town.name_en }, hasContent: made.has(p.id), practice: made.get(p.id) ?? 0 };
+      return { id: p.id, seq: p.seq, number: p.number, name: p.scene_en, rank: p.rank, town: { number: town.number, map: town.map, name: town.name_en }, hasContent: made.has(p.id), practice: made.get(p.id) ?? 0, ...(inSetShape(p.rank, town.number, made.get(p.id) ?? 0) ? { practice: SET_PRACTICE, fresh: NEW_LESSONS } : {}) };
     });
   });
 }
@@ -96,7 +98,7 @@ export function rankContent(s: Session, rank: string): Promise<readonly RankPlac
         ?.map((r) => {
           const p = one(r.syllabus_places)!;
           const town = one(p.syllabus_towns);
-          return { seq: p.seq, content: r.content, rank: p.rank, name: p.scene_en, town: town?.name_en ?? "", townNumber: town?.number ?? 0 };
+          return { seq: p.seq, content: inSetShape(p.rank, town?.number ?? 0, practiceOf(r.content.practice)) ? shareOut(r.content) : r.content, rank: p.rank, name: p.scene_en, town: town?.name_en ?? "", townNumber: town?.number ?? 0 };
         })
         .sort((a, b) => a.seq - b.seq) ?? null
     );

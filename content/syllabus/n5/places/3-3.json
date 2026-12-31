@@ -9,7 +9,7 @@
   },
   "grammar": {
     "G15": {
-      "explain": "から means “from” and まで means “until” or “as far as”. They come right after a time or a place: 九時から五時まで (from 9:00 until 5:00), 町まで (as far as the town). A start time takes から: 九時から始まります.",
+      "explain": "から means “from” and まで means “until” or “as far as”. They come right after a time or a place: 九時から五時まで (from 9:00 until 5:00), 町まで (as far as the town). You can use から to say what time something starts: 九時から始まります.",
       "examples": [["日本語の時間は九時から十二時までです。", "Japanese class is from 9:00 to 12:00."], ["電車は午前九時から午後五時までです。", "The trains run from 9:00 a.m. to 5:00 p.m."]],
       "lesson": 1
     }
@@ -32,7 +32,7 @@
     ["かっぱさんは何時ごろ帰りますか。", "Around what time is Kappa going back?"],
     ["十一時ごろ町に行きます。", "I'll go to the town around 11:00.", ["十一時ごろ町へ行きます。"]],
     ["たぬきさんは五時ごろ店に帰ります。", "Tanuki goes back to the shop around 5:00.", ["たぬきさんは五時ごろ店へ帰ります。"]],
-    ["三時ごろお茶を飲みます。", "I drink green tea around 3:00."],
+    ["三時ごろお茶を飲みます。", "I drink tea around 3:00."],
     ["町まで三十分かかります。", "It takes 30 minutes to get to town."],
     ["町まで何分かかりますか。", "How many minutes does it take to get to town?"],
     ["電車は何分かかりますか。", "How many minutes does the train take?"],
@@ -64,7 +64,7 @@
     ["時間ですよ。始まります。", "It's time. It's starting.", ["時間です。始まります。"]],
     ["先生、何時から始まりますか。", "Teacher, what time does it start?"],
     ["三時五分から始まります。", "It starts at 3:05."],
-    ["たぬきさんの英語の時間も始まりますか。", "Is Tanuki's English class starting too?"],
+    ["鈴木さんの英語の時間も始まりますか。", "Is Suzuki's English class starting too?"],
     ["今、お茶の時間も始まります。", "Tea time is starting now too.", ["お茶の時間も今、始まります。"]],
     ["友達の日本語の時間は十一時から始まります。", "My friend's Japanese class starts at 11:00."],
     ["九時半から始まりますか。", "Does it start at 9:30?"],
@@ -81,11 +81,11 @@
     ["九時から始まります。十二時ごろ終わります。", "It starts at 9:00. It ends around 12:00."],
     ["先生、日本語の時間は終わりますか。", "Teacher, is Japanese class ending?"],
     ["いいえ、今は終わりません。", "No, it isn't ending now.", ["いいえ、今、終わりません。"]],
-    ["たぬきさんの買い物は終わりませんね。", "Tanuki's shopping isn't ending, is it?"],
+    ["鈴木さんの買い物は終わりませんね。", "Suzuki's shopping isn't ending, is it?"],
     ["お茶の時間は五時ごろ終わりますか。", "Does tea time end around 5:00?", ["五時ごろ、お茶の時間は終わりますか。"]],
     ["かっぱさんの日本語の時間も終わります。", "Kappa's Japanese class is ending too."],
     ["八時から始まりますか。何時ごろ終わりますか。", "Does it start at 8:00? Around what time does it end?"],
-    ["きつねさんは十時ごろ神社に来ます。", "Kitsune comes to the shrine around 10:00.", ["きつねさんは十時ごろ神社へ来ます。", "きつねさんは神社に十時ごろ来ます。", "きつねさんは神社へ十時ごろ来ます。", "十時ごろ、きつねさんは神社に来ます。", "十時ごろ、きつねさんは神社へ来ます。"]],
+    ["中村さんは十時ごろ神社に来ます。", "Nakamura comes to the shrine around 10:00.", ["中村さんは十時ごろ神社へ来ます。", "中村さんは神社に十時ごろ来ます。", "中村さんは神社へ十時ごろ来ます。", "十時ごろ、中村さんは神社に来ます。", "十時ごろ、中村さんは神社へ来ます。"]],
     ["二時ごろ駅に行きますか。", "Are you going to the station around 2:00?", ["二時ごろ駅へ行きますか。", "駅に二時ごろ行きますか。", "駅へ二時ごろ行きますか。"]],
     ["私は六時ごろ帰ります。", "I'll go home around 6:00.", ["六時ごろ、私は帰ります。", "六時ごろ帰ります。"]],
     ["今、十一時ごろですか。", "Is it around 11:00 now?"],
@@ -105,7 +105,7 @@
     ["ここから店まで五分かかります。", "It takes 5 minutes to get from here to the shop.", ["店までここから五分かかります。"]],
     ["買い物は一時間半かかります。", "The shopping takes an hour and a half."],
     ["買い物は何時間かかりますか。", "How many hours does the shopping take?"],
-    ["たぬきさんの買い物は二時間かかります。", "Tanuki's shopping takes two hours."],
+    ["山田さんの買い物は二時間かかります。", "Yamada's shopping takes two hours."],
     ["駅から神社まで時間はかかりません。", "It doesn't take long to get from the station to the shrine.", ["神社まで駅から時間はかかりません。"]],
     ["町から村まで二時間かかりますか。", "Does it take two hours to get from the town to the village?", ["村まで町から二時間かかりますか。"]],
     ["ちょうど三十分かかりますよ。", "It takes exactly 30 minutes.", ["ちょうど三十分かかります。", "三十分ちょうどかかります。", "三十分ちょうどかかりますよ。"]],
@@ -182,7 +182,7 @@
       ["tanuki", "電車は十一時ですよ。町まで三十分かかります。", "The train is at 11:00. It takes 30 minutes to get to town."],
       ["you", "三十分ですね。", "Check: 30 minutes?", ["三十分ですか。"], ["三時ですね。", "十三分ですね。"]],
       ["tanuki", "はい。かっぱさんも来ますか。", "Yes. Is Kappa coming too?"],
-      ["you", "はい、かっぱさんも行きます。", "Say yes, Kappa is coming too.", ["はい、行きます。"], ["いいえ、かっぱさんは行きません。", "はい、かっぱさんも帰ります。"]],
+      ["you", "はい、かっぱさんも行きます。", "Say yes, Kappa is going too.", ["はい、行きます。"], ["はい、かっぱさんも来ます。", "いいえ、かっぱさんは行きません。"]],
       ["tanuki", "はい、しつれいします。", "OK, goodbye."]
     ]
   }

@@ -57,8 +57,8 @@
     ],
     "points": [
       "いくら means \"how much\" and asks the price. いくらですか on its own is fine when you point at something.",
-      "In the next lesson you answer with a number and 円 (yen): 百円です (100 yen).",
-      "Big numbers are coming too: 百 (ひゃく) 100, 千 (せん) 1,000, 万 (まん) 10,000. Say 一 before 万 (一万) but not before 百 or 千.",
+      "Answer with a number and 円 (yen): 五十円です (50 yen).",
+      "Big numbers: 百 (ひゃく) 100, 千 (せん) 1,000, 万 (まん) 10,000. Say 一 before 万 (一万) but not before 百 or 千.",
       "Some sounds change: 三百 さんびゃく, 六百 ろっぴゃく, 八百 はっぴゃく, 三千 さんぜん, 八千 はっせん."
     ],
     "examples": [
@@ -158,10 +158,12 @@
       "Count: 一つ・二つ・三つ … / Number ＋ 個"
     ],
     "points": [
-      "一つ ひとつ, 二つ ふたつ, 三つ みっつ count most things. 四つ よっつ and 五つ いつつ come in the next lesson.",
+      "一つ ひとつ, 二つ ふたつ, 三つ みっつ count most things. 四つ よっつ is four. 五つ いつつ is five.",
       "The count goes after を, right before ください: りんごを三つください.",
-      "〜個 (こ) counts small objects (apples, eggs, sweets) and works with any number: 六個 ろっこ, 十個 じゅっこ. (You will meet it in the next lesson.)",
-      "全部 means \"all; everything\": 全部ください (I'll take all of them). (Also coming in the next lesson.)"
+      "〜個 (こ) counts small objects (apples, eggs, sweets) and works with any number: 六個 ろっこ, 十個 じゅっこ.",
+      "For the price of one, put the count right before the price: りんごは一つ百円です (Apples are 100 yen each).",
+      "For now, ask for water without a number: 水をください. You'll learn how to count cups and glasses later.",
+      "全部 means \"all; everything\": 全部ください (I'll take all of them)."
     ],
     "examples": [
       [
@@ -180,8 +182,8 @@
         ""
       ],
       [
-        "水を一つください。",
-        "One water, please.",
+        "パンを一つください。",
+        "One bread roll, please.",
         ""
       ],
       [
@@ -360,7 +362,7 @@
       "Noun ＋ と ＋ Noun"
     ],
     "points": [
-      "と means \"and\". It joins nouns: お茶とお菓子 (green tea and sweets).",
+      "と means \"and\". It joins nouns: お茶とお菓子 (tea and sweets).",
       "It gives the whole list: お茶とお菓子をください means exactly those two things.",
       "It joins nouns only — not adjectives, and not two sentences.",
       "For three things: パンと水と牛乳."
@@ -368,7 +370,7 @@
     "examples": [
       [
         "お茶とお菓子をください。",
-        "Green tea and sweets, please.",
+        "Tea and sweets, please.",
         ""
       ],
       [
@@ -402,21 +404,21 @@
     ],
     "points": [
       "ここ here (near me), そこ there (near you), あそこ over there (far from both), どこ where.",
-      "Ask with the thing first: 店はどこですか (Where is the shop?).",
-      "Answer the same way: 店はあそこです.",
+      "Ask with the thing first: 砂糖はどこですか (Where is the sugar?).",
+      "Answer the same way: 砂糖はあそこです.",
       "Ask for the toilet: トイレはどこですか.",
-      "ここは店です means \"this place is a shop\": ここは X です says what the place is.",
+      "ここはお茶の店です means \"this is a tea shop\": ここは X です says what the place is.",
       "Put の after them for \"the … here / there\": ここの食べ物 (the food here), あそこの店 (the shop over there), どこのパン (bread from where?)."
     ],
     "examples": [
       [
-        "店はどこですか。",
-        "Where is the shop?",
+        "砂糖はどこですか。",
+        "Where is the sugar?",
         ""
       ],
       [
-        "店はあそこです。",
-        "The shop is over there.",
+        "砂糖はあそこです。",
+        "The sugar is over there.",
         ""
       ],
       [
@@ -437,8 +439,8 @@
     ],
     "mistakes": [
       [
-        "どこは店ですか。",
-        "店はどこですか。",
+        "どこは砂糖ですか。",
+        "砂糖はどこですか。",
         "Put the place you want first, then はどこですか."
       ]
     ]
@@ -494,17 +496,17 @@
     "examples": [
       [
         "パンを食べます。",
-        "I eat bread.",
+        "I'll eat bread.",
         ""
       ],
       [
         "お茶を飲みます。",
-        "I drink green tea.",
+        "I'll drink tea.",
         ""
       ],
       [
         "果物を買います。",
-        "I buy fruit.",
+        "I'll buy fruit.",
         ""
       ],
       [
@@ -544,12 +546,12 @@
     "examples": [
       [
         "パンを食べます。",
-        "I eat bread.",
+        "I'll eat bread.",
         ""
       ],
       [
         "水を飲みます。",
-        "I drink water.",
+        "I'll drink water.",
         ""
       ],
       [
@@ -559,7 +561,7 @@
       ],
       [
         "お茶とお菓子を買います。",
-        "I buy green tea and sweets.",
+        "I'll buy tea and sweets.",
         ""
       ]
     ],
@@ -1010,7 +1012,7 @@
     "points": [
       "から means \"from\", まで means \"until\" (a time) or \"as far as\" (a place).",
       "They come right after the time or place: 九時から五時まで.",
-      "A start time takes から: 九時から始まります.",
+      "You can use から to say what time something starts: 九時から始まります.",
       "まで with a place says how far: 町まで (as far as the town).",
       "Each can stand alone: 電車は五時までです (The trains run until 5:00)."
     ],
@@ -1040,7 +1042,7 @@
       [
         "九時まで始まります。",
         "九時から始まります。",
-        "A start time takes から (from), not まで (until)."
+        "から (from) goes with the start; まで (until) goes with the end."
       ],
       [
         "九時から五時からです。",
@@ -1056,6 +1058,7 @@
     ],
     "points": [
       "に after a clock time or a day of the week says when something happens: 七時に帰ります (I go home at 7:00).",
+      "With 始まります, both に and から are fine: 九時に始まります, 九時から始まります (it starts at 9:00).",
       "今 (now) takes no に: 今行きます. Words like “today”, “tomorrow” and “every day” (next place) take no に either.",
       "With は after the day, the day becomes the topic: 水曜日は行きません (On Wednesdays I don't go). は is common with negatives like this.",
       "〜ごろ (about) is often said without に: 九時ごろ帰ります."
@@ -1155,7 +1158,9 @@
     "points": [
       "で after a vehicle says how you travel: バスで行きます (I go by bus).",
       "The vehicle comes first, then で, then the verb: 電車で町へ行きます.",
-      "Going on foot takes no で: you just say “walk” (歩く, the next lesson).",
+      "Going on foot takes no で: you just use the verb 歩く (to walk).",
+      "で also goes after a count when you give the price of several things together: りんごは三つで三百円です (Apples are three for 300 yen).",
+      "The price of one takes no で: りんごは一つ百円です (Apples are 100 yen each).",
       "で has other uses too, which come later."
     ],
     "examples": [
@@ -1463,7 +1468,7 @@
       "Then add に and あります or います: 時計は箱の上にあります.",
       "With です you can leave out に and あります: 切符は財布の上です.",
       "The order is the other way round from English: 箱の上 is \"the box's top\", so: on the box.",
-      "More place words come in the next lesson: behind, next to, beside, near.",
+      "Other place words work the same way. 後ろ (うしろ) is behind. 隣 (となり) is next to. 横 (よこ) is beside. 近く (ちかく) and そば are near.",
       "は and が change what you are telling. 箱の中に時計があります says what is in the box; 時計は箱の中にあります says where the clock is."
     ],
     "examples": [
@@ -1575,7 +1580,7 @@
       ],
       [
         "お茶やコーヒーを飲みます。",
-        "I drink things like green tea and coffee.",
+        "I drink things like tea and coffee.",
         ""
       ],
       [
@@ -1616,7 +1621,7 @@
       ],
       [
         "お茶を飲みませんか。",
-        "Won't you have some green tea?",
+        "Won't you have some tea?",
         ""
       ],
       [
@@ -1703,7 +1708,7 @@
     "examples": [
       [
         "お茶を入れましょうか。",
-        "Shall I make some green tea?",
+        "Shall I make some tea?",
         ""
       ],
       [
@@ -1741,7 +1746,7 @@
       "何 ＋ が ＋ 欲しいですか"
     ],
     "points": [
-      "欲しいです says you want a thing: お茶が欲しいです (I want some green tea).",
+      "欲しいです says you want a thing: お茶が欲しいです (I want some tea).",
       "The thing you want takes が: 財布が欲しいです.",
       "欲しい is an い-adjective, so it goes like 大きい: 新しい財布が欲しいです.",
       "Say it about yourself, or ask the person you are talking to: 何が欲しいですか. Japanese says it another way about other people, which comes at a later level."
@@ -1749,7 +1754,7 @@
     "examples": [
       [
         "お茶が欲しいです。",
-        "I want some green tea.",
+        "I want some tea.",
         ""
       ],
       [
@@ -1811,7 +1816,7 @@
       ],
       [
         "新しいお茶が飲みたいです。",
-        "I want to drink the new green tea.",
+        "I want to drink the new tea.",
         ""
       ]
     ],
@@ -1886,7 +1891,7 @@
       "The question word goes where the answer would go: 晩ご飯はいつですか。― 七時です.",
       "A clock time takes に (七時に), but いつ takes no に: いつ来ましたか.",
       "To answer why, you can say what you came to do: どうして来ましたか。― 漢字を習いに来ました.",
-      "One more question word, for “how”, comes in the next lesson."
+      "どう asks “how”: 村はどうですか (How is the village?)."
     ],
     "examples": [
       [
@@ -2405,7 +2410,7 @@
       ],
       [
         "飲み物の中でお茶がいちばん好きです。",
-        "Of all drinks, I like green tea best.",
+        "Of all drinks, I like tea best.",
         ""
       ],
       [
@@ -2702,15 +2707,15 @@
       "今、Verb て-form ＋ います"
     ],
     "points": [
-      "て-form + います says what someone is doing right now: お茶を飲んでいます (I'm drinking green tea).",
-      "Compare お茶を飲みます (“I drink green tea” or “I'll have green tea”) with 今、お茶を飲んでいます (“I'm drinking green tea now”).",
+      "て-form + います says what someone is doing right now: お茶を飲んでいます (I'm drinking tea).",
+      "Compare お茶を飲みます (“I drink tea” or “I'll have tea”) with 今、お茶を飲んでいます (“I'm drinking tea now”).",
       "It is the same form as 住んでいます and 知っています. With verbs of doing, it means “now”.",
       "To ask about an action, name it: 何を飲んでいますか, 何を読んでいますか."
     ],
     "examples": [
       [
         "今、お茶を飲んでいます。",
-        "I'm drinking green tea now.",
+        "I'm drinking tea now.",
         ""
       ],
       [
@@ -2809,7 +2814,7 @@
       ],
       [
         "お茶を飲んでから、歌を歌いました。",
-        "I sang a song after drinking some green tea.",
+        "I sang a song after drinking some tea.",
         ""
       ],
       [
@@ -3326,7 +3331,7 @@
       ],
       [
         "お茶を飲みすぎました。",
-        "I drank too much green tea.",
+        "I drank too much tea.",
         ""
       ],
       [
@@ -3478,7 +3483,7 @@
       ],
       [
         "ご飯の後で、お茶を飲みます。",
-        "After the meal, we drink green tea.",
+        "After the meal, we drink tea.",
         "noun ＋ の後で"
       ],
       [
@@ -3618,7 +3623,7 @@
       ],
       [
         "お茶はもう飲みましたか。",
-        "Have you drunk your green tea already?",
+        "Have you drunk your tea already?",
         ""
       ],
       [

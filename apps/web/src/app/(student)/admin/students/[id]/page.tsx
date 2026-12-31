@@ -69,7 +69,8 @@ export default async function AdminStudent({ params }: { params: Promise<{ id: s
           {d.towns
             .filter((t) => t.places.some((p) => p.hasContent))
             .map((t) => {
-              const done = t.places.reduce((n, p) => n + p.done.length, 0);
+              // (lessons a place has no more are not counted: its dots do not show them)
+              const done = t.places.reduce((n, p) => n + lessonOrder(p.practice).filter((x) => p.done.includes(x)).length, 0);
               const total = t.places.filter((p) => p.hasContent).reduce((n, p) => n + lessonOrder(p.practice).length, 0);
               return (
                 <div key={`${t.rank}-${t.number}`}>

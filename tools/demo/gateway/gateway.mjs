@@ -57,14 +57,15 @@ function splitTop(s) {
 }
 
 let aliasN = 0;
-function selectList(table, spec, a) {
+// `ctx`: the filters on the rows of embedded tables (by table), and the values they are sent with.
+function selectList(table, spec, a, ctx) {
   const parts = splitTop(spec || "*");
   const out = [];
   for (const raw of parts) {
     const m = raw.match(/^(?:([a-z_][a-z0-9_]*):)?([a-z_][a-z0-9_]*)(?:!([a-z_]+))?\((.*)\)$/s);
     if (m) {
       const [, alias, rel, , inner] = m;
-      out.push(`${embed(table, a, rel, inner)} as "${alias || rel}"`);
+      out.push(`${embed(table, a, rel, inner, ctx)} as "${alias || rel}"`);
       continue;
     }
     if (raw === "*") { out.push(`${a}.*`); continue; }
@@ -78,7 +79,7 @@ function selectList(table, spec, a) {
   return out.join(", ");
 }
 
-function embed(table, a, rel, inner) {
+function embed(table, a, rel, inner, ctx) {
   const viaCol = schema.fks.find((f) => f.t === table && f.c === rel);
   if (viaCol) {
     const b = `e${++aliasN}`;
@@ -92,7 +93,10 @@ function embed(table, a, rel, inner) {
   }
   const one = schema.fks.find((f) => f.t === rel && f.ft === table);
   if (one) {
-    return `coalesce((select jsonb_agg(to_jsonb(x)) from (select ${selectList(rel, inner, b)} from public."${rel}" ${b} where ${b}."${one.c}" = ${a}."${one.fc}") x), '[]'::jsonb)`;
+    const own = ctx?.filters[rel];
+    const only = own ? ` and ${whereClause(rel, own, b, ctx.values).replace(/^where /, "")}` : "";
+    if (inner === "count") return `(select jsonb_build_array(jsonb_build_object('count', count(*))) from public."${rel}" ${b} where ${b}."${one.c}" = ${a}."${one.fc}"${only})`;
+    return `coalesce((select jsonb_agg(to_jsonb(x)) from (select ${selectList(rel, inner, b)} from public."${rel}" ${b} where ${b}."${one.c}" = ${a}."${one.fc}"${only}) x), '[]'::jsonb)`;
   }
   throw httpError(400, "PGRST200", `no relationship between ${table} and ${rel}`);
 }
@@ -263,7 +267,15 @@ async function rest(req, res, url) {
   if (!IDENT.test(table) || !schema.cols[table]) throw httpError(404, "42P01", `relation ${table} does not exist`);
   aliasN = 0;
   const values = [];
-  const where = whereClause(table, params, "a0", values);
+  // A filter on the many rows of an embedded table (items.kind with items(count)) picks among those, not among the rows.
+  const filters = {};
+  const own = params.filter(([key, raw]) => {
+    const [to, col] = key.split(".");
+    if (!col || !schema.cols[to]?.has(col) || schema.fks.some((f) => f.t === table && f.ft === to) || !schema.fks.some((f) => f.t === to && f.ft === table)) return true;
+    (filters[to] ??= []).push([col, raw]);
+    return false;
+  });
+  const where = whereClause(table, own, "a0", values);
 
   return asUser(req, async (c) => {
     let source = `public."${table}"`;
@@ -315,7 +327,7 @@ async function rest(req, res, url) {
     if (req.method === "HEAD") return send(res, 200, null, headers);
     const limit = q.limit ? `limit ${Number(q.limit)}` : "";
     const offset = q.offset ? `offset ${Number(q.offset)}` : "";
-    const sql = `select to_jsonb(x) j from (select ${selectList(table, q.select, "a0")} from ${source} a0 ${where} ${orderClause(q.order, table, "a0")} ${limit} ${offset}) x`;
+    const sql = `select to_jsonb(x) j from (select ${selectList(table, q.select, "a0", { filters, values })} from ${source} a0 ${where} ${orderClause(q.order, table, "a0")} ${limit} ${offset}) x`;
     const r = await c.query(sql, values);
     const rows = r.rows.map((x) => x.j);
     if (wantsObject) {

@@ -2,7 +2,7 @@
  * Pure helpers for the admin pages (Japanese, as the staff screens are): how an exercise reads in a lesson preview,
  * and how long ago something happened.
  */
-import type { Exercise } from "@/lib/lesson/build";
+import type { Cue, Exercise } from "@/lib/lesson/build";
 
 /** The name of each kind of exercise, as the preview shows it. */
 export const EXERCISE_KIND: Record<Exercise["kind"], string> = {
@@ -29,6 +29,9 @@ export const EXERCISE_KIND: Record<Exercise["kind"], string> = {
 
 const x0 = (source?: string) => (source ? `「${source}」→ ` : "");
 
+/** The line a reply answers, and its scene. */
+const cued = (cue?: Cue) => (cue ? `${cue.scene ? `${cue.scene} ` : ""}${cue.name}「${cue.ja}」→ ${cue.hint} ` : "");
+
 /** One exercise in a line or two: what is asked, and the answer. */
 export function exerciseSummary(e: Exercise): { kind: string; prompt: string; answer: string } {
   const kind = EXERCISE_KIND[e.kind];
@@ -50,7 +53,7 @@ export function exerciseSummary(e: Exercise): { kind: string; prompt: string; an
     case "memory":
       return { kind, prompt: e.pairs.map((p) => p.ja).join("・"), answer: e.pairs.map((p) => `${p.ja}=${p.en}`).join("、") };
     case "build":
-      return { kind, prompt: e.say ? `（音声）${e.en}` : e.en, answer: e.answer };
+      return { kind, prompt: cued(e.cue) + (e.say ? `（音声）${e.en}` : e.en), answer: e.answer };
     case "fill":
       return { kind, prompt: `${e.before}＿＿${e.after}（${e.en}）`, answer: e.options[e.answer] ?? "" };
     case "type":

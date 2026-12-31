@@ -35,9 +35,11 @@ export const lessonOrder = (practice = 0): number[] => [1, 2, ...Array.from({ le
 const SQUARE = 3;
 
 /** A place's lessons shared out over the squares it takes on the map (the user, 2026-12-23: never ten on one): 3 to 5
- * on each, played one square after the other. Ten are 3, 3 and 4; a place with its own three alone is one square. */
+ * on each, played one square after the other. Ten are 3, 3 and 4, eight are 3, 3 and 2 (the last square has no new words:
+ * the user, 2026-12-27); a place with its own three alone is one square. */
 export function squaresOf(practice = 0): number[][] {
   const order = lessonOrder(practice);
+  if (order.length === 3 * SQUARE - 1) return [order.slice(0, SQUARE), order.slice(SQUARE, 2 * SQUARE), order.slice(2 * SQUARE)];
   const n = Math.max(1, Math.floor(order.length / SQUARE));
   const least = Math.floor(order.length / n);
   const more = order.length % n; // (the last squares take one more)
@@ -59,10 +61,13 @@ export const practiceIndex = (lesson: number) => (lesson >= FIRST ? lesson - FIR
 
 export const skillOf = (index: number, practice: number): Skill => SKILLS[practice][index - 1];
 
-/** What a practice lesson is called on the map; null for the place's own three. */
-export const lessonName = (lesson: number, practice: number): string | null => {
+/** What a practice lesson is called on the map; null for the place's own three, and for one that brings new words
+ * (`fresh`: the numbers of those that do, ./rules.ts). */
+export const lessonName = (lesson: number, practice: number, fresh: readonly number[] = []): string | null => {
   const i = practiceIndex(lesson);
-  if (!i || i > practice) return null;
+  if (!i || i > practice || fresh.includes(lesson)) return null;
+  // (the practice of those places is of every kind)
+  if (fresh.length) return "Practice";
   const skill = skillOf(i, practice);
   return (aimOfPractice(i, practice) === "use" && USE_NAMES[skill]) || SKILL_NAMES[skill];
 };

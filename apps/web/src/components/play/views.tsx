@@ -1,22 +1,24 @@
 "use client";
 
 import { Check, Heart, Lightbulb, Mic, Play as PlayIcon, Snail, Sparkles, Volume2, X as XIcon } from "lucide-react";
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Furigana } from "@/components/furigana";
+import { btn } from "@/components/game/ui";
 import { GrammarDetail } from "@/components/grammar-card";
 import { Glossed, usePictureAlt } from "@/components/word-card";
-import type { Exercise } from "@/lib/lesson/build";
+import { dropSlot } from "@/lib/lesson/drop-slot";
+import { buildSaid, type Cue, type Exercise } from "@/lib/lesson/build";
 import { saidAloud, saidStart } from "@/lib/lesson/aloud";
 import { optionColumns } from "@/lib/lesson/columns";
 import { toKana, typedIsRight } from "@/lib/lesson/kana";
 import { romajiOf } from "@/lib/lesson/script";
 import { optionSays, pairSays } from "@/lib/lesson/ahead";
 import { tileSpeech, type Voice, voiceOfSpeaker, wordSpeechText } from "@/lib/speech";
-import { nativePlugin } from "@/lib/native";
-import { NativeRecognizer } from "@/lib/native-speech";
+import { recognizerClass } from "@/lib/listen";
+import { MIC_LABEL, UNHEARD, useMic } from "./mic";
 import { useGate, useRuby, useRubyMixed, useShow } from "./script";
-import { isSpeaking, onSpeakingChange, play, speak, speakAll, speechRefused, stopSpeaking } from "./sound";
+import { heardNow, isSpeaking, onHeardChange, onSpeakingChange, play, speak, speakAll, speakAside, speechRefused } from "./sound";
 
 /** The English of the sentence a question is about, under its Japanese: it says what to answer, so it is read as easily
  * as the question itself, set apart by a line. */
@@ -30,6 +32,65 @@ const ENGLISH = "font-semibold text-stone-700";
  * a screen, docs/世界観.md 5 節). */
 function Asks({ children }: { children: ReactNode }) {
   return <div className={`rounded-3xl px-5 py-4 text-[15px] font-semibold text-stone-800 flat:py-2.5 ${CARD}`}>{children}</div>;
+}
+
+/** The talk so far, one line under the other: theirs on the left, yours on the right. */
+export function TalkSoFar({ lines }: { lines: NonNullable<Cue["before"]> }) {
+  return lines.map((l, i) => (
+    <div key={i} className={`w-fit max-w-[88%] rounded-3xl px-4 py-1 ${l.name === "You" ? "ml-auto rounded-br-lg bg-[#dfe8cf]" : `rounded-bl-lg ${CARD}`}`}>
+      <span className="sr-only">{l.name}: </span>
+      <Glossed text={l.ja} className="jp block text-base" />
+    </div>
+  ));
+}
+
+/** The whole talk once your last reply is right, with the line that ends it, said aloud. */
+function TalkEnd({ cue, end, reply, en }: { cue: Cue; end: NonNullable<Cue["end"]>; reply: string; en: string }) {
+  const voice = voiceOfSpeaker(cue.name);
+  useEffect(() => {
+    const t = setTimeout(() => speak(end.ja, false, voice), 900); // (after the sound of a right answer)
+    return () => clearTimeout(t);
+  }, [end.ja, voice]);
+  return (
+    <div className="space-y-2.5">
+      <TalkSoFar lines={[...cue.before, { name: cue.name, ja: cue.ja }, { name: "You", ja: reply }]} />
+      <p className={`text-right text-[15px] ${ENGLISH}`}>{en}</p>
+      <TalkSoFar lines={[{ name: cue.name, ja: end.ja }]} />
+      <p className={`text-[15px] ${ENGLISH}`}>{end.en}</p>
+    </div>
+  );
+}
+
+/** What someone says to you, where you are, and what to answer: the answer is your reply. The line's English shows on a
+ * tap, for reading it is part of the question; the answer's comes once answered. Said aloud at the start. */
+function CueCard({ cue }: { cue: Cue }) {
+  const [english, setEnglish] = useState(false);
+  const voice = voiceOfSpeaker(cue.name);
+  useEffect(() => {
+    const t = setTimeout(() => speak(cue.ja, false, voice), 300);
+    return () => clearTimeout(t);
+  }, [cue.ja, voice]);
+  return (
+    <div className="space-y-2.5 text-left">
+      <TalkSoFar lines={cue.before} />
+      {cue.scene ? <p className="text-base font-semibold text-stone-600">{cue.scene}</p> : null}
+      <div className={`rounded-3xl rounded-bl-lg px-4 py-2.5 ${CARD}`}>
+        <span className="block text-xs font-extrabold tracking-wide text-stone-500 uppercase">{cue.name}</span>
+        <span className="mt-0.5 flex items-center gap-3">
+          <Glossed text={cue.ja} className="jp block min-w-0 flex-1 text-xl" />
+          <SpeakButton text={cue.ja} voice={voice} />
+        </span>
+        {english ? (
+          <span className={`block text-[15px] ${ENGLISH}`}>{cue.en}</span>
+        ) : (
+          <button type="button" onClick={() => setEnglish(true)} className="py-1 text-sm font-bold text-stone-500 underline underline-offset-4 hover:text-stone-700">
+            Show English
+          </button>
+        )}
+      </div>
+      <p className="text-lg leading-snug font-bold text-stone-800">{cue.hint}</p>
+    </div>
+  );
 }
 
 /** What a graded exercise reports up: is an answer ready to check, and is it right. */
@@ -115,7 +176,7 @@ function Options({ options, ja, asksReading, picked, setPicked, checked, answer,
               onClick={() => {
                 setPicked(i);
                 play("tap");
-                if (ja) speak(optionSays({ asksReading }, o));
+                if (ja) speakAside(optionSays({ asksReading }, o));
               }}
               aria-pressed={i === picked}
               className={`${optionClass(state)} low:py-2 flat:h-full`}
@@ -655,7 +716,7 @@ export function MatchView({ x, onDone }: { x: Extract<Exercise, { kind: "match" 
 }
 
 /** Where a dragged tile is: which tile, where it came from, where the pointer is, and where it would drop. */
-type Drag = { tile: number; from: "bank" | "answer"; dx: number; dy: number; x: number; y: number; w: number; moved: boolean; at: number | null };
+type Drag = { tile: number; from: "bank" | "answer"; dx: number; dy: number; x: number; y: number; w: number; h: number; moved: boolean; at: number | null };
 
 const TILE =
   `jp touch-none select-none rounded-[5px_12px_12px_5px] px-3.5 py-1.5 text-lg transition ${WOOD.idle}`;
@@ -706,7 +767,7 @@ export function BuildView({
   // A tile read differently by its sentence (空いて, 開きます, 一日) is said as the sentence reads it.
   const sayTile = (tile: number) => {
     const t = tileSpeech(x.tiles[tile], x.answer);
-    speak(t.text, false, "nanami", t.say);
+    speakAside(t.text, t.say);
   };
   const tap = (tile: number, from: "bank" | "answer") => {
     if (from === "bank") {
@@ -716,19 +777,21 @@ export function BuildView({
     play("tap");
   };
 
-  // Where in the line a tile let go at (px, py) goes: before the first other tile it comes before, in reading
-  // order; null when it is let go away from the line.
-  const dropAt = (px: number, py: number, tile: number): number | null => {
-    const box = answerBox.current?.getBoundingClientRect();
-    if (!box || px < box.left - 24 || px > box.right + 24 || py < box.top - 40 || py > box.bottom + 40) return null;
-    const others = chosen.filter((n) => n !== tile);
-    for (let k = 0; k < others.length; k++) {
-      const r = placed.current.get(others[k])?.getBoundingClientRect();
-      if (!r) continue;
-      if (py < r.top) return k;
-      if (py <= r.bottom && px < r.left + r.width / 2) return k;
-    }
-    return others.length;
+  // Where in the line the dragged tile goes with the pointer at (px, py): the place nearest to the tile as it is
+  // drawn; null when it is away from the line.
+  const dropAt = (d: Drag, px: number, py: number): number | null => {
+    const el = answerBox.current;
+    const box = el?.getBoundingClientRect();
+    if (!el || !box || px < box.left - 24 || px > box.right + 24 || py < box.top - 40 || py > box.bottom + 40) return null;
+    const css = getComputedStyle(el);
+    const [padX, padY] = [parseFloat(css.paddingLeft), parseFloat(css.paddingTop)];
+    const others = chosen.filter((n) => n !== d.tile).map((n) => {
+      const tile = placed.current.get(n);
+      return { w: tile?.offsetWidth ?? 0, h: tile?.offsetHeight ?? 0 };
+    });
+    const x = px - d.dx - box.left - el.clientLeft - padX;
+    const y = py - d.dy - box.top - el.clientTop - padY;
+    return dropSlot({ w: d.w, h: d.h }, others, el.clientWidth - 2 * padX, parseFloat(css.columnGap) || 0, x, y);
   };
 
   const handlers = (tile: number, from: "bank" | "answer") => ({
@@ -737,7 +800,7 @@ export function BuildView({
       const r = e.currentTarget.getBoundingClientRect();
       e.currentTarget.setPointerCapture(e.pointerId);
       lifting.current = false;
-      setDrag({ tile, from, dx: e.clientX - r.left, dy: e.clientY - r.top, x: e.clientX, y: e.clientY, w: r.width, moved: false, at: null });
+      setDrag({ tile, from, dx: e.clientX - r.left, dy: e.clientY - r.top, x: e.clientX, y: e.clientY, w: e.currentTarget.offsetWidth, h: e.currentTarget.offsetHeight, moved: false, at: null });
     },
     onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
       if (!drag || drag.tile !== tile) return;
@@ -748,14 +811,14 @@ export function BuildView({
         lifting.current = true;
         sayTile(tile);
       }
-      setDrag({ ...drag, x: e.clientX, y: e.clientY, moved: true, at: dropAt(e.clientX, e.clientY, tile) });
+      setDrag({ ...drag, x: e.clientX, y: e.clientY, moved: true, at: dropAt(drag, e.clientX, e.clientY) });
     },
     onPointerUp: (e: React.PointerEvent<HTMLButtonElement>) => {
       if (!drag || drag.tile !== tile) return;
       const d = drag;
       setDrag(null);
       if (!d.moved) return tap(tile, from);
-      const at = dropAt(e.clientX, e.clientY, tile);
+      const at = dropAt(d, e.clientX, e.clientY);
       if (at === null) {
         if (from === "answer") {
           take(tile);
@@ -775,24 +838,28 @@ export function BuildView({
   });
 
   const lifted = drag?.moved ? drag.tile : null;
-  // The line as shown: a lifted tile keeps its place in the DOM (it holds the pointer) but is hidden, and a gap
-  // shows where it would drop.
-  const line: (number | "gap")[] = [...chosen];
-  if (drag?.moved && drag.at !== null) {
-    const others = chosen.filter((n) => n !== lifted);
-    const before = others[drag.at];
-    line.splice(before === undefined ? line.length : line.indexOf(before), 0, "gap");
-  }
+  // While a tile is dragged, the tiles keep their places in the DOM: a button that is moved there loses the pointer
+  // it holds, and the drag stops halfway. The gap that shows where the tile would drop is always the last child, and
+  // CSS order puts it in its place.
+  const gapAt = drag?.moved ? drag.at : null;
+  const others = chosen.filter((n) => n !== lifted);
 
+  const said = checked && x.cue?.end ? buildSaid(x, chosen.map((i) => x.tiles[i])) : undefined;
+  if (x.cue?.end && said) return <TalkEnd cue={x.cue} end={x.cue.end} reply={said} en={x.en} />;
   return (
     <div className="space-y-6 flat:space-y-3">
-      <Title>{x.say ? "Write what you hear" : "Write this in Japanese"}</Title>
+      {x.cue?.before.length ? null : <Title>{x.cue ? "Reply in Japanese" : x.say ? "Write what you hear" : "Write this in Japanese"}</Title>}
       {x.say ? (
         <div className="flex items-end justify-center gap-4">
           <SpeakButton text={x.say} size="lg" />
           <SpeakButton text={x.say} slow />
           {checked ? <p className={`self-center text-lg ${ENGLISH}`}>{x.en}</p> : null}
         </div>
+      ) : x.cue ? (
+        <>
+          <CueCard cue={x.cue} />
+          {checked ? <p className={`text-lg ${ENGLISH}`}>{x.en}</p> : null}
+        </>
       ) : (
         <Asks>
           <span className="text-xl">{x.en}</span>
@@ -806,24 +873,24 @@ export function BuildView({
         }`}
       >
         {chosen.length === 0 && !drag?.moved ? <span className="px-1 text-sm font-semibold text-stone-400">Tap or drag the words here</span> : null}
-        {line.map((i) =>
-          i === "gap" ? (
-            <span key="gap" aria-hidden className="h-[2.6rem] rounded-xl border-2 border-dashed border-sky-300 bg-sky-100/60" style={{ width: drag?.w }} />
-          ) : (
-            <button
-              key={i}
-              ref={(el) => {
-                if (el) placed.current.set(i, el);
-                else placed.current.delete(i);
-              }}
-              type="button"
-              disabled={checked}
-              {...handlers(i, "answer")}
-              className={i === lifted ? `${TILE} pointer-events-none absolute opacity-0` : `${TILE} animate-pop cursor-grab active:cursor-grabbing`}
-            >
-              {tileText(x.tiles[i])}
-            </button>
-          ),
+        {chosen.map((i) => (
+          <button
+            key={i}
+            ref={(el) => {
+              if (el) placed.current.set(i, el);
+              else placed.current.delete(i);
+            }}
+            type="button"
+            disabled={checked}
+            {...handlers(i, "answer")}
+            style={gapAt === null || i === lifted ? undefined : { order: others.indexOf(i) < gapAt ? 0 : 2 }}
+            className={i === lifted ? `${TILE} pointer-events-none absolute opacity-0` : `${TILE} animate-pop cursor-grab active:cursor-grabbing`}
+          >
+            {tileText(x.tiles[i])}
+          </button>
+        ))}
+        {gapAt === null ? null : (
+          <span aria-hidden className="rounded-xl border-2 border-dashed border-sky-300 bg-sky-100/60" style={{ width: drag?.w, height: drag?.h, order: 1 }} />
         )}
       </div>
       <div className="flex flex-wrap justify-center gap-2.5">
@@ -1088,115 +1155,92 @@ export function ComprehendView({ x, checked, onAnswer }: { x: Extract<Exercise, 
   );
 }
 
-export type Recognizer = {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  start(): void;
-  abort(): void;
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: ((e: { error: string }) => void) | null;
-  onend: (() => void) | null;
-};
-export const recognizerClass = () =>
-  typeof window === "undefined"
-    ? undefined
-    : nativePlugin("SpeechRecognition")
-      ? NativeRecognizer
-      : ((window as unknown as { SpeechRecognition?: new () => Recognizer; webkitSpeechRecognition?: new () => Recognizer }).SpeechRecognition ??
-      (window as unknown as { webkitSpeechRecognition?: new () => Recognizer }).webkitSpeechRecognition);
-
 /** What a student is told when only the start of the answer was heard. The first time costs no try. */
 export const CUT_SHORT = "I only heard the start. Say it all in one go.";
 
-/** Say a run of words or sentences aloud, one after another. Two tries each; a miss just moves on. Browsers
- * without speech recognition skip the whole run. */
+/** Who is heard while a sentence to say is read by itself (./sound.ts, `heardNow`). */
+const MODEL = "model";
+
+/** Say a run of words or sentences aloud, one after another. Two tries each; a miss waits, and the student may say the
+ * browser misheard. Browsers without speech recognition skip the whole run. */
 export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "say" }>; onDone: (right: boolean) => void; onSkip: () => void }) {
   const ruby = useRuby();
   const [at, setAt] = useState(0);
   const [marks, setMarks] = useState<(boolean | null)[]>(() => x.items.map(() => null));
   const [tries, setTries] = useState(0);
-  const [listening, setListening] = useState(false);
+  const { mic, listen: hear, hush, busy } = useMic();
+  const listening = mic !== "off";
   const [problem, setProblem] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
-  const rec = useRef<Recognizer | null>(null);
+  const [missed, setMissed] = useState(false); // (heard twice and not right: waiting for the student)
+  const goOn = useRef<HTMLButtonElement>(null);
   const cutOnce = useRef(false);
   const can = typeof window !== "undefined" && !!recognizerClass();
   const item = x.items[Math.min(at, x.items.length - 1)];
 
-  const hush = () => {
-    const r = rec.current;
-    rec.current = null; // (what it still sends is not of this answer)
-    r?.abort();
-    setListening(false);
-  };
   // The microphone must not hear the app read the answer: it would pass before the student has said it.
   useEffect(() => {
     const off = onSpeakingChange(() => isSpeaking() && hush());
-    return () => {
-      off();
-      hush();
-    };
+    return off;
   }, []);
   useEffect(() => {
     if (finished) return;
-    const t = setTimeout(() => !rec.current && speak(item.text), 250);
+    const t = setTimeout(() => !busy() && speak(item.text, false, "nanami", undefined, MODEL), 250);
     return () => clearTimeout(t);
   }, [item.text, finished]);
+  // The sentence is heard to its end before the microphone can be pressed: pressing it would cut the sentence off (the
+  // user, 2026-12-29). Only while it sounds, not while it is fetched: on a slow line nobody is kept waiting.
+  const reading = useSyncExternalStore(onHeardChange, () => heardNow() === MODEL, () => false);
 
+  const marked = (ok: boolean) => marks.map((m, i) => (i === at ? ok : m));
   const mark = (ok: boolean) => {
     hush();
-    const next = marks.map((m, i) => (i === at ? ok : m));
+    const next = marked(ok);
     setMarks(next);
     play(ok ? "right" : "wrong");
-    setTimeout(
-      () => {
-        setTries(0);
-        setProblem(null);
-        cutOnce.current = false;
-        if (at + 1 < x.items.length) setAt(at + 1);
-        else {
-          setFinished(true);
-          const good = next.filter(Boolean).length;
-          onDone(good >= Math.ceil(x.items.length / 2));
-        }
-      },
-      ok ? 650 : 1000,
-    );
+    setTimeout(() => go(next), ok ? 650 : 1000);
+  };
+  const miss = () => {
+    hush();
+    setMarks(marked(false));
+    setProblem(null);
+    setMissed(true);
+    play("wrong");
+  };
+  useEffect(() => {
+    if (missed) goOn.current?.focus({ preventScroll: true });
+  }, [missed]);
+  /** On to the next one, with these marks so far. */
+  const go = (next: (boolean | null)[]) => {
+    setMarks(next);
+    setMissed(false);
+    setTries(0);
+    setProblem(null);
+    cutOnce.current = false;
+    if (at + 1 < x.items.length) setAt(at + 1);
+    else {
+      setFinished(true);
+      const good = next.filter(Boolean).length;
+      onDone(good >= Math.ceil(x.items.length / 2));
+    }
   };
 
   const listen = () => {
-    const R = recognizerClass();
-    if (!R || finished) return;
-    hush();
-    stopSpeaking();
-    const r = new R();
-    r.lang = "ja-JP";
-    r.interimResults = false;
-    r.maxAlternatives = 5;
-    r.onresult = (e) => {
-      if (rec.current !== r) return;
-      const alts = Array.from(e.results[0] ?? []).map((a) => a.transcript);
-      setProblem(null);
-      if (saidAloud(alts, item.answers, x.unit)) mark(true);
-      else if (x.unit === "sentence" && !cutOnce.current && saidStart(alts, item.answers)) {
-        cutOnce.current = true;
-        setProblem(CUT_SHORT);
-      } else if (tries + 1 >= 2) mark(false);
-      else setTries(tries + 1);
-    };
-    r.onerror = (e) => {
-      if (rec.current !== r) return;
-      setProblem(e.error === "not-allowed" ? "Allow the microphone to answer by speaking." : e.error === "no-speech" ? "I didn't hear anything. Try again." : "Something went wrong. Try again.");
-    };
-    r.onend = () => {
-      if (rec.current !== r) return;
-      rec.current = null;
-      setListening(false);
-    };
-    rec.current = r;
-    setListening(true);
-    r.start();
+    if (finished) return;
+    setProblem(null);
+    hear({
+      word: x.unit === "word",
+      accept: (heard) => saidAloud(heard, item.answers, x.unit),
+      onHeard: (heard, right) => {
+        if (right) mark(true);
+        else if (x.unit === "sentence" && !cutOnce.current && saidStart(heard, item.answers)) {
+          cutOnce.current = true;
+          setProblem(CUT_SHORT);
+        } else if (tries + 1 >= 2) miss();
+        else setTries(tries + 1);
+      },
+      onUnheard: (why, muted) => setProblem(muted ?? UNHEARD[why]),
+    });
   };
 
   const state = marks[at];
@@ -1231,19 +1275,29 @@ export function SayView({ x, onDone, onSkip }: { x: Extract<Exercise, { kind: "s
         <div className="flex flex-col items-center gap-3">
           <button
             type="button"
-            disabled={finished || listening || state !== null}
+            disabled={finished || listening || reading || state !== null}
             onClick={listen}
             aria-label="Speak"
             className={`flex size-24 items-center justify-center rounded-full text-white transition disabled:opacity-60 ${
-              listening ? "animate-pulse bg-[#2f4a6b] shadow-[0_0_0_10px_rgba(47,74,107,0.2)]" : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
+              mic === "on" ? "animate-pulse bg-[#2f4a6b] shadow-[0_0_0_10px_rgba(47,74,107,0.2)]" : "bg-[#3f5a3a] shadow-[0_5px_0_#2a3d27] hover:-translate-y-0.5"
             }`}
           >
             <Mic className="size-10" aria-hidden />
           </button>
           <p className="text-sm font-bold text-stone-500">
-            {state === true ? "Nice!" : state === false ? "Let's go on" : listening ? "Listening…" : tries ? "Almost — try once more" : "Tap and speak"}
+            {state === true ? "Nice!" : state === false ? (missed ? "Not quite" : "Let's go on") : mic !== "off" ? MIC_LABEL[mic] : reading ? "Listen first…" : tries ? "Almost — try once more" : "Tap and speak"}
           </p>
           {problem ? <p className="text-sm font-bold text-rose-600">{problem}</p> : null}
+          {missed ? (
+            <>
+              <button ref={goOn} type="button" onClick={() => go(marks)} className={`${btn.cover} w-full max-w-xs`}>
+                {at + 1 < x.items.length ? "Next" : "Done"}
+              </button>
+              <button type="button" onClick={() => go(marked(true))} className="text-sm font-extrabold text-stone-500 underline underline-offset-4 hover:text-stone-700">
+                I said it right
+              </button>
+            </>
+          ) : null}
           {!finished && state === null ? (
             <button type="button" onClick={() => mark(false)} className="text-xs font-extrabold tracking-wide text-stone-400 uppercase hover:text-stone-600">
               Skip this one

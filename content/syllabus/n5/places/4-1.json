@@ -1,7 +1,7 @@
 {
   "words": {
     "起きる": ["to get up, to wake up", "きつねさんは五時に起きます。", "Kitsune gets up at 5:00."],
-    "朝": ["morning", "朝はお茶を飲みます。", "In the morning I drink green tea."],
+    "朝": ["morning", "朝はお茶を飲みます。", "In the morning I drink tea."],
     "朝ご飯": ["breakfast", "朝ご飯は七時です。", "Breakfast is at 7:00."],
     "毎朝": ["every morning", "毎朝六時半に起きます。", "I get up at 6:30 every morning."],
     "洗う": ["to wash", "かっぱさんはコップを洗います。", "Kappa washes the glasses."],
@@ -20,7 +20,7 @@
     ["明日は六時に起きます。", "Tomorrow I'll get up at 6:00."],
     ["日曜日は九時ごろ起きます。", "On Sundays I get up around 9:00."],
     ["かっぱさん、起きましたか。", "Kappa, are you up?"],
-    ["朝のお茶はおいしいですね。", "Morning green tea is delicious, isn't it?"],
+    ["朝のお茶はおいしいですね。", "Morning tea is delicious, isn't it?"],
     ["朝の電車は七時に出ます。", "The morning train leaves at 7:00.", ["七時に朝の電車は出ます。"]],
     ["朝は村の道を歩きます。", "In the morning I walk along the village road."],
     ["朝ご飯は何時ですか。", "What time is breakfast?"],
@@ -29,7 +29,7 @@
     ["かっぱさんは朝ご飯を食べませんでした。", "Kappa didn't eat breakfast."],
     ["朝ご飯にパンとバターを食べます。", "I eat bread and butter for breakfast.", ["朝ご飯にバターとパンを食べます。", "パンとバターを朝ご飯に食べます。", "バターとパンを朝ご飯に食べます。"]],
     ["明日の朝ご飯は何ですか。", "What's for breakfast tomorrow?"],
-    ["毎朝、お茶を飲みますか。", "Do you drink green tea every morning?", ["お茶を毎朝飲みますか。"]],
+    ["毎朝、お茶を飲みますか。", "Do you drink tea every morning?", ["お茶を毎朝飲みますか。"]],
     ["毎朝、駅まで歩きます。", "I walk to the station every morning.", ["駅まで毎朝歩きます。"]],
     ["かっぱさんは毎朝、牛乳を飲みます。", "Kappa drinks milk every morning.", ["かっぱさんは牛乳を毎朝飲みます。", "毎朝、かっぱさんは牛乳を飲みます。"]],
     ["お皿を洗います。", "I wash the plates."],

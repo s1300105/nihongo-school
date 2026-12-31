@@ -44,6 +44,22 @@ describe("NativeRecognizer", () => {
     expect(sr.stop).toHaveBeenCalled();
   });
 
+  it("is ready only once the phone has opened the microphone", async () => {
+    const { sr } = fakeApp();
+    let opened = () => {};
+    sr.start.mockImplementationOnce(() => new Promise<void>((done) => (opened = done)));
+    const r = new NativeRecognizer();
+    const ready = vi.fn();
+    r.onaudiostart = ready;
+    r.start();
+    await new Promise((res) => setTimeout(res, 0));
+    expect(ready).not.toHaveBeenCalled();
+    opened();
+    await new Promise((res) => setTimeout(res, 0));
+    expect(ready).toHaveBeenCalledTimes(1);
+    r.abort();
+  });
+
   it("reports no speech when nothing was heard", async () => {
     vi.useFakeTimers();
     fakeApp();

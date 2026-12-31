@@ -4,7 +4,7 @@
     "六つ": ["six (things)", "みかんを六つください。", "Six mandarin oranges, please."],
     "七つ": ["seven (things)", "みかんを七つください。", "Seven mandarin oranges, please."],
     "八つ": ["eight (things)", "卵を八つおねがいします。", "Eight eggs, please."],
-    "九つ": ["nine (things)", "九つください。", "Nine, please."],
+    "九つ": ["nine (things)", "りんごを九つください。", "Nine apples, please."],
     "〜枚": ["(counter for flat things)", "パンを二枚ください。", "Two slices of bread, please."],
     "〜本": ["(counter for long things)", "フォークを二本ください。", "Two forks, please."],
     "箸": ["chopsticks", "箸をください。", "Chopsticks, please."],
@@ -13,7 +13,7 @@
     "コップ": ["glass (for drinking)", "コップを二つください。", "Two glasses, please."],
     "お皿": ["plate", "お皿を三枚ください。", "Three plates, please."],
     "ナイフ": ["knife", "ナイフをください。", "A knife, please."],
-    "箱": ["box", "箱は大きいです。", "The box is big."]
+    "箱": ["box", "この箱は大きいです。", "This box is big."]
   },
   "grammar": {
     "G16": {
@@ -62,7 +62,7 @@
     ["ナイフは一本二百円です。", "Knives are 200 yen each."],
     ["箱は大きいですよ。", "The box is big.", ["箱は大きいです。"]],
     ["この箱は小さいですね。", "This box is small, isn't it?"],
-    ["このお茶はおいしいですね。", "This green tea is delicious, isn't it?"],
+    ["このお茶はおいしいですね。", "This tea is delicious, isn't it?"],
     ["りんごは安いですよ。", "The apples are cheap.", ["りんごは安いです。"]],
     ["この店は大きいですね。", "This shop is big, isn't it?"],
     ["コップを六つください。", "Six glasses, please.", ["コップを六つおねがいします。", "コップを六個ください。", "コップを六個おねがいします。"]],
@@ -166,9 +166,9 @@
     ["お皿は六枚じゃないです。", "There aren't six plates."],
     ["コップは六つですよ。", "There are six glasses.", ["コップは六個ですよ。", "コップは六つです。", "コップは六個です。"]],
     ["箱は六つですか。", "Six boxes?", ["箱は六個ですか。"]],
-    ["きつねさんのお菓子は六つです。", "Kitsune has six sweets.", ["きつねさんのお菓子は六個です。"]],
+    ["鈴木さんのお菓子は六つです。", "Suzuki has six sweets.", ["鈴木さんのお菓子は六個です。"]],
     ["六つ全部ください。", "All six, please.", ["六つ全部おねがいします。", "六個全部ください。", "六個全部おねがいします。"]],
-    ["たぬきさんのりんごは七つです。", "Tanuki has seven apples.", ["たぬきさんのりんごは七個です。"]],
+    ["田中さんのりんごは七つです。", "Tanaka has seven apples.", ["田中さんのりんごは七個です。"]],
     ["飴を七つおねがいします。", "Seven candies, please.", ["飴を七つください。", "飴を七個おねがいします。", "飴を七個ください。"]],
     ["七つですか。はい、七つです。", "Seven? Yes, seven.", ["七個ですか。はい、七個です。", "七つですか。ええ、七つです。", "七個ですか。ええ、七個です。"]],
     ["お菓子は七つですよ。", "There are seven sweets.", ["お菓子は七個ですよ。", "お菓子は七つです。", "お菓子は七個です。"]],
@@ -197,7 +197,7 @@
     ["箸はどれですか。", "Which ones are the chopsticks?"],
     ["これは先生の箸ですか。", "Are these the teacher's chopsticks?"],
     ["その箸は誰の箸ですか。", "Whose chopsticks are those?"],
-    ["きつねさんの箸は小さいですね。", "Kitsune's chopsticks are small, aren't they?"],
+    ["佐藤さんの箸は小さいですね。", "Sato's chopsticks are small, aren't they?"],
     ["外国の箸ですか。", "Are they foreign chopsticks?"],
     ["箸は高いですよ。", "The chopsticks are expensive.", ["箸は高いです。"]],
     ["スプーンを六本おねがいします。", "Six spoons, please.", ["スプーンを六本ください。"]],

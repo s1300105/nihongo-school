@@ -2,12 +2,13 @@
 
 import { useRef, useState } from "react";
 import { Tile } from "@/components/game/ui";
-import { NameButton, Tale } from "@/components/journey/introduction";
+import { NameButton } from "@/components/journey/introduction";
 import { Mascot, type MascotProps } from "@/components/mascot";
 import type { Friend, Guest } from "@/lib/friends";
 import { CHARACTERS } from "@/lib/mascot";
+import { TALES, type TaleId, YOKAI_ARE } from "@/lib/yokai-tales";
 
-/** `met`: the town where the student met it. `heard`: introduced already (its tale can be read), met or not.
+/** `met`: the town where the student met it. `heard`: the lessons may have used its name (its tale can be read), met or not.
  * `where`: the town to meet it in. */
 type Known = { met: string | null; heard: boolean; where: string };
 type Shown = Friend & Known;
@@ -15,8 +16,8 @@ type ShownGuest = Guest & Known;
 
 /**
  * The friends' book, a page for each region: the chosen friend moves (one at a time on the screen) with its tale, the
- * others stand as small pictures. A friend introduced but not met yet is shown pale, with its tale and where to meet
- * it; one not introduced yet is a shadow, with only where to meet it (N4's guests: a round shadow in their town's
+ * others stand as small pictures. A friend heard of but not met yet is shown pale, with its tale and where to meet
+ * it; one not heard of yet is a shadow, with only where to meet it (N4's guests: a round shadow in their town's
  * colour).
  */
 export function FriendsBook({ friends, guests = [] }: { friends: Shown[]; guests?: readonly ShownGuest[] }) {
@@ -33,6 +34,7 @@ export function FriendsBook({ friends, guests = [] }: { friends: Shown[]; guests
   };
   return (
     <div className="space-y-4">
+      <p className="font-semibold text-stone-600">{YOKAI_ARE}</p>
       <div ref={card} className="scroll-mt-24">
         <Tile className="flex flex-col items-center gap-3 p-5 text-center sm:flex-row sm:items-start sm:text-left">
           {f.met || f.heard ? (
@@ -48,7 +50,7 @@ export function FriendsBook({ friends, guests = [] }: { friends: Shown[]; guests
                   <h2 className="text-2xl font-black">{f.name}</h2>
                   <NameButton ja={f.ja} name={f.name} />
                 </div>
-                <Tale id={f.id} about={f.about} source />
+                <Tale id={f.id} about={f.about} />
                 <p className="mt-3 text-sm font-bold text-stone-500">{f.met ? `Met in ${f.met}` : `Not met yet: look for ${f.name} in ${f.where}.`}</p>
               </>
             ) : (
@@ -84,6 +86,26 @@ export function FriendsBook({ friends, guests = [] }: { friends: Shown[]; guests
   );
 }
 
+/** What the old tales say of a yokai (and where the tale is from), and what it is like on this journey. */
+function Tale({ id, about }: { id: TaleId; about: string }) {
+  const t = TALES[id];
+  return (
+    <dl className="mt-2 space-y-2 text-left text-sm leading-snug font-semibold text-stone-700 sm:text-[15px]">
+      <div>
+        <dt className="text-[11px] font-extrabold tracking-[0.12em] text-[#b83b66] uppercase">In the old tales</dt>
+        <dd>
+          {t.tale}
+          <span className="mt-0.5 block text-xs font-bold text-stone-500">{t.from}</span>
+        </dd>
+      </div>
+      <div>
+        <dt className="text-[11px] font-extrabold tracking-[0.12em] text-[#2f7fae] uppercase">On your journey</dt>
+        <dd>{about}</dd>
+      </div>
+    </dl>
+  );
+}
+
 /** A friend's small picture in the book. */
 function Pick({ f, on, size, onPick }: { f: Shown | ShownGuest; on: boolean; size: number; onPick: () => void }) {
   const known = !!f.met || f.heard;
@@ -108,7 +130,7 @@ function Pick({ f, on, size, onPick }: { f: Shown | ShownGuest; on: boolean; siz
   );
 }
 
-/** One not introduced yet: its dark shape, or for a guest a round shadow with a soft ring of its town's colour. */
+/** One not heard of yet: its dark shape, or for a guest a round shadow with a soft ring of its town's colour. */
 function Shadow({ f, size }: { f: Shown | ShownGuest; size: number }) {
   if (!("town" in f)) {
     return (

@@ -6,7 +6,7 @@ import { loadPlaceLessons, loadPlaceProgress, type Viewer } from "@/lib/server/p
 import { allRows, must } from "@/lib/server/rows";
 import { rankContent, syllabusPlaces } from "@/lib/server/syllabus";
 import { placeEntries, searchEntries, type SearchEntry } from "@/lib/admin-search";
-import { DRAFT } from "@/lib/sentence-check";
+import { DRAFT, TALK } from "@/lib/sentence-check";
 import { ARRIVALS } from "@/lib/speech";
 import { firstSquares, lessonOfItem, lessonSquares, type Review, type Shown } from "@/lib/admin-review";
 import type { Exercise } from "@/lib/lesson/build";
@@ -111,7 +111,7 @@ export async function loadContentOverview(s: Session, rank: BuiltRank = "n5") {
     must(s.supabase.from("syllabus_places").select("id, seq, number, can_do_en, rank, syllabus_towns!inner(rank, number, name_en, name_ja, map)").eq("rank", rank).order("seq")),
     must(s.supabase.from("syllabus_content").select("place_id, updated_at")),
     rankContent(s, rank), // (the copy the server keeps: the places' whole content is some megabytes)
-    allRows((from, to) => s.supabase.from("content_reviews").select("place_id, verdict, resolved").not("item", "like", `${DRAFT}%`).order("place_id").order("item").range(from, to)),
+    allRows((from, to) => s.supabase.from("content_reviews").select("place_id, verdict, resolved").not("item", "like", `${DRAFT}%`).not("item", "like", `${TALK}%`).order("place_id").order("item").range(from, to)),
   ]);
   const review = new Map<string, { ok: number; open: number; fixed: number }>();
   for (const r of reviews) {
@@ -242,7 +242,8 @@ export async function loadContentIssues(s: Session) {
       .from("content_reviews")
       .select("place_id, item, verdict, issues, comment, resolved, updated_at, shown, syllabus_places!inner(rank, number, seq, syllabus_towns!inner(number, name_ja))")
       .eq("verdict", "problem")
-      .not("item", "like", `${DRAFT}%`) // (sentences not in the lessons yet: /admin/sentences)
+      .not("item", "like", `${DRAFT}%`) // (sentences and talks not in the lessons yet: /admin/sentences)
+      .not("item", "like", `${TALK}%`)
       .order("updated_at", { ascending: false })
       .order("place_id")
       .order("item")

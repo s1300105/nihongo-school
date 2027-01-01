@@ -271,3 +271,11 @@ def dress_island_town():
     for x, z in [(-41.47, -5.93), (-40.56, -6.11), (-40.85, -5.25)]:
         basket(x, z)
     random.setstate(state)
+
+    # Fruit for the school and a low orchard edge below the lookout.
+    state = random.getstate()
+    basket(6.69, 1.69)
+    basket(7.56, 1.52)
+    mandarin(31.78, 0.63, 0.93)
+    basket(30.83, 0.93)
+    random.setstate(state)

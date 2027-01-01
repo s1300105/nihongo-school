@@ -192,3 +192,9 @@ def dress_matsuri_town():
         b = (-44 + side * 5.87, -1.72)
         lamp_string(a, b, pole(*a, h=3.24), pole(*b, h=3.74), gap=0.67)
     random.setstate(state)
+
+    # Two staggered pairs leave the middle of the canal open.
+    state = random.getstate()
+    for x, z in [(17.2, -7.43), (18.35, -8.74), (21.67, -7.49), (22.72, -8.54)]:
+        toro_float(x, z, 1.24, y=WATER_LEVEL + 0.04)
+    random.setstate(state)

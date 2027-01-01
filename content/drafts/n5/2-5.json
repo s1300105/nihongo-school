@@ -97,7 +97,8 @@
     ["辛いカレーを二つおねがいします。", "Two spicy curries, please."],
     ["このカレーは辛いです。そのカレーも辛いですか。", "This curry is spicy. Is that curry spicy too?"],
     ["あの店のカレーも辛いです。", "The curry at that shop over there is spicy too."],
-    ["辛いカレーは好きですか。", "Do you like spicy curry?"]
+    ["辛いカレーは好きですか。", "Do you like spicy curry?"],
+    ["この辛いカレーはいくらですか。", "How much is this spicy curry?"]
   ],
   "好き": [
     ["何が好きですか。", "What do you like?"],
@@ -119,7 +120,9 @@
     ["この店のカレーが好きです。", "I like the curry at this shop."],
     ["私は魚が好きです。肉も好きです。", "I like fish. I like meat too."],
     ["カレーは好きですか。", "Do you like curry?"],
-    ["先生は果物が好きですか。", "Does the teacher like fruit?"]
+    ["先生は果物が好きですか。", "Does the teacher like fruit?"],
+    ["日本の何が好きですか。", "What do you like about Japan?"],
+    ["中村さんはご飯が好きです。", "Nakamura likes rice."]
   ],
   "嫌い": [
     ["田中さんは魚が嫌いです。", "Tanaka doesn't like fish."],
@@ -174,7 +177,8 @@
     ["友達は辛い食べ物が大好きです。", "My friend loves spicy food."],
     ["外国の食べ物は好きですか。", "Do you like food from other countries?"],
     ["カレーは日本の食べ物ですか。", "Is curry a Japanese food?"],
-    ["これは辛いですか。私は辛い食べ物が嫌いです。", "Is this spicy? I don't like spicy food."]
+    ["これは辛いですか。私は辛い食べ物が嫌いです。", "Is this spicy? I don't like spicy food."],
+    ["私の国の食べ物は辛いです。", "The food in my country is spicy."]
   ],
   "とり肉": [
     ["とり肉が好きです。", "I like chicken."],
@@ -186,7 +190,9 @@
     ["私はとり肉が大好きです。", "I love chicken."],
     ["すみません、とり肉はどれですか。", "Excuse me, which one is the chicken?"],
     ["このとり肉はいくらですか。", "How much is this chicken?"],
-    ["これはとり肉じゃないです。豚肉です。", "This isn't chicken. It's pork."]
+    ["これはとり肉じゃないです。豚肉です。", "This isn't chicken. It's pork."],
+    ["このカレーの肉はとり肉ですか。", "Is the meat in this curry chicken?"],
+    ["とり肉のカレーは辛いですか。", "Is the chicken curry spicy?"]
   ],
   "塩": [
     ["すみません、塩をください。", "Excuse me, salt, please."],
@@ -205,6 +211,7 @@
     ["すみません、バターをおねがいします。", "Excuse me, butter, please."],
     ["これはバターですか。", "Is this butter?"],
     ["パンをください。バターもください。", "Bread, please. Butter too, please."],
-    ["外国のバターは高いです。", "Butter from abroad is expensive."]
+    ["外国のバターは高いです。", "Butter from abroad is expensive."],
+    ["バターはどれですか。", "Which one is the butter?"]
   ]
 }

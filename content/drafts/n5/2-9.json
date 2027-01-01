@@ -61,7 +61,9 @@
     ["私は肉が嫌いです。魚を食べます。", "I don't like meat. I'll have fish."],
     ["ご飯を食べますか、パンを食べますか。", "Will you have rice or bread?"],
     ["このお菓子を食べますか。おいしいですよ。", "Will you have these sweets? They're good."],
-    ["友達は肉を食べます。私は魚を食べます。", "My friend is going to have meat. I'm going to have fish."]
+    ["友達は肉を食べます。私は魚を食べます。", "My friend is going to have meat. I'm going to have fish."],
+    ["このお菓子を全部食べますか。", "Are you going to eat all of these sweets?"],
+    ["りんごは好きですか。食べますか。", "Do you like apples? Will you have one?"]
   ],
   "飲む": [
     ["何を飲みますか。", "What will you drink?"],
@@ -73,6 +75,8 @@
     ["私はお茶を飲みます。", "I'll have tea."],
     ["佐藤さんは何を飲みますか。", "What is Sato going to drink?"],
     ["鈴木さんはコーヒーを飲みますか。", "Does Suzuki drink coffee?"],
+    ["この牛乳を全部飲みますか。", "Are you going to drink all of this milk?"],
+    ["私は甘いコーヒーを飲みます。", "I drink sweet coffee."],
     ["かっぱさんは牛乳を飲みますか。", "Does Kappa drink milk?"],
     ["私はコーヒーを飲みます。お茶も飲みます。", "I drink coffee. I drink tea too."],
     ["私は水を飲みます。", "I'll have water."],
@@ -174,7 +178,10 @@
     ["すみません、店員さんですか。", "Excuse me, are you a shop clerk?"],
     ["あの店の店員さんは私の友達です。", "The clerk at that shop over there is my friend."],
     ["店員さんはどの人ですか。", "Which person is the shop clerk?"],
-    ["あの店員さんの名前は何ですか。", "What is the name of that shop clerk over there?"]
+    ["あの店員さんの名前は何ですか。", "What is the name of that shop clerk over there?"],
+    ["あの店の店員さんは日本人ですか。", "Is the clerk at that shop over there Japanese?"],
+    ["私はこの店の店員です。", "I'm a clerk at this shop."],
+    ["私は店員じゃないです。", "I'm not a shop clerk."]
   ],
   "いらっしゃいませ": [
     ["いらっしゃいませ。りんごは安いですよ。", "Welcome! The apples are cheap."],
@@ -182,6 +189,7 @@
     ["いらっしゃいませ。みかんは甘いですよ。", "Welcome! The mandarin oranges are sweet."],
     ["いらっしゃいませ。このお菓子はおいしいですよ。", "Welcome! These sweets are delicious."],
     ["いらっしゃいませ。お菓子は一つ百円ですよ。", "Welcome! The sweets are 100 yen each."],
-    ["いらっしゃいませ。この財布は安いですよ。", "Welcome! This wallet is cheap."]
+    ["いらっしゃいませ。この財布は安いですよ。", "Welcome! This wallet is cheap."],
+    ["いらっしゃいませ。コーヒーは一杯三百円です。", "Welcome! Coffee is 300 yen a cup."]
   ]
 }

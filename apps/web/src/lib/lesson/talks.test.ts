@@ -6,6 +6,7 @@ import { kanaBefore, notesFor, offlineTagger, pictureCodes, placeFiles, wordCate
 import { buildAccepts, buildIsRight, buildSaid, type Exercise, talkBefore } from "./build";
 import { lessonOrder } from "./order";
 import { type BuiltLesson, type PlaceData, standardSeen } from "./place";
+import { readsSentence } from "./readable";
 import { SET_PRACTICE, shareOut } from "./rules";
 import { buildSetLesson, replyForms } from "./set";
 
@@ -49,7 +50,7 @@ describe("talks answered twice", { timeout: 60_000 }, () => {
     for (const p of withTalks()) expect(p.errors).toEqual([]);
   });
 
-  it("come 3, 3, 4 and 3 to the lessons with nothing new, each once, its two questions side by side", () => {
+  it("come 3, 3, 4 and 3 to the lessons with nothing new, or as many as are written, each once, its two questions side by side", () => {
     for (const p of withTalks())
       for (const [first, seed] of [[true, 1], [true, 5], [false, 7]] as const) {
         const met: string[] = [];
@@ -65,7 +66,13 @@ describe("talks answered twice", { timeout: 60_000 }, () => {
           expect(xs.filter((x) => cueOf(x))).toHaveLength(2 * starts.length);
           return starts.length;
         });
-        expect(counts, `${p.at} seed ${seed}`).toEqual([0, 0, 3, 0, 0, 3, 4, 3]);
+        // (fewer than 13 where no more are natural: those there are come, and what they leave is put in order as before)
+        const square1 = new Set([...p.before, ...[...p.content.words, ...p.content.grammar].filter((x) => x.lesson <= 2).map((x) => x.code)]);
+        const early = Math.min(3, p.content.talks!.filter((t) => readsSentence(t, square1)).length);
+        const at = `${p.at} seed ${seed}`;
+        expect(counts[2], at).toBe(early);
+        counts.forEach((n, i) => expect(n, at).toBeLessThanOrEqual([0, 0, 3, 0, 0, 3, 4, 3][i]));
+        expect(met.length, at).toBe(Math.min(p.content.talks!.length, early + 10));
         expect(new Set(met).size).toBe(met.length);
       }
   });

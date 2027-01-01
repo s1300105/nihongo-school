@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerOf, draftWords, placeWords, shownOfSentence, tally } from "./sentence-check";
+import { answerOf, draftTalks, draftWords, isSentenceItem, placeWords, shownOfSentence, tally } from "./sentence-check";
 
 const word = (code: string, label: string, ja: string) => ({ code, label, reading: label, meaning: "m", tier: "use" as const, lesson: 1, ja, en: "card" });
 const line = (ja: string, words: string[]) => ({ ja, en: "en", accepted: [], words, grammar: [], tiles: [] });
@@ -21,6 +21,29 @@ describe("the sentences to check", () => {
     ]);
     // (c is under two words, and is one sentence to check)
     expect(tally(out, (x) => (x.ja === "c" ? { verdict: "problem", issues: [], comment: "" } : null))).toEqual({ all: 4, left: 3, wrong: 1, ok: 0 });
+  });
+});
+
+describe("the talks to check", () => {
+  const file = { talks: [{ scene: "At the hut.", who: "kappa", turns: [["水ですか。", "Water?", "水をください。", "Ask for water."], ["はい。", "Yes.", "パンもください。", "Ask for bread too.", "It is lunch."]] as never, end: ["はい、パンです。", "Here is bread."] as [string, string] }] };
+  const [t] = draftTalks(file, () => "Kappa", new Map([["水をください。", "Water, please."]]));
+  it("are each one, its lines in the order they are met, with the scene, the hints and the English", () => {
+    expect([t.word, t.meaning, t.sentences.length]).toEqual(["会話 1", "Kappa", 1]);
+    expect(t.sentences[0].talk).toEqual([
+      { who: "Kappa", ja: "水ですか。", en: "Water?", scene: "At the hut." },
+      { who: "You", ja: "水をください。", hint: "Ask for water.", en: "Water, please." },
+      { who: "Kappa", ja: "はい。", en: "Yes.", scene: "It is lunch." },
+      { who: "You", ja: "パンもください。", hint: "Ask for bread too." },
+      { who: "Kappa", ja: "はい、パンです。", en: "Here is bread." },
+    ]);
+    expect(isSentenceItem(t.sentences[0].item)).toBe(true);
+  });
+  it("are to be checked again once a hint or a scene changed", () => {
+    const r = { verdict: "ok" as const, issues: [], comment: "", resolved: false, shown: shownOfSentence(t.sentences[0]) };
+    expect(answerOf(t.sentences[0], r)?.verdict).toBe("ok");
+    const changed = draftTalks({ talks: [{ ...file.talks[0], scene: "At home." }] }, () => "Kappa")[0].sentences[0];
+    expect(changed.item).toBe(t.sentences[0].item);
+    expect(answerOf(changed, r)).toBeNull();
   });
 });
 

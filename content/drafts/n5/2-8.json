@@ -59,7 +59,8 @@
     ["パンは三枚ですね。", "Three slices of bread, right?"],
     ["大きいお皿は一枚五百円です。", "The big plates are 500 yen each."],
     ["このパンを四枚ください。", "Four slices of this bread, please."],
-    ["このお皿は安いですね。五枚ください。", "These plates are cheap, aren't they? Five, please."]
+    ["このお皿は安いですね。五枚ください。", "These plates are cheap, aren't they? Five, please."],
+    ["大きいお皿を二枚ください。小さいお皿も四枚ください。", "Two big plates, please. Four small plates too, please."]
   ],
   "箸": [
     ["すみません、箸をください。", "Excuse me, chopsticks, please."],
@@ -77,7 +78,9 @@
     ["日本の箸が好きです。", "I like Japanese chopsticks."],
     ["この箸はどこの箸ですか。", "Where are these chopsticks from?"],
     ["箸もください。", "Chopsticks too, please."],
-    ["これは山田さんの箸ですよ。", "These are Yamada's chopsticks."]
+    ["これは山田さんの箸ですよ。", "These are Yamada's chopsticks."],
+    ["あの店の箸は高いですよ。", "The chopsticks at that shop over there are expensive."],
+    ["箸とちゃわんはここですよ。", "The chopsticks and rice bowls are here."]
   ],
   "スプーン": [
     ["すみません、スプーンはどこですか。", "Excuse me, where are the spoons?"],
@@ -95,7 +98,9 @@
     ["スプーンはここじゃないです。あそこです。", "The spoons aren't here. They're over there."],
     ["これは誰のスプーンですか。", "Whose spoon is this?"],
     ["大きいスプーンはどれですか。", "Which spoon is the big one?"],
-    ["このスプーンは安いですよ。", "These spoons are cheap."]
+    ["このスプーンは安いですよ。", "These spoons are cheap."],
+    ["カレーのスプーンはどれですか。", "Which spoon is for the curry?"],
+    ["このスプーンは小さいです。大きいスプーンをください。", "This spoon is small. A big spoon, please."]
   ],
   "フォーク": [
     ["フォークをおねがいします。", "A fork, please."],
@@ -128,7 +133,12 @@
     ["すみません、フォークを二本おねがいします。", "Excuse me, two forks, please."],
     ["フォークを八本おねがいします。", "Eight forks, please."],
     ["ナイフを一本おねがいします。", "One knife, please."],
-    ["このスプーンは安いですね。六本ください。", "These spoons are cheap, aren't they? Six, please."]
+    ["このスプーンは安いですね。六本ください。", "These spoons are cheap, aren't they? Six, please."],
+    ["水を二本ください。", "Two bottles of water, please."],
+    ["牛乳を一本ください。", "One bottle of milk, please."],
+    ["このお茶は一本いくらですか。", "How much is one bottle of this tea?"],
+    ["しょうゆを一本おねがいします。", "One bottle of soy sauce, please."],
+    ["フォークを二本ください。スプーンも二本ください。", "Two forks, please. Two spoons too, please."]
   ],
   "コップ": [
     ["すみません、コップをください。", "Excuse me, a glass, please."],
@@ -148,7 +158,9 @@
     ["そのコップは先生のコップですよ。", "That's the teacher's glass."],
     ["コップはここじゃないです。そこです。", "The glasses aren't here. They're there."],
     ["このコップは一つ三百円です。", "These glasses are 300 yen each."],
-    ["このコップは高いですよ。五千円です。", "This glass is expensive. It's 5,000 yen."]
+    ["このコップは高いですよ。五千円です。", "This glass is expensive. It's 5,000 yen."],
+    ["このコップが好きです。", "I like this glass."],
+    ["コップは全部ここですよ。", "The glasses are all here."]
   ],
   "お皿": [
     ["すみません、お皿を二枚ください。", "Excuse me, two plates, please."],
@@ -166,7 +178,9 @@
     ["このコップとお皿はいくらですか。", "How much are this glass and plate?"],
     ["このお皿は大きいですね。いくらですか。", "This plate is big, isn't it? How much is it?"],
     ["大きいお皿はあそこです。小さいお皿はここです。", "The big plates are over there. The small plates are here."],
-    ["お皿を十枚ください。コップも十個ください。", "Ten plates, please. Ten glasses too, please."]
+    ["お皿を十枚ください。コップも十個ください。", "Ten plates, please. Ten glasses too, please."],
+    ["このお皿を全部ください。", "All of these plates, please."],
+    ["このお皿は日本の物ですね。", "This plate is from Japan, isn't it?"]
   ],
   "ナイフ": [
     ["すみません、ナイフをください。", "Excuse me, a knife, please."],
@@ -180,7 +194,8 @@
     ["その小さいナイフをください。", "That small knife, please."],
     ["このナイフは日本の物ですか。", "Is this knife from Japan?"],
     ["箸はここです。ナイフはあそこです。", "The chopsticks are here. The knives are over there."],
-    ["このナイフとフォークはいくらですか。", "How much are this knife and fork?"]
+    ["このナイフとフォークはいくらですか。", "How much are this knife and fork?"],
+    ["大きいナイフはどこですか。", "Where is the big knife?"]
   ],
   "箱": [
     ["この箱は何ですか。", "What is this box?"],
@@ -196,6 +211,10 @@
     ["この箱は小さいですね。", "This box is small, isn't it?"],
     ["りんごの箱はここですよ。", "The box of apples is here."],
     ["この箱のお菓子はいくらですか。", "How much are the sweets in this box?"],
-    ["このお菓子の箱は大きいですね。", "This box of sweets is big, isn't it?"]
+    ["このお菓子の箱は大きいですね。", "This box of sweets is big, isn't it?"],
+    ["この箱のみかんは全部甘いですよ。", "The mandarin oranges in this box are all sweet."],
+    ["その箱は私の物ですよ。", "That box is mine."],
+    ["この箱のりんごを全部ください。", "All the apples in this box, please."],
+    ["入口の箱は何ですか。", "What is the box at the entrance?"]
   ]
 }

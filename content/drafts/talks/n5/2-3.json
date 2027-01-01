@@ -3,13 +3,13 @@
     {
       "scene": "You're at Kappa's hut. You're thirsty and hungry.", "who": "kappa",
       "turns": [
-        ["水ですか、パンですか。", "Water or bread?", "水をください。", "Ask for water."],
-        ["はい、水です。", "Here you are, water.", "パンも一つください。", "Ask for one bread roll too."]
+        ["水ですか、りんごですか。", "Water or an apple?", "水をください。", "Ask for water."],
+        ["はい、水です。りんごもですか。", "Here you are, water. An apple too?", "りんごもください。", "Ask for an apple too."]
       ],
-      "end": ["はい、パンです。", "Here you are, bread."]
+      "end": ["はい、りんごです。", "Here you are, an apple."]
     },
     {
-      "scene": "You're visiting Kitsune. There's some fruit on the table.", "who": "kitsune",
+      "scene": "You're visiting Kitsune. There's fruit and bread on the table.", "who": "kitsune",
       "turns": [
         ["りんごですか、みかんですか。", "An apple or a mandarin orange?", "私はりんごをおねがいします。", "Say you'd like an apple."],
         ["はい、りんごです。パンもですか。", "Here you are, an apple. Bread too?", "パンもおねがいします。", "Ask for bread too."]
@@ -57,7 +57,7 @@
       "end": ["はい、五百円です。", "OK, that's 500 yen."]
     },
     {
-      "scene": "You're carrying a big box of books. You meet Kappa.", "who": "kappa",
+      "scene": "You're carrying a big stack of books. You meet Kappa.", "who": "kappa",
       "turns": [
         ["それは誰の物ですか。", "Whose are those?", "これは全部私の物です。", "Say these are all yours."],
         ["そうですか。日本語ですか。", "I see. Are they in Japanese?", "これは全部英語です。", "Say these are all in English."]
@@ -81,7 +81,7 @@
       "end": ["はい、みかんです。", "Here you are, mandarin oranges."]
     },
     {
-      "scene": "There are only five mandarin oranges left at Tanuki's shop.", "who": "tanuki",
+      "scene": "The last five mandarins are in a basket beside you in the shop.", "who": "tanuki",
       "turns": [
         ["みかんは一つ五十円です。", "The mandarin oranges are 50 yen each.", "これを全部ください。", "Ask for all of these."],
         ["はい、二百五十円です。", "OK, that's 250 yen.", "りんごも三つおねがいします。", "Ask for three apples too."]

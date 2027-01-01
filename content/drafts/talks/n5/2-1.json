@@ -1,68 +1,20 @@
 {
   "talks": [
     {
-      "scene": "Kitsune shows you a sheet of paper with some writing on it.", "who": "kitsune",
-      "turns": [
-        ["これは私の名前です。", "This is my name.", "それは日本語ですか。", "Ask if that is Japanese."],
-        ["はい、日本語です。これも私の名前です。", "Yes, it's Japanese. This is my name too.", "それも日本語ですか。", "Ask if that is Japanese too.", "Kitsune points at the same name in different letters."]
-      ],
-      "end": ["はい、これも日本語です。", "Yes, this is Japanese too."]
-    },
-    {
-      "scene": "You're looking for two numbers on a long list: yours and the teacher's.", "who": "kappa",
+      "scene": "You and Kappa are looking at Kappa's list of phone numbers.", "who": "kappa",
       "turns": [
         ["これは私の番号です。", "This is my number.", "先生の番号はどれですか。", "Ask which one is the teacher's number."],
-        ["これです。", "This one.", "私の番号はどれですか。これですか。", "Ask which one is your number. Point and ask, \"This one?\""]
+        ["これです。", "This one.", "それは誰の番号ですか。", "Point at the last one. Ask whose number that is."]
+      ],
+      "end": ["友達の番号です。", "It's my friend's number."]
+    },
+    {
+      "scene": "You're having lunch with Kappa. You pick up a cup.", "who": "kappa",
+      "turns": [
+        ["すみません、それは私の水です。", "Excuse me, that's my water.", "私の水はどれですか。", "Ask which one is your water."],
+        ["それです。", "That one.", "どれですか。これですか。", "Ask which one. Point and ask, \"This one?\"", "There are two more cups near you."]
       ],
       "end": ["はい、それです。", "Yes, that one."]
-    },
-    {
-      "scene": "You and Kappa are looking through some name cards.", "who": "kappa",
-      "turns": [
-        ["これは私の名前じゃないです。", "This isn't my name.", "それは友達の名前ですか。", "Ask if that is a friend's name.", "Kappa picks up a card."],
-        ["はい、友達の名前です。", "Yes, it's a friend's name.", "これは先生の名前ですか。", "Pick up a card. Ask if this is the teacher's name."]
-      ],
-      "end": ["はい、先生の名前です。", "Yes, it's the teacher's name."]
-    },
-    {
-      "scene": "You're visiting Kappa. You brought some bread as a gift.", "who": "kappa",
-      "turns": [
-        ["それは何ですか。", "What's that?", "これは私の国のパンです。", "Say this is bread from your country."],
-        ["ありがとうございます。これは私の国の物です。", "Thank you. This is from my country.", "それは何ですか。", "Ask what that is.", "Kappa holds out something for you."]
-      ],
-      "end": ["日本のパンです。", "It's Japanese bread."]
-    },
-    {
-      "scene": "You and Kitsune have three cups of water. Two are in front of you.", "who": "kitsune",
-      "turns": [
-        ["これは私の水です。", "This is my water.", "私の水はどれですか。", "Ask which one is your water."],
-        ["それです。", "That one.", "これは誰の水ですか。", "Point at the other cup near you. Ask whose water this is."]
-      ],
-      "end": ["かっぱさんの水です。", "It's Kappa's water."]
-    },
-    {
-      "scene": "You and Kappa are on a street with many shops.", "who": "kappa",
-      "turns": [
-        ["あれはパンの店です。", "That's a bread shop over there.", "たぬきさんの店はどれですか。", "Ask which one is Tanuki's shop."],
-        ["あれです。", "That one over there.", "どれですか。あれですか。", "Ask which one. Point and ask, \"That one over there?\""]
-      ],
-      "end": ["はい、あれです。", "Yes, that one over there."]
-    },
-    {
-      "scene": "You found something by the river. You take it to Kappa's hut.", "who": "kappa",
-      "turns": [
-        ["こんにちは。", "Hello.", "これはかっぱさんの物ですか。", "Hold it out. Ask if this is Kappa's."],
-        ["いいえ、私の物じゃないです。", "No, it isn't mine.", "これは誰の物ですか。", "Ask whose this is."]
-      ],
-      "end": ["先生の物です。", "It's the teacher's."]
-    },
-    {
-      "scene": "You're thirsty. You go into Tanuki's shop.", "who": "tanuki",
-      "turns": [
-        ["こんにちは。", "Hello.", "水はどれですか。", "Ask which one is the water."],
-        ["これです。これも水です。", "This one. This is water too.", "日本の水はどれですか。", "Ask which one is Japanese water.", "Tanuki points at two bottles."]
-      ],
-      "end": ["これです。", "This one."]
     },
     {
       "scene": "You're visiting Kitsune. There's some food near you on the table.", "who": "kitsune",
@@ -73,36 +25,68 @@
       "end": ["はい、それもパンです。", "Yes, that's bread too."]
     },
     {
-      "scene": "Three similar bags are on the floor. Kappa is holding one.", "who": "kappa",
+      "scene": "Kappa is looking at the bread in your hand.", "who": "kappa",
       "turns": [
-        ["これは私の物です。", "This one is mine.", "私の物はどれですか。", "Ask which one is yours."],
-        ["それです。", "That one.", "これは私の物じゃないです。", "Look inside. Say this isn't yours."]
+        ["それは日本のパンですか。", "Is that Japanese bread?", "これは日本のパンじゃないです。", "Say this isn't Japanese bread."],
+        ["外国のパンですか。", "Is it bread from abroad?", "これは私の国のパンです。", "Say this is bread from your country."]
       ],
-      "end": ["すみません。これです。", "Sorry. It's this one."]
+      "end": ["そうですか。", "I see."]
     },
     {
-      "scene": "You and Kitsune are walking through the market town.", "who": "kitsune",
+      "scene": "You want to go to Tanuki's shop. Kappa shows you the street.", "who": "kappa",
       "turns": [
-        ["あれはたぬきさんの店です。", "That's Tanuki's shop over there.", "あれも店ですか。", "Point at another one over there. Ask if it's a shop too."],
-        ["はい、店です。", "Yes, it's a shop.", "あれは誰の店ですか。", "Ask whose shop that is over there."]
+        ["あれは店です。あれも店です。", "That's a shop over there. That's a shop too.", "たぬきさんの店はどれですか。", "Ask which one is Tanuki's shop."],
+        ["あれです。", "That one over there.", "どれですか。あれですか。", "Ask which one. Point and ask, \"That one over there?\""]
       ],
-      "end": ["私の友達の店です。", "It's my friend's shop."]
+      "end": ["はい、あれです。", "Yes, that one over there."]
+    },
+    {
+      "scene": "You found something by the river. You take it to Kappa's hut.", "who": "kappa",
+      "turns": [
+        ["こんにちは。", "Hello.", "これはかっぱさんの物ですか。", "Hold it out. Ask if this is Kappa's."],
+        ["いいえ、それは私の物じゃないです。", "No, that isn't mine.", "これは誰の物ですか。", "Ask whose this is."]
+      ],
+      "end": ["先生の物です。", "It's the teacher's."]
+    },
+    {
+      "scene": "You're thirsty. You go into Tanuki's shop.", "who": "tanuki",
+      "turns": [
+        ["こんにちは。", "Hello.", "水はどれですか。", "Ask which one is the water."],
+        ["これです。これは外国の水です。", "This one. This is water from abroad.", "日本の水はどれですか。", "Ask which one is Japanese water."]
+      ],
+      "end": ["日本の水はこれです。", "This one is Japanese water."]
+    },
+    {
+      "scene": "You're looking for your bag. Kappa points at one near you.", "who": "kappa",
+      "turns": [
+        ["それですか。", "Is it that one?", "これは私の物じゃないです。", "Say this isn't yours."],
+        ["これですか。", "Is it this one?", "それは私の物です。", "Say that is yours.", "Kappa picks up another bag."]
+      ],
+      "end": ["そうですか。", "I see."]
+    },
+    {
+      "scene": "You and Kappa are walking. Something smells good.", "who": "kappa",
+      "turns": [
+        ["あれはパンの店です。", "That's a bread shop over there.", "あれは誰の店ですか。", "Ask whose shop that is over there."],
+        ["私の友達の店です。", "It's my friend's shop.", "店の名前は何ですか。", "Ask what the name of the shop is."]
+      ],
+      "end": ["「かっぱのパン」です。", "It's \"Kappa's Bread.\""]
     },
     {
       "scene": "You're having lunch with Kappa. Kappa picks up your cup.", "who": "kappa",
       "turns": [
-        ["これは私の水ですか。", "Is this my water?", "それは私の水です。", "Say that is your water."],
-        ["すみません。これは誰の水ですか。", "Sorry. Whose water is this?", "それはかっぱさんの水です。", "Say that is Kappa's water.", "Kappa picks up another cup."]
+        ["私の水はこれですか。", "Is this one my water?", "それは私の水です。", "Say that is your water."],
+        ["すみません。これですか。", "Sorry. Is it this one?", "それはかっぱさんの水です。", "Say that is Kappa's water.", "Kappa picks up another cup."]
       ],
       "end": ["ありがとうございます。", "Thank you."]
     },
     {
-      "scene": "Kitsune puts some word cards in front of you.", "who": "kitsune",
+      "scene": "You're hungry. You go into Tanuki's shop.", "who": "tanuki",
       "turns": [
-        ["これは英語です。", "This is English.", "日本語はどれですか。", "Ask which one is Japanese."],
-        ["それです。", "That one.", "これは何ですか。パンですか。", "Pick up the card. Ask what it says. Does it say \"bread\"?"]
+        ["こんにちは。", "Hello.", "パンはどれですか。", "Ask which one is the bread."],
+        ["パンはこれです。", "This is the bread.", "それは外国のパンですか。", "Ask if that is bread from abroad.", "There's some English on the bag of bread."]
       ],
-      "end": ["はい、パンです。", "Yes, it says \"bread.\""]
+      "end": ["はい、外国のパンです。", "Yes, it's bread from abroad."]
     }
   ]
 }

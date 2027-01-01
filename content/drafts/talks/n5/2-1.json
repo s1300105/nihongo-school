@@ -100,9 +100,9 @@
       "scene": "Kitsune puts some word cards in front of you.", "who": "kitsune",
       "turns": [
         ["これは英語です。", "This is English.", "日本語はどれですか。", "Ask which one is Japanese."],
-        ["それです。", "That one.", "これは何ですか。パンですか。", "Pick it up. Ask what this is. Then ask if it's bread."]
+        ["それです。", "That one.", "これは何ですか。パンですか。", "Pick up the card. Ask what it says. Does it say \"bread\"?"]
       ],
-      "end": ["はい、パンです。", "Yes, it's bread."]
+      "end": ["はい、パンです。", "Yes, it says \"bread.\""]
     }
   ]
 }

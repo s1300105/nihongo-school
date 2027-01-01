@@ -110,7 +110,7 @@ describe("talks answered twice", { timeout: 60_000 }, () => {
     expect(talkBefore(cue, [{ x, given: undefined }])[1].ja).toBe(x.answer);
   });
 
-  it("has no spare tile that the hint does not rule out: black tea where it says tea, 食べ物 for a sweet thing", () => {
+  it("has no spare tile that the hint does not rule out: black tea where it says tea, 食べ物 for a sweet thing, a polite すみません", () => {
     for (const p of withTalks())
       for (let seed = 1; seed <= 12; seed++)
         for (const x of lessonsOf(p, seed % 2 === 1, seed).flatMap((l) => l.exercises)) {
@@ -119,6 +119,7 @@ describe("talks answered twice", { timeout: 60_000 }, () => {
           if (/\btea\b/i.test(x.cue.hint) && !/black tea/i.test(x.cue.hint)) expect(x.tiles, at).not.toContain("紅茶");
           if (x.tiles.includes("物")) expect(x.tiles.filter((t) => t !== "物" && t.endsWith("物")), at).toEqual([]);
           expect(x.tiles.length, at).toBeGreaterThan(3);
+          if (!x.answer.includes("すみません")) expect(x.tiles, at).not.toContain("すみません");
         }
   }, 60_000);
 });

@@ -830,7 +830,8 @@ export function makeKit(ctx: KitContext) {
         if (p) spare.push({ t, near: p.near ? 1.2 + p.near / 2 : 0, of: p.of });
         continue;
       }
-      if (UNSEEN.has(t) || (hint && own.has("物") && t.endsWith("物"))) continue;
+      // (a reply may politely open with すみません: 「すみません、水をください。」 is as right as without)
+      if (UNSEEN.has(t) || (hint && (t === "すみません" || (own.has("物") && t.endsWith("物"))))) continue;
       let best: { near: number; of: number } | null = { near: 0, of: -1 };
       for (const [i, mine] of s.tiles.entries()) {
         const near = pieceNear(mine, t, en, asks);

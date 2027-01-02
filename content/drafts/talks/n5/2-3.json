@@ -1,0 +1,98 @@
+{
+  "talks": [
+    {
+      "scene": "You're visiting Kitsune. There's some fruit on the table.", "who": "kitsune",
+      "turns": [
+        ["りんごですか、みかんですか。", "An apple or a mandarin orange?", "私はりんごをおねがいします。", "Say you'd like an apple."],
+        ["はい。一つですか、二つですか。", "OK. One or two?", "二つおねがいします。", "Ask for two."]
+      ],
+      "end": ["はい、りんごです。", "Here you are, apples."]
+    },
+    {
+      "scene": "Kappa is making breakfast for you.", "who": "kappa",
+      "turns": [
+        ["パンは一つですか。", "One bread roll?", "すみません、パンを二つおねがいします。", "Say \"Excuse me.\" Then ask for two bread rolls."],
+        ["はい、パンです。", "Here you are, bread.", "水もおねがいします。", "Ask for water too."]
+      ],
+      "end": ["はい、水です。", "Here you are, water."]
+    },
+    {
+      "scene": "You're buying fruit at Tanuki's shop.", "who": "tanuki",
+      "turns": [
+        ["りんごは一つ百円です。", "The apples are 100 yen each.", "りんごを二つください。", "Ask for two apples."],
+        ["はい、二百円です。", "OK, that's 200 yen.", "みかんも四つください。", "Ask for four mandarin oranges too."]
+      ],
+      "end": ["はい、みかんは二百円です。", "OK, the mandarin oranges are 200 yen."]
+    },
+    {
+      "scene": "You're having a picnic with Kappa and some friends.", "who": "kappa",
+      "turns": [
+        ["これはみかんです。", "These are mandarin oranges.", "みかんを三つください。", "Ask for three mandarin oranges.", "Kappa opens a bag of fruit."],
+        ["はい、三つです。これはりんごです。", "Here you are, three. These are apples.", "りんごも二つおねがいします。", "Ask for two apples too.", "Kappa opens another bag."]
+      ],
+      "end": ["はい、りんごです。", "Here you are, apples."]
+    },
+    {
+      "scene": "You and Kappa are cooking for a party. Kappa passes you the fruit.", "who": "kappa",
+      "turns": [
+        ["りんごは何個ですか。", "How many apples?", "りんごを八個おねがいします。", "Ask for eight apples."],
+        ["はい、八個です。みかんは何個ですか。", "Here you are, eight. How many mandarin oranges?", "みかんを十個ください。", "Ask for 10 mandarin oranges."]
+      ],
+      "end": ["はい、十個です。", "Here you are, 10."]
+    },
+    {
+      "scene": "You point at something on a high shelf in Tanuki's shop.", "who": "tanuki",
+      "turns": [
+        ["これですか。", "This one?", "それじゃないです。あれをください。", "Say it isn't that. Then ask for that one over there.", "Tanuki picks up the wrong thing."],
+        ["これですか。", "This one?", "はい、それをおねがいします。", "Say \"Yes.\" Then ask for that one.", "Tanuki picks up the right one."]
+      ],
+      "end": ["はい、五百円です。", "OK, that's 500 yen."]
+    },
+    {
+      "scene": "You're carrying a big stack of books. You meet Kappa.", "who": "kappa",
+      "turns": [
+        ["それは全部先生の物ですか。", "Are those all the teacher's?", "いいえ、全部私の物です。", "Say \"No.\" Then say they're all yours."],
+        ["そうですか。日本語ですか。", "I see. Are they in Japanese?", "いいえ、全部英語です。", "Say \"No.\" Then say they're all in English."]
+      ],
+      "end": ["そうですか。", "I see."]
+    },
+    {
+      "scene": "You want some apples. You go into Tanuki's shop.", "who": "tanuki",
+      "turns": [
+        ["こんにちは。", "Hello.", "すみません、りんごは一ついくらですか。", "Say \"Excuse me.\" Then ask how much one apple is."],
+        ["一つ百円です。", "They're 100 yen each.", "りんごを五つおねがいします。", "Ask for five apples."]
+      ],
+      "end": ["はい、五百円です。", "OK, that's 500 yen."]
+    },
+    {
+      "scene": "You're cooking with Kappa. You asked Kappa for three apples.", "who": "kappa",
+      "turns": [
+        ["はい、二つです。", "Here you are, two.", "二つじゃないです。三つです。", "Say it isn't two. Then say it's three."],
+        ["すみません。はい、三つです。", "Sorry. Here you are, three.", "みかんも二つください。", "Ask for two mandarin oranges too."]
+      ],
+      "end": ["はい、みかんです。", "Here you are, mandarin oranges."]
+    },
+    {
+      "scene": "The last five mandarins are in a basket beside you in the shop.", "who": "tanuki",
+      "turns": [
+        ["みかんは一つ五十円です。", "The mandarin oranges are 50 yen each.", "これを全部ください。", "Ask for all of these."],
+        ["はい、二百五十円です。", "OK, that's 250 yen.", "りんごも三つおねがいします。", "Ask for three apples too."]
+      ],
+      "end": ["はい、りんごは三百円です。", "OK, the apples are 300 yen."]
+    },
+    {
+      "scene": "You pick up a fruit you don't know at Tanuki's shop.", "who": "tanuki",
+      "turns": [
+        ["それは外国の果物です。", "That's a fruit from abroad.", "これは一ついくらですか。", "Ask how much one of these is."],
+        ["一つ三百円です。", "They're 300 yen each.", "これを二つください。", "Ask for two of these."]
+      ],
+      "end": ["はい、六百円です。", "OK, that's 600 yen."]
+    }
+  ],
+  "replies": [
+    ["水もおねがいします。", "Water too, please."],
+    ["はい、それをおねがいします。", "Yes, that one, please."],
+    ["いいえ、全部私の物です。", "No, they're all mine."],
+    ["いいえ、全部英語です。", "No, they're all in English."]
+  ]
+}

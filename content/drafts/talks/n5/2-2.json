@@ -3,7 +3,7 @@
     {
       "scene": "You and Kappa are comparing apples. You're holding one.", "who": "kappa",
       "turns": [
-        ["それは外国のりんごですか。", "Is that an apple from abroad?", "これは友達の国のりんごです。", "Say this is an apple from your friend's country."],
+        ["それは外国のりんごですか。", "Is that an apple from abroad?", "はい、友達の国のりんごです。", "Say \"Yes.\" Then say it's from your friend's country."],
         ["そうですか。これもりんごです。", "I see. This is an apple too.", "それは日本のりんごですか。", "Ask if that is a Japanese apple.", "Kappa shows you another apple."]
       ],
       "end": ["はい、日本のりんごです。", "Yes, it's a Japanese apple."]
@@ -11,8 +11,8 @@
     {
       "scene": "Kitsune is teaching you about food.", "who": "kitsune",
       "turns": [
-        ["りんごは果物です。みかんは野菜ですか。", "Apples are fruit. Are mandarin oranges vegetables?", "みかんも果物です。", "Say mandarin oranges are fruit too."],
-        ["はい、そうです。それも果物ですか。", "Yes, that's right. Is that a fruit too?", "これは果物じゃないです。野菜です。", "Say this isn't a fruit. Then say it's a vegetable.", "Kitsune points at a vegetable in front of you."]
+        ["みかんは野菜ですか。", "Are mandarin oranges vegetables?", "いいえ、みかんは果物です。", "Say \"No.\" Then say mandarin oranges are fruit."],
+        ["はい、そうです。それも果物ですか。", "Yes, that's right. Is that a fruit too?", "いいえ、これは野菜です。", "Say \"No.\" Then say this is a vegetable.", "Kitsune points at a vegetable in front of you."]
       ],
       "end": ["はい、そうです。", "Yes, that's right."]
     },
@@ -35,7 +35,7 @@
     {
       "scene": "You're playing a guessing game with Kappa. Your eyes are closed.", "who": "kappa",
       "turns": [
-        ["それはりんごですか。", "Is that an apple?", "これはりんごじゃないです。みかんです。", "Say this isn't an apple. Then say it's a mandarin orange.", "Kappa puts something in your hand."],
+        ["それはりんごですか。", "Is that an apple?", "いいえ、これはみかんです。", "Say \"No.\" Then say this is a mandarin orange.", "Kappa puts something in your hand."],
         ["はい、みかんです。それは何ですか。", "Yes, it's a mandarin orange. What's that?", "これは野菜です。", "Say this is a vegetable.", "Kappa puts something else in your hand."]
       ],
       "end": ["はい、野菜です。", "Yes, it's a vegetable."]
@@ -44,7 +44,7 @@
       "scene": "Kappa is looking at the fruit in your room.", "who": "kappa",
       "turns": [
         ["これは誰の果物ですか。", "Whose fruit is this?", "りんごは私の物です。みかんは友達の物です。", "Say the apple is yours, then the mandarin is your friend's."],
-        ["そうですか。これは日本のりんごですか。", "I see. Is this a Japanese apple?", "それは日本のりんごです。", "Say that is a Japanese apple.", "Kappa picks up the apple."]
+        ["そうですか。これは日本のりんごですか。", "I see. Is this a Japanese apple?", "はい、日本のりんごです。", "Say \"Yes.\" Then say it's a Japanese apple.", "Kappa picks up the apple."]
       ],
       "end": ["そうですか。", "I see."]
     },
@@ -76,9 +76,17 @@
       "scene": "You and Kappa are playing shop. You're the shopkeeper.", "who": "kappa",
       "turns": [
         ["すみません、これはいくらですか。", "Excuse me, how much is this?", "それは五十円です。", "Say that is 50 yen."],
-        ["これも五十円ですか。", "Is this 50 yen too?", "それは六百円です。", "Say that is 600 yen.", "Kappa picks up another thing."]
+        ["これも五十円ですか。", "Is this 50 yen too?", "いいえ、それは六百円です。", "Say \"No.\" Then say that is 600 yen.", "Kappa picks up another thing."]
       ],
       "end": ["そうですか。ありがとうございます。", "I see. Thank you."]
+    },
+    {
+      "scene": "You bought something at the market. On the way home, you meet Kappa.", "who": "kappa",
+      "turns": [
+        ["それは何ですか。", "What's that?", "これは日本の野菜です。", "Say this is a Japanese vegetable."],
+        ["いくらですか。", "How much is it?", "これは三百円です。", "Say this is 300 yen."]
+      ],
+      "end": ["そうですか。", "I see."]
     },
     {
       "scene": "Kitsune is teaching you numbers with price cards.", "who": "kitsune",
@@ -96,5 +104,14 @@
       ],
       "end": ["はい、百円です。", "Yes, it's 100 yen."]
     }
+  ],
+  "replies": [
+    ["はい、友達の国のりんごです。", "Yes, it's an apple from my friend's country."],
+    ["いいえ、みかんは果物です。", "No, mandarin oranges are fruit.", ["いいえ、果物です。"]],
+    ["いいえ、これは野菜です。", "No, this is a vegetable.", ["いいえ、野菜です。"]],
+    ["いいえ、これはみかんです。", "No, this is a mandarin orange.", ["いいえ、みかんです。"]],
+    ["はい、日本のりんごです。", "Yes, it's a Japanese apple."],
+    ["いいえ、それは六百円です。", "No, that's 600 yen.", ["いいえ、六百円です。"]],
+    ["これは三百円です。", "This is 300 yen.", ["三百円です。"]]
   ]
 }

@@ -9,6 +9,30 @@
       "end": ["友達の番号です。", "It's my friend's number."]
     },
     {
+      "scene": "Kitsune is looking at some name cards and finds yours.", "who": "kitsune",
+      "turns": [
+        ["これは誰の名前ですか。", "Whose name is this?", "それは私の名前です。", "Say that is your name."],
+        ["日本語ですか。", "Is it in Japanese?", "いいえ、日本語じゃないです。英語です。", "Say \"No.\" Then say it isn't Japanese, it's English."]
+      ],
+      "end": ["そうですか。", "I see."]
+    },
+    {
+      "scene": "Kappa is looking at a photo in your room.", "who": "kappa",
+      "turns": [
+        ["これは誰ですか。", "Who is this?", "それは私の友達です。", "Say that is your friend."],
+        ["日本人ですか。", "Is your friend Japanese?", "いいえ、日本人じゃないです。留学生です。", "Say \"No,\" not Japanese. Then say an international student."]
+      ],
+      "end": ["そうですか。", "I see."]
+    },
+    {
+      "scene": "You're on the street. Kitsune points at a sign and asks you.", "who": "kitsune",
+      "turns": [
+        ["あれは英語ですか。", "Is that English over there?", "いいえ、あれは日本語です。", "Say \"No.\" Then say that over there is Japanese."],
+        ["はい、そうです。あれも日本語ですか。", "Yes, that's right. Is that over there Japanese too?", "はい、あれも日本語です。", "Say \"Yes.\" Then say that over there is Japanese too.", "Kitsune points at another sign."]
+      ],
+      "end": ["はい、そうです。", "Yes, that's right."]
+    },
+    {
       "scene": "You're having lunch with Kappa. You pick up a cup.", "who": "kappa",
       "turns": [
         ["すみません、それは私の水です。", "Excuse me, that's my water.", "私の水はどれですか。", "Ask which one is your water."],
@@ -27,8 +51,8 @@
     {
       "scene": "Kappa is looking at the bread in your hand.", "who": "kappa",
       "turns": [
-        ["それは日本のパンですか。", "Is that Japanese bread?", "これは日本のパンじゃないです。", "Say this isn't Japanese bread."],
-        ["外国のパンですか。", "Is it bread from abroad?", "これは私の国のパンです。", "Say this is bread from your country."]
+        ["それは日本のパンですか。", "Is that Japanese bread?", "いいえ、私の国のパンです。", "Say \"No.\" Then say it's bread from your country."],
+        ["そうですか。それもパンですか。", "I see. Is that bread too?", "はい、これもパンです。", "Say \"Yes.\" Then say this is bread too.", "Kappa points at another thing in your hand."]
       ],
       "end": ["そうですか。", "I see."]
     },
@@ -59,10 +83,10 @@
     {
       "scene": "You're looking for your bag. Kappa points at one near you.", "who": "kappa",
       "turns": [
-        ["それですか。", "Is it that one?", "これは私の物じゃないです。", "Say this isn't yours."],
-        ["これですか。", "Is it this one?", "それは私の物です。", "Say that is yours.", "Kappa picks up another bag."]
+        ["それですか。", "Is it that one?", "いいえ、これは私の物じゃないです。", "Say \"No.\" Then say this isn't yours."],
+        ["これですか。", "Is it this one?", "はい、それです。ありがとうございます。", "Say \"Yes, that one.\" Then say thank you.", "Kappa picks up another bag."]
       ],
-      "end": ["そうですか。", "I see."]
+      "end": ["どういたしまして。", "You're welcome."]
     },
     {
       "scene": "You and Kappa are walking. Something smells good.", "who": "kappa",
@@ -75,18 +99,23 @@
     {
       "scene": "You're having lunch with Kappa. Kappa picks up your cup.", "who": "kappa",
       "turns": [
-        ["私の水はこれですか。", "Is this one my water?", "それは私の水です。", "Say that is your water."],
-        ["すみません。これですか。", "Sorry. Is it this one?", "それはかっぱさんの水です。", "Say that is Kappa's water.", "Kappa picks up another cup."]
+        ["私の水はこれですか。", "Is this one my water?", "いいえ、それは私の水です。", "Say \"No.\" Then say that is your water."],
+        ["すみません。これですか。", "Sorry. Is it this one?", "はい、それはかっぱさんの水です。", "Say \"Yes.\" Then say that is Kappa's water.", "Kappa picks up another cup."]
       ],
       "end": ["ありがとうございます。", "Thank you."]
-    },
-    {
-      "scene": "You're hungry. You go into Tanuki's shop.", "who": "tanuki",
-      "turns": [
-        ["こんにちは。", "Hello.", "パンはどれですか。", "Ask which one is the bread."],
-        ["パンはこれです。", "This is the bread.", "それは外国のパンですか。", "Ask if that is bread from abroad.", "There's some English on the bag of bread."]
-      ],
-      "end": ["はい、外国のパンです。", "Yes, it's bread from abroad."]
     }
+  ],
+  "replies": [
+    ["いいえ、日本語じゃないです。英語です。", "No, it isn't Japanese. It's English.", ["いいえ、英語です。"]],
+    ["それは私の友達です。", "That's my friend.", ["私の友達です。"]],
+    ["いいえ、日本人じゃないです。留学生です。", "No, they aren't Japanese. They're an international student.", ["いいえ、留学生です。"]],
+    ["いいえ、あれは日本語です。", "No, that's Japanese over there.", ["いいえ、日本語です。"]],
+    ["はい、あれも日本語です。", "Yes, that's Japanese over there too.", ["はい、日本語です。"]],
+    ["いいえ、私の国のパンです。", "No, it's bread from my country."],
+    ["はい、これもパンです。", "Yes, this is bread too.", ["はい、パンです。"]],
+    ["いいえ、これは私の物じゃないです。", "No, this isn't mine.", ["いいえ、私の物じゃないです。"]],
+    ["はい、それです。ありがとうございます。", "Yes, that one. Thank you."],
+    ["いいえ、それは私の水です。", "No, that's my water.", ["いいえ、私の水です。"]],
+    ["はい、それはかっぱさんの水です。", "Yes, that's Kappa's water.", ["はい、かっぱさんの水です。"]]
   ]
 }

@@ -1,14 +1,6 @@
 {
   "talks": [
     {
-      "scene": "You're at Kappa's hut. You're thirsty.", "who": "kappa",
-      "turns": [
-        ["こんにちは。", "Hello.", "かっぱさん、水をください。", "Say \"Kappa.\" Then ask for water."],
-        ["はい、水です。これは日本のパンです。", "Here you are, water. This is Japanese bread.", "それもください。", "Ask for that too.", "Kappa shows you some bread."]
-      ],
-      "end": ["はい、パンです。", "Here you are, bread."]
-    },
-    {
       "scene": "You're visiting Kitsune. There's some fruit on the table.", "who": "kitsune",
       "turns": [
         ["りんごですか、みかんですか。", "An apple or a mandarin orange?", "私はりんごをおねがいします。", "Say you'd like an apple."],
@@ -20,7 +12,7 @@
       "scene": "Kappa is making breakfast for you.", "who": "kappa",
       "turns": [
         ["パンは一つですか。", "One bread roll?", "すみません、パンを二つおねがいします。", "Say \"Excuse me.\" Then ask for two bread rolls."],
-        ["はい、パンです。", "Here you are, bread.", "水をおねがいします。", "Ask for water.", "You're thirsty too."]
+        ["はい、パンです。", "Here you are, bread.", "水もおねがいします。", "Ask for water too."]
       ],
       "end": ["はい、水です。", "Here you are, water."]
     },
@@ -52,15 +44,15 @@
       "scene": "You point at something on a high shelf in Tanuki's shop.", "who": "tanuki",
       "turns": [
         ["これですか。", "This one?", "それじゃないです。あれをください。", "Say it isn't that. Then ask for that one over there.", "Tanuki picks up the wrong thing."],
-        ["これですか。", "This one?", "それをおねがいします。", "Ask for that one.", "Tanuki picks up the right one."]
+        ["これですか。", "This one?", "はい、それをおねがいします。", "Say \"Yes.\" Then ask for that one.", "Tanuki picks up the right one."]
       ],
       "end": ["はい、五百円です。", "OK, that's 500 yen."]
     },
     {
       "scene": "You're carrying a big stack of books. You meet Kappa.", "who": "kappa",
       "turns": [
-        ["それは全部先生の物ですか。", "Are those all the teacher's?", "これは全部私の物です。", "Say these are all yours."],
-        ["そうですか。日本語ですか。", "I see. Are they in Japanese?", "これは全部英語です。", "Say these are all in English."]
+        ["それは全部先生の物ですか。", "Are those all the teacher's?", "いいえ、全部私の物です。", "Say \"No.\" Then say they're all yours."],
+        ["そうですか。日本語ですか。", "I see. Are they in Japanese?", "いいえ、全部英語です。", "Say \"No.\" Then say they're all in English."]
       ],
       "end": ["そうですか。", "I see."]
     },
@@ -96,5 +88,11 @@
       ],
       "end": ["はい、六百円です。", "OK, that's 600 yen."]
     }
+  ],
+  "replies": [
+    ["水もおねがいします。", "Water too, please."],
+    ["はい、それをおねがいします。", "Yes, that one, please."],
+    ["いいえ、全部私の物です。", "No, they're all mine."],
+    ["いいえ、全部英語です。", "No, they're all in English."]
   ]
 }
